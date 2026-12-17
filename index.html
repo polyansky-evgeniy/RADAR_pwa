@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>РАДАР — Мониторинг изменений правил</title>
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#1B4965">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-outer: #C7CCD1; --bg-app: #D8DCE0; --bg-bar: rgba(216,220,224,.96);
+      --bg-card: #BFC5CC; --bg-card-hover: #B4BBC3; --bg-elevated: #AEB6BF;
+      --border-subtle: #A3ABB5; --border-strong: #89939F;
+      --text-primary: #182026; --text-secondary: #3E4852;
+      --status-green: #146C43; --status-green-bg: rgba(20,108,67,.14); --status-green-border: rgba(20,108,67,.42);
+      --status-yellow: #995C00; --status-yellow-bg: rgba(153,92,0,.14); --status-yellow-border: rgba(153,92,0,.45);
+      --status-red: #B42318; --status-red-bg: rgba(180,35,24,.13); --status-red-border: rgba(180,35,24,.48);
+      --accent-radar: #1B4965; --accent-radar-hover: #13364C; --accent-radar-bg: rgba(27,73,101,.12); --accent-radar-border: rgba(27,73,101,.35);
+      --radius-lg: 16px; --radius-md: 12px; --radius-sm: 8px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    .app-shell[data-theme="cashmere"] {
+      --bg-app: #E5DFD7; --bg-bar: rgba(229,223,215,.96);
+      --bg-card: #CFC6BC; --bg-card-hover: #C4B9AD; --bg-elevated: #BDB1A4;
+      --border-subtle: #B0A395; --border-strong: #958779;
+      --text-primary: #241F1B; --text-secondary: #4D443C;
+      --accent-radar: #3A5A40; --accent-radar-hover: #2C4631; --accent-radar-bg: rgba(58,90,64,.13); --accent-radar-border: rgba(58,90,64,.36);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; width: 100%; background: var(--bg-outer); color: var(--text-primary); font-family: var(--font-sans); overflow: hidden; line-height: 1.4; }
+    .app-shell {
+      width: 100%; max-width: 460px; height: 100dvh; margin: 0 auto; background: var(--bg-app); color: var(--text-primary);
+      border-inline: 1px solid var(--border-subtle); display: flex; flex-direction: column; position: relative; overflow: hidden;
+      box-shadow: 0 12px 40px rgba(24,32,38,.14); transition: background-color .25s ease;
+    }
+    .app-shell::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      background-image: radial-gradient(circle at 50% 0%, rgba(255,255,255,.25) 0%, transparent 60%),
+        linear-gradient(to right, rgba(24,32,38,.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(24,32,38,.03) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px, 24px 24px;
+    }
+    .w-full { width: 100%; } .flex-1 { flex: 1; }
+    .flex-between { display: flex; align-items: center; justify-content: space-between; }
+    .txt-muted { font-size: 12px; color: var(--text-secondary); }
+    .mono-cap { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; color: var(--accent-radar); }
+    .info-box { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 10px; font-size: 12px; margin-bottom: 10px; }
+
+    .topbar {
+      position: relative; z-index: 15; flex-shrink: 0; background: var(--bg-bar); backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: space-between; padding: calc(10px + env(safe-area-inset-top)) 14px 10px; border-bottom: 1px solid var(--border-subtle); gap: 10px;
+    }
+    .screen {
+      position: relative; z-index: 1; flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden;
+      -webkit-overflow-scrolling: touch; display: none; flex-direction: column; padding: 12px 14px calc(24px + env(safe-area-inset-bottom)); animation: fadeIn .2s ease-out;
+    }
+    .screen.active { display: flex; }
+    .screen::-webkit-scrollbar { width: 5px; }
+    .screen::-webkit-scrollbar-thumb { background: rgba(24,32,38,.22); border-radius: 999px; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+    @keyframes blinkRed { 0%, 100% { opacity: 1; } 50% { opacity: .65; } }
+    @keyframes slideUp { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    @keyframes pulseRing { 0%, 100% { transform: scale(.96); box-shadow: 0 0 0 0 rgba(27,73,101,.3); } 70% { transform: scale(1); box-shadow: 0 0 0 20px rgba(27,73,101,0); } }
+
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; min-width: 0; }
+    .brand-text { display: flex; flex-direction: column; min-width: 0; }
+    .brand-title { font-weight: 700; font-size: 14px; letter-spacing: .04em; display: flex; align-items: center; gap: 6px; }
+    .brand-sub { font-size: 11px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .radar-logo, .lang-toggle, .profile-btn { width: 36px; height: 36px; border-radius: 10px; font-family: var(--font-mono); font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .radar-logo, .profile-btn { background: var(--accent-radar); border: 1px solid rgba(255,255,255,.2); color: #F4F7F9; box-shadow: 0 3px 10px rgba(24,32,38,.2); position: relative; }
+    .radar-logo span { font-size: 17px; letter-spacing: -.5px; }
+    .radar-logo::after, .welcome-ring::after { content: ""; position: absolute; border-radius: 50%; border: 1px dashed rgba(255,255,255,.45); animation: spinSlow 15s linear infinite; }
+    .radar-logo::after { inset: 3px; }
+    .welcome-ring::after { inset: 6px; }
+    .lang-toggle, .profile-btn { font-size: 12px; cursor: pointer; transition: .15s; }
+    .lang-toggle { background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-strong); }
+    .lang-toggle:hover { border-color: var(--accent-radar); background: var(--bg-card-hover); }
+    .profile-btn:hover { background: var(--accent-radar-hover); transform: scale(1.03); }
+
+    .pro-badge-mini { font-family: var(--font-mono); font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: var(--accent-radar-bg); color: var(--accent-radar); border: 1px solid var(--accent-radar-border); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 15px; border-radius: var(--radius-md); font-family: var(--font-sans); font-size: 13.5px; font-weight: 600; border: 1px solid transparent; cursor: pointer; transition: .16s ease; user-select: none; }
+    .btn:active { transform: scale(.98); }
+    .btn-sm { padding: 7px 10px; font-size: 12px; }
+    .btn-primary { background: var(--accent-radar); color: #F4F7F9; box-shadow: 0 4px 14px rgba(24,32,38,.2); }
+    .btn-primary:hover { background: var(--accent-radar-hover); }
+    .btn-secondary { background: var(--bg-card); color: var(--text-primary); border-color: var(--border-strong); }
+    .btn-secondary:hover { background: var(--bg-card-hover); }
+    .btn-danger { background: var(--status-red-bg); color: var(--status-red); border-color: var(--status-red-border); }
+    .btn-ghost { background: transparent; color: var(--text-secondary); padding: 6px 8px; font-size: 13px; border: none; cursor: pointer; }
+    .btn-ghost:hover { color: var(--text-primary); }
+
+    .chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 6px; font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; background: var(--bg-elevated); border: 1px solid var(--border-subtle); color: var(--text-primary); }
+    .chip.city { color: var(--accent-radar); border-color: var(--accent-radar-border); background: var(--accent-radar-bg); }
+    .chip.red, .status-beacon.red { color: var(--status-red); border-color: var(--status-red-border); background: var(--status-red-bg); }
+    .chip.yellow, .status-beacon.yellow { color: var(--status-yellow); border-color: var(--status-yellow-border); background: var(--status-yellow-bg); }
+    .chip.green, .status-beacon.green { color: var(--status-green); border-color: var(--status-green-border); background: var(--status-green-bg); }
+
+    .subtopic-tile, .log-item, .setting-card, .perimeter-bar, .pulse-dock { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); }
+
+    .welcome-splash { position: absolute; inset: 0; z-index: 100; background: var(--bg-app); display: flex; flex-direction: column; justify-content: space-between; padding: calc(28px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom)); text-align: center; }
+    .welcome-splash.hidden { display: none; }
+    .welcome-core { margin: auto 0; display: flex; flex-direction: column; align-items: center; }
+    .welcome-ring { width: 76px; height: 76px; border-radius: 22px; background: var(--accent-radar); color: #F4F7F9; font-family: var(--font-mono); font-size: 32px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; animation: pulseRing 2.2s infinite; position: relative; }
+    .welcome-offer { font-size: 19px; font-weight: 700; line-height: 1.32; max-width: 340px; margin-bottom: 16px; }
+    .trial-notice-card { background: var(--bg-card); border: 1px solid var(--accent-radar-border); border-radius: 14px; padding: 12px 14px; max-width: 360px; text-align: left; }
+
+    .dark-select, .log-search { width: 100%; padding: 9px 11px; border-radius: var(--radius-sm); background: var(--bg-card); border: 1px solid var(--border-subtle); color: var(--text-primary); font-family: var(--font-sans); font-size: 12.5px; font-weight: 600; outline: none; }
+    .mini-select { width: 100%; margin-top: 5px; padding: 6px 8px; border-radius: 6px; background: var(--bg-app); border: 1px solid var(--border-strong); color: var(--text-primary); font-family: var(--font-sans); font-size: 11.5px; font-weight: 600; outline: none; }
+    .fix-row { padding: 7px 0; border-bottom: 1px solid rgba(24,32,38,.08); }
+    .fix-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .log-search { font-weight: 400; margin-bottom: 8px; }
+    .dark-select:focus, .log-search:focus, .mini-select:focus { border-color: var(--accent-radar); }
+    .select-row, .tiles-grid, .tier-sim-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .subtabs-row { display: flex; gap: 7px; margin-bottom: 8px; }
+    .subtab-pill { flex: 1; text-align: center; padding: 8px 6px; border-radius: var(--radius-sm); background: var(--bg-card); border: 1px solid var(--border-subtle); font-size: 11.5px; font-weight: 700; color: var(--text-secondary); cursor: pointer; }
+    .subtab-pill.active { border-color: var(--accent-radar); color: var(--accent-radar); background: var(--accent-radar-bg); }
+
+    .trial-warning-banner { background: var(--accent-radar-bg); border: 1px solid var(--accent-radar-border); border-radius: var(--radius-md); padding: 10px 12px; margin-bottom: 10px; display: none; flex-direction: column; gap: 8px; flex-shrink: 0; }
+    .trial-warning-banner.show { display: flex; }
+    .perimeter-bar { padding: 8px 12px; margin-bottom: 10px; font-size: 11.5px; flex-shrink: 0; gap: 8px; cursor: pointer; }
+    .perimeter-bar:hover { border-color: var(--accent-radar); }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--status-green); box-shadow: 0 0 6px rgba(20,108,67,.5); display: inline-block; margin-right: 6px; }
+
+    .tiles-grid { gap: 9px; margin-bottom: 12px; }
+    .radar-tile { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 11px; display: flex; flex-direction: column; justify-content: space-between; min-height: 126px; cursor: pointer; transition: .15s; box-shadow: 0 2px 8px rgba(24,32,38,.06); }
+    .radar-tile:hover { transform: translateY(-2px); background: var(--bg-card-hover); }
+    .radar-tile.status-green { border-color: var(--status-green-border); }
+    .radar-tile.status-yellow { border-color: var(--status-yellow-border); box-shadow: inset 0 3px 0 var(--status-yellow); }
+    .radar-tile.status-red { border-color: var(--status-red-border); box-shadow: inset 0 3px 0 var(--status-red); }
+    .radar-tile.tile-locked { opacity: .68; }
+
+    .tile-totem { width: 32px; height: 32px; border-radius: 9px; background: var(--bg-elevated); border: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: center; font-size: 17px; }
+    .status-beacon { display: inline-flex; align-items: center; gap: 4px; padding: 3px 7px; border-radius: 999px; font-family: var(--font-mono); font-size: 9.5px; font-weight: 700; border: 1px solid transparent; }
+    .status-beacon.red { animation: blinkRed 2s infinite; }
+    .status-beacon.locked { background: var(--bg-elevated); color: var(--text-secondary); border-color: var(--border-strong); }
+
+    .tile-title { font-size: 14.5px; font-weight: 700; margin-bottom: 2px; }
+    .tile-sub { font-size: 11px; color: var(--text-secondary); line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 5px; }
+    .tile-footer-sub { display: flex; align-items: center; justify-content: space-between; font-family: var(--font-mono); font-size: 9.5px; color: var(--accent-radar); font-weight: 600; padding-top: 4px; border-top: 1px solid rgba(24,32,38,.08); }
+
+    .pulse-dock { margin-top: auto; border-color: var(--border-strong); border-radius: var(--radius-lg); padding: 11px 13px; cursor: pointer; flex-shrink: 0; }
+    .pulse-dock:hover { border-color: var(--accent-radar); background: var(--bg-card-hover); }
+    .pulse-time { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; color: var(--accent-radar); background: var(--accent-radar-bg); border: 1px solid var(--accent-radar-border); padding: 2px 6px; border-radius: 6px; }
+    .spam-shield-bar { display: flex; align-items: center; justify-content: space-between; padding-top: 6px; border-top: 1px solid var(--border-subtle); font-family: var(--font-mono); font-size: 10.5px; color: var(--text-secondary); }
+    .spam-shield-bar strong { color: var(--status-green); }
+
+    .subtopics-grid { display: flex; flex-direction: column; gap: 7px; margin-bottom: 12px; }
+    .subtopic-tile { padding: 11px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; transition: .15s; }
+    .subtopic-tile:hover { border-color: var(--border-strong); background: var(--bg-card-hover); }
+    .subtopic-tile.active { border-color: var(--accent-radar); background: var(--bg-card-hover); box-shadow: inset 3px 0 0 var(--accent-radar); }
+    .subtopic-tile.locked { opacity: .72; background: rgba(191,197,204,.45); }
+
+    .stack-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; flex-shrink: 0; }
+    .stack-counter { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; background: var(--bg-card); padding: 4px 9px; border-radius: 999px; border: 1px solid var(--border-subtle); }
+
+    .card-stage { flex: 1; display: flex; flex-direction: column; position: relative; }
+    .signal-card { background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: 18px; padding: 14px; box-shadow: 0 10px 24px rgba(24,32,38,.12); transition: transform .28s cubic-bezier(.22,1,.36,1), opacity .25s; touch-action: pan-y; }
+    .signal-card.border-red { border-top: 4px solid var(--status-red); }
+    .signal-card.border-yellow { border-top: 4px solid var(--status-yellow); }
+    .signal-card.swipe-left { transform: translateX(-115%) rotate(-8deg); opacity: 0; }
+    .signal-card.swipe-right { transform: translateX(115%) rotate(8deg); opacity: 0; }
+
+    .card-meta-top { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+    .card-headline { font-size: 16px; font-weight: 700; line-height: 1.28; margin-bottom: 10px; }
+    .card-block { background: var(--bg-app); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 8px 10px; margin-bottom: 6px; }
+    .card-block-label { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--accent-radar); margin-bottom: 2px; font-weight: 700; }
+    .card-block-text { font-size: 12.5px; line-height: 1.38; }
+
+    .source-link-inline { color: var(--accent-radar); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; font-size: 11px; }
+    .herd-counter { font-family: var(--font-mono); font-size: 10px; font-weight: 600; color: var(--text-secondary); background: var(--bg-elevated); padding: 3px 7px; border-radius: 6px; flex-shrink: 0; }
+
+    .card-tools-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 4px; }
+    .tool-btn { background: var(--bg-elevated); border: 1px solid var(--border-strong); color: var(--text-primary); padding: 9px 11px; border-radius: var(--radius-md); font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
+    .tool-btn:hover { border-color: var(--accent-radar); background: var(--bg-card-hover); }
+    .safe-pin-btn { background: var(--accent-radar-bg); border: 1px solid var(--accent-radar-border); color: var(--accent-radar); padding: 9px 11px; border-radius: var(--radius-md); font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+
+    .swipe-dock-round { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 12px; padding-bottom: 6px; }
+    .round-action-wrap { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .round-btn { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; cursor: pointer; transition: .15s; border: 1.5px solid var(--border-strong); background: var(--bg-card); box-shadow: 0 4px 12px rgba(24,32,38,.12); }
+    .round-btn:active { transform: scale(.92); }
+    .round-btn.noise { color: var(--status-red); border-color: var(--status-red-border); }
+    .round-btn.share { width: 40px; height: 40px; font-size: 15px; color: var(--accent-radar); border-color: var(--accent-radar-border); }
+    .round-btn.accept { color: #F4F7F9; background: var(--status-green); border-color: var(--status-green); }
+    .round-hint { font-family: var(--font-mono); font-size: 10px; font-weight: 600; color: var(--text-secondary); }
+
+    .perimeter-clear-box { text-align: center; padding: 28px 16px; background: var(--bg-card); border: 1px solid var(--status-green-border); border-radius: 20px; }
+    .clear-shield { width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 50%; background: var(--status-green-bg); border: 2px solid var(--status-green); display: flex; align-items: center; justify-content: center; font-size: 28px; }
+
+    .modal-backdrop { position: absolute; inset: 0; z-index: 90; background: rgba(24,32,38,.55); backdrop-filter: blur(4px); display: none; align-items: flex-end; justify-content: center; padding: 12px 12px calc(12px + env(safe-area-inset-bottom)); }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet { width: 100%; max-width: 432px; max-height: 85%; overflow-y: auto; background: var(--bg-app); border: 1px solid var(--border-strong); border-radius: 18px; padding: 16px; box-shadow: 0 16px 40px rgba(24,32,38,.25); animation: slideUp .2s ease-out; }
+    .share-preview-card { background: var(--bg-card); border: 1px solid var(--accent-radar); border-radius: 12px; padding: 12px; margin: 10px 0; }
+
+    .tabs-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: var(--bg-card); padding: 4px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); margin-bottom: 10px; flex-shrink: 0; }
+    .tab-btn { padding: 7px 6px; border-radius: 8px; border: none; background: transparent; color: var(--text-secondary); font-size: 12px; font-weight: 600; cursor: pointer; }
+    .tab-btn.active { background: var(--accent-radar); color: #F4F7F9; }
+
+    .log-item, .setting-card { padding: 11px 12px; margin-bottom: 8px; }
+    .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .toggle-switch { width: 44px; height: 24px; border-radius: 999px; background: var(--bg-elevated); border: 1px solid var(--border-strong); position: relative; cursor: pointer; flex-shrink: 0; transition: .2s; }
+    .toggle-switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: var(--text-secondary); transition: .2s; }
+    .toggle-switch.on { background: var(--accent-radar-bg); border-color: var(--accent-radar); }
+    .toggle-switch.on::after { transform: translateX(20px); background: var(--accent-radar); }
+
+    .pro-banner { background: var(--bg-card); border: 1.5px solid var(--accent-radar); border-radius: var(--radius-lg); padding: 14px; margin-bottom: 8px; }
+    .tier-sim-btn { padding: 8px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--bg-app); font-size: 11.5px; font-weight: 700; cursor: pointer; text-align: center; }
+    .tier-sim-btn.active { background: var(--accent-radar); color: #F4F7F9; border-color: var(--accent-radar); }
+
+    .toast {
+      position: absolute; bottom: calc(24px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%) translateY(20px); background: var(--text-primary); color: #F4F7F9;
+      padding: 9px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; opacity: 0; pointer-events: none; transition: .22s;
+      z-index: 120; white-space: nowrap; box-shadow: 0 8px 24px rgba(24,32,38,.25);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+<div class="app-shell" id="appShell" data-theme="stone">
+  <div class="welcome-splash" id="welcomeSplash">
+    <div class="mono-cap" style="letter-spacing:.08em;">РАДАР • ПРОТОТИП • ДЕМО-ДАННЫЕ</div>
+    <div class="welcome-core">
+      <div class="welcome-ring">R</div>
+      <h1 class="welcome-offer" id="welcomeOfferText">Отсеиваем 99% инфошума и показываем только то, что экономит Ваши время и деньги</h1>
+      <div class="trial-notice-card">
+        <div class="flex-between" style="margin-bottom:5px;">
+          <span class="mono-cap">🟢 РЕЖИМ: PRO-ТРИАЛ НА 7 ДНЕЙ</span>
+          <span class="chip green">Без карты</span>
+        </div>
+        <p class="txt-muted" style="line-height:1.42;">
+          Вам сразу открыт весь ассортимент: <strong>все 7 тем, 24 подтемы</strong>, двойной гео-контур и «Мой сейф». На 7-й день мы заранее предупредим и поможем зафиксировать 4 темы и нужные подтемы для бесплатного режима.
+        </p>
+        <p class="txt-muted" style="line-height:1.42; margin-top:8px;">Это прототип для тестирования. Часть карточек демонстрационная.</p>
+      </div>
+    </div>
+    <button class="btn btn-primary w-full" onclick="enterRadar()">Включить Радар • Зеленой дороги →</button>
+  </div>
+
+  <header class="topbar">
+    <div class="brand" onclick="goHome()">
+      <div class="radar-logo"><span>R</span></div>
+      <div class="brand-text">
+        <div class="brand-title"><span>РАДАР</span><span class="pro-badge-mini" id="headerTierBadge">PRO • 7Д</span></div>
+        <div class="brand-sub">Прототип • демо-данные</div>
+      </div>
+    </div>
+    <div class="topbar-controls">
+      <button class="lang-toggle" id="langBtn" onclick="toggleLang()" title="Переключить язык">RU</button>
+      <button class="profile-btn" onclick="openProfile()" title="Профиль и Бортовой журнал">АК</button>
+    </div>
+  </header>
+
+  <section id="screen-dashboard" class="screen active">
+    <div class="trial-warning-banner" id="trialWarningBanner">
+      <div style="font-size:12px;">⏳ <strong>Пробный PRO-триал завершается завтра (День 7 из 7).</strong> Зафиксируйте 4 темы и по 1 базовой подтеме в каждой для FREE или останьтесь на PRO.</div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-secondary btn-sm flex-1" onclick="openFixPerimeterModal()">Зафиксировать 4 темы</button>
+        <button class="btn btn-primary btn-sm flex-1" onclick="setTierMode('pro')">Оставить PRO</button>
+      </div>
+    </div>
+
+    <div class="perimeter-bar flex-between" onclick="openGeoModal()">
+      <div style="font-weight:600; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"><span class="live-dot"></span><span id="dashRegionLabel">Москва + 🌍 Мир</span></div>
+      <span style="font-size:11.5px; color:var(--accent-radar); font-weight:700; flex-shrink:0;">Регион ▾</span>
+    </div>
+
+    <div class="tiles-grid" id="dashboardTilesGrid"></div>
+
+    <div class="pulse-dock" onclick="openPulseStack()">
+      <div class="flex-between" style="margin-bottom:4px;">
+        <div style="font-weight:700; font-size:13.5px;">🐜 Пульс дня (Бонус • Мир + Регион)</div>
+        <span class="pulse-time" id="pulseScheduleTag">12:00 / 20:00</span>
+      </div>
+      <div class="txt-muted" style="margin-bottom:7px;" id="pulseSummaryText">Глобальные и региональные факты за день без мнений. Нажмите, чтобы пролистать.</div>
+      <div class="spam-shield-bar"><span>🛡️ Отсеяно шума за 24ч:</span><strong>1 428 → 5 фактов (99.6%)</strong></div>
+    </div>
+  </section>
+
+  <section id="screen-subtopics" class="screen">
+    <div class="stack-header">
+      <button class="btn-ghost" onclick="goHome()">← На дашборд</button>
+      <div style="font-weight:700; font-size:14px;" id="subtopicsHeaderTitle">Деньги • Подтемы</div>
+      <span class="chip city" id="subtopicsLimitBadge">PRO • 7Д</span>
+    </div>
+    <p class="txt-muted" style="margin-bottom:10px;" id="subtopicsHintText"></p>
+    <div class="subtopics-grid" id="subtopicsGrid"></div>
+    <div style="margin-top:auto; display:flex; flex-direction:column; gap:8px;">
+      <button class="btn btn-primary w-full" id="openSignalsFromSubBtn" onclick="openStack(state.currentTileContext)">Открыть сигналы контура →</button>
+      <button class="btn btn-secondary w-full" style="font-size:12.5px;" id="unlockAllSubBtn" onclick="openProfile('pro')">Открыть все 7 тем и 24 подтемы в PRO 🔒</button>
+    </div>
+  </section>
+
+  <section id="screen-stack" class="screen">
+    <div class="stack-header">
+      <button class="btn-ghost" onclick="goHome()">← На дашборд</button>
+      <div style="font-weight:700; font-size:14px;" id="stackTileName">Деньги • Медведь</div>
+      <div class="stack-counter" id="stackCounter">1 / 2</div>
+    </div>
+    <div class="card-stage" id="cardStage"></div>
+  </section>
+
+  <section id="screen-profile" class="screen">
+    <div class="stack-header">
+      <button class="btn-ghost" onclick="goHome()">← На дашборд</button>
+      <div style="font-weight:700; font-size:14px;">Профиль • АК</div>
+      <div style="width:60px;"></div>
+    </div>
+
+    <div class="tabs-bar">
+      <button class="tab-btn active" id="tab-log" onclick="switchProfileTab('log')">Журнал</button>
+      <button class="tab-btn" id="tab-settings" onclick="switchProfileTab('settings')">Настройки</button>
+      <button class="tab-btn" id="tab-pro" onclick="switchProfileTab('pro')">Тариф / Триал</button>
+    </div>
+
+    <div id="profile-pane-log">
+      <div class="subtabs-row">
+        <div class="subtab-pill active" id="subtab-decisions" onclick="switchJournalSubtab('decisions')">📋 Лента решений</div>
+        <div class="subtab-pill" id="subtab-safe" onclick="switchJournalSubtab('safe')">🔐 Мой сейф (<span id="safeCountBadge">2</span>)</div>
+      </div>
+
+      <div id="journal-decisions-pane">
+        <input type="text" class="log-search" id="logSearchInput" placeholder="Поиск по принятым сигналам в архиве..." oninput="renderLog()">
+        <div id="logListContainer"></div>
+      </div>
+
+      <div id="journal-safe-pane" style="display:none;">
+        <div class="info-box" style="border-color:var(--accent-radar-border); color:var(--text-secondary);">
+          🛡️ <strong>Привязано к этому телефону (Zero-PII):</strong> без ФИО и номеров паспортов. Личный секретарь сверяет эти маркеры и сроки с внешними правилами.
+        </div>
+        <div id="safeListContainer"></div>
+        <button class="btn btn-secondary w-full" style="margin-top:6px; font-size:13px;" onclick="openAddSafeModal()">+ Добавить срок или статус в Мой сейф</button>
+      </div>
+    </div>
+
+    <div id="profile-pane-settings" style="display:none;">
+      <div class="setting-card">
+        <div class="mono-cap" style="margin-bottom:6px;">ОФОРМЛЕНИЕ ПРИБОРА (ПАЛИТРА)</div>
+        <div class="tier-sim-grid">
+          <button class="tier-sim-btn active" id="theme-stone" onclick="setUiTheme('stone')">🪨 Сланец / Камень</button>
+          <button class="tier-sim-btn" id="theme-cashmere" onclick="setUiTheme('cashmere')">🌾 Кашемир / Лён</button>
+        </div>
+      </div>
+
+      <div class="setting-card">
+        <div class="mono-cap" style="margin-bottom:6px;">ГЕО-КОНТУРЫ (СЛОЙ 🌍 МИР ВКЛЮЧЕН ВСЕГДА)</div>
+        <div class="txt-muted" style="margin-bottom:8px;" id="settingsGeoSummary">Основной: 🇷🇺 РФ (Москва) • Второй: не выбран</div>
+        <button class="btn btn-secondary w-full btn-sm" onclick="openGeoModal()">Изменить страну, город и второй контур</button>
+      </div>
+
+      <div class="setting-card">
+        <div class="switch-row">
+          <div><div style="font-weight:700; font-size:13.5px;">💬 Полевой радар (сигналы из чатов)</div><div class="txt-muted">Ранние инциденты из профильных сообществ до официальных публикаций. Выключите, если нужны только законы.</div></div>
+          <div class="toggle-switch" id="communityToggle" onclick="toggleSetting('communitySignals', this)"></div>
+        </div>
+      </div>
+      <div class="setting-card">
+        <div class="switch-row">
+          <div><div style="font-weight:700; font-size:13.5px;">☕ Утренний кофе в 07:30</div><div class="txt-muted">Если за ночь дельт нет — одна строка: «Ночь прошла спокойно»</div></div>
+          <div class="toggle-switch" onclick="toggleSetting('morningCoffee', this)"></div>
+        </div>
+      </div>
+      <div class="setting-card">
+        <div class="switch-row">
+          <div><div style="font-weight:700; font-size:13.5px;">🔕 Закон тишины (22:00–08:00)</div><div class="txt-muted">Пуши только на Красный статус. Желтый — строго без звука.</div></div>
+          <div class="toggle-switch on" onclick="toggleSetting('quietHours', this)"></div>
+        </div>
+      </div>
+      <div class="setting-card">
+        <div class="switch-row">
+          <div><div style="font-weight:700; font-size:13.5px;">📳 Тактильный виброотклик</div><div class="txt-muted">Физика свайпов и щелчок при очистке периметра</div></div>
+          <div class="toggle-switch on" onclick="toggleSetting('haptic', this)"></div>
+        </div>
+      </div>
+      <div class="setting-card">
+        <div class="mono-cap" style="margin-bottom:8px;">УПРАВЛЕНИЕ ДАННЫМИ УСТРОЙСТВА</div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <button class="btn btn-secondary w-full" onclick="openTransferModal()">📲 Перенос данных (на другой телефон)</button>
+          <button class="btn btn-danger w-full" onclick="openDeleteAccountModal()">🗑️ Удаление аккаунта (GDPR / ЕС)</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="profile-pane-pro" style="display:none;">
+      <div class="setting-card">
+        <div class="mono-cap">ДЕМО-ПЕРЕКЛЮЧАТЕЛЬ СТАДИИ ПОЛЬЗОВАТЕЛЯ</div>
+        <div class="txt-muted" style="margin:2px 0 8px;">Проверьте права и предупреждения с 1-го по 8-й день:</div>
+        <div class="tier-sim-grid">
+          <button class="tier-sim-btn active" id="sim-trial" onclick="setTierMode('trial')">Дни 1–6: Триал PRO</button>
+          <button class="tier-sim-btn" id="sim-day7" onclick="setTierMode('day7')">День 7: Предупрежд.</button>
+          <button class="tier-sim-btn" id="sim-free" onclick="setTierMode('free')">День 8+: FREE (4 темы)</button>
+          <button class="tier-sim-btn" id="sim-pro" onclick="setTierMode('pro')">Подписка PRO (Full)</button>
+        </div>
+      </div>
+
+      <div class="pro-banner">
+        <div class="flex-between" style="margin-bottom:8px;">
+          <span style="font-weight:700; font-size:17px; color:var(--accent-radar);">РАДАР PRO • FULL</span>
+          <span class="chip city">490 ₽ / мес</span>
+        </div>
+        <ul style="font-size:12.5px; padding-left:18px; display:flex; flex-direction:column; gap:5px; margin-bottom:12px;">
+          <li><strong>Все 7 тем и 24 подтемы</strong> без замков и кулдаунов (в FREE — 4 темы + Пульс по 1 подтеме)</li>
+          <li><strong>Два гео-контура</strong> (Страна пребывания + Страна паспорта) и 🌍 Мир</li>
+          <li>Безлимитный <strong>«Мой сейф»</strong> с автосверкой дедлайнов</li>
+          <li>Кнопки действия: шаблоны заявлений, калькуляторы, чек-листы</li>
+        </ul>
+        <button class="btn btn-primary w-full" onclick="setTierMode('pro')">Подключить PRO без ограничений</button>
+      </div>
+
+      <div class="setting-card">
+        <div class="mono-cap" style="color:var(--status-green); margin-bottom:4px;">ЕЖЕМЕСЯЧНЫЙ ОТЧЕТ • ИНДЕКС СПОКОЙСТВИЯ</div>
+        <div class="txt-muted" style="font-size:12.5px;">За 30 дней Личный Секретарь проверил <strong>41 820</strong> официальных публикаций, удержал <strong>2</strong> дедлайна в «Моем сейфе» и сэкономил ~<strong>14 часов</strong> чтения лент.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal-backdrop" id="actionModal" onclick="closeModal(event)">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <div class="flex-between" style="margin-bottom:10px;">
+        <strong id="modalTitle" style="font-size:15px;">Инструмент Радара</strong>
+        <button class="btn-ghost" onclick="closeModal()">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script src="./cards.js"></script>
+<script>
+  const CITIES_BY_COUNTRY = { RU: ['Москва', 'Санкт-Петербург', 'Казань', 'Екатеринбург', 'Новосибирск'], GE: ['Батуми', 'Тбилиси', 'Кутаиси'], KZ: ['Алматы', 'Астана'], RS: ['Белград', 'Нови-Сад'] };
+  const COUNTRY_FLAGS = { RU: '🇷🇺 РФ', GE: '🇬🇪 Грузия', KZ: '🇰🇿 Казахстан', RS: '🇷🇸 Сербия', GLOBAL: '🌍 Мир' };
+
+  const TILES_DB = {
+    work: { id: 'work', totem: '🦅', animalRu: 'Сокол', nameRu: 'Работа', nameEn: 'Work', subtopics: [
+      { name: 'Фриланс, Самозанятые и ИП', desc: 'Лимиты дохода, налоги НПД/УСН, правила чеков' },
+      { name: 'Найм и ТК', desc: 'Удаленка, отпуска, индексация и трудовые права' },
+      { name: 'Площадки и Маркетплейсы', desc: 'Комиссии, штрафы, изменения оферт' },
+      { name: 'Рынок и ИИ в работе', desc: 'Требования к навыкам и сдвиги в индустрии' }
+    ]},
+    money: { id: 'money', totem: '🐻', animalRu: 'Медведь', nameRu: 'Деньги', nameEn: 'Money', subtopics: [
+      { name: 'Переводы и Платежки', desc: 'Лимиты СБП, SWIFT, комиссии за переводы' },
+      { name: 'Банки, Вклады и Кредиты', desc: 'Ключевая ставка, условия счетов, самозапрет' },
+      { name: 'Инвестиции и Активы', desc: 'Налоги на капитал, дивиденды, правила бирж' },
+      { name: 'Крипта и Валюта', desc: 'Регулирование, курсы, валютные ограничения' }
+    ]},
+    digital: { id: 'digital', totem: '🦝', animalRu: 'Енот', nameRu: 'Цифра', nameEn: 'Digital', subtopics: [
+      { name: 'Киберзащита и Мошенники', desc: 'Новые схемы обмана, критические патчи ОС' },
+      { name: 'ИИ и Софт', desc: 'Важные обновления нейросетей и рабочих программ' },
+      { name: 'Блокировки и Доступ', desc: 'Ограничения сервисов, мессенджеров, VPN' },
+      { name: 'Связь и Подписки', desc: 'Скрытая смена тарифов операторов и сервисов' }
+    ]},
+    home: { id: 'home', totem: '🐹', animalRu: 'Хомяк', nameRu: 'Дом', nameEn: 'Home', subtopics: [
+      { name: 'ЖКХ и Счета', desc: 'Тарифы, правила поверки счетчиков, субсидии' },
+      { name: 'Ипотека и Покупка', desc: 'Льготные программы, ставки, налоги при сделке' },
+      { name: 'Аренда и Ремонт', desc: 'Правила сдачи жилья, перепланировки, шум' }
+    ]},
+    family: { id: 'family', totem: '🐘', animalRu: 'Слон', nameRu: 'Семья и Дети', nameEn: 'Family & Kids', subtopics: [
+      { name: 'Выплаты и Пособия', desc: 'Маткапитал, льготы, налоговые вычеты на детей' },
+      { name: 'Сады, Школы и Вузы', desc: 'Правила зачисления, экзамены, каникулы' },
+      { name: 'Детская безопасность', desc: 'Отзыв детских товаров/питания, законы о детях' }
+    ]},
+    health: { id: 'health', totem: '🦌', animalRu: 'Антилопа', nameRu: 'Здоровье', nameEn: 'Health', subtopics: [
+      { name: 'Лекарства и Аптеки', desc: 'Рецептурные списки, дефицит или отзыв препаратов' },
+      { name: 'Медицина и Страховки', desc: 'Правила ОМС/ДМС, больничные, чекапы' },
+      { name: 'Санитарная обстановка', desc: 'Сезонные вспышки, карантины, нормы' }
+    ]},
+    travel: { id: 'travel', totem: '🦢', animalRu: 'Перелетная птица', nameRu: 'Путешествия', nameEn: 'Travel', subtopics: [
+      { name: 'Визы и Границы', desc: 'Режимы въезда, биометрия, сроки пребывания' },
+      { name: 'Налоговое резидентство', desc: 'Правила для тех, кто живет на 2+ страны' },
+      { name: 'Авиа и Страховки', desc: 'Правила провоза багажа, отмена рейсов, медстраховки' }
+    ]}
+  };
+  const ALL_TILE_IDS = Object.keys(TILES_DB);
+
+  const INITIAL_SIGNALS = [
+    { id: 'sig-glob-1', country: 'GLOBAL', tile: 'digital', subtopic: 'Киберзащита и Мошенники', severity: 'red', stage: 'Критическое обновление • Мир', isCity: false, title: 'Вышел экстренный патч безопасности для iOS, Android и Chrome', what: 'Закрыта уязвимость нулевого дня в обработке веб-шрифтов и мессенджеров, позволяющая перехватывать сессии без клика.', who: 'Все владельцы смартфонов и рабочих ноутбуков в любой стране.', action: 'Обновите браузер Chrome/Safari и систему телефона сегодня до конца дня.', sourceLabel: 'Бюллетень безопасности (cve.org / Apple / Google)', sourceUrl: 'https://www.cve.org', herdCount: 1840, safeMarker: 'Обновление ОС и браузера: Установлен патч декабря', toolLabel: '🛡️ Чек-лист обновления', toolContent: '1. Настройки телефона -> Основные -> Обновление ПО.\n2. Chrome -> Справка -> О браузере Chrome (перезапустить).\n3. Проверьте активные сеансы в Telegram.' },
+    { id: 'sig-glob-2', country: 'GLOBAL', tile: 'work', subtopic: 'Рынок и ИИ в работе', severity: 'yellow', stage: 'Обновление платформ • Мир', isCity: false, title: 'Крупные ИИ-сервисы и биржи фриланса обновили политику комплаенса', what: 'Введены новые правила маркировки коммерческого ИИ-контента и обязательная верификация налогового статуса при выводе средств.', who: 'Удаленные специалисты, дизайнеры, разработчики и авторы контента.', action: 'Проверьте раздел Tax Info / Payouts в рабочих аккаунтах, чтобы не заморозили выплаты.', sourceLabel: 'Сводка обновлений условий (Terms of Service)', sourceUrl: 'https://www.upwork.com', herdCount: 730, safeMarker: 'Рабочие аккаунты: Налоговая форма подтверждена', toolLabel: '📋 Список проверки', toolContent: '1. Заполнена ли форма W-8BEN / местный аналог.\n2. Актуален ли резервный способ вывода средств.' },
+    { id: 'sig-ge-1', country: 'GE', tile: 'travel', subtopic: 'Визы и Границы', severity: 'red', stage: 'Вступает в силу с 1 числа • Грузия', isCity: false, title: 'Обязательная медицинская страховка для всех въезжающих в Грузию', what: 'Пограничная служба вводит обязательную проверку действующего полиса медстрахования на весь срок пребывания при пересечении границы.', who: 'Туристы, экспаты и выезжающие на визаран.', action: 'Оформите полис заранее и сохраните PDF-копию на английском или грузинском языке в телефон.', sourceLabel: 'Правительство Грузии / Погранслужба (gov.ge)', sourceUrl: 'https://www.gov.ge', herdCount: 912, safeMarker: 'Медстраховка в Грузии: Проверить дату окончания', toolLabel: '🧭 Требования к полису', toolContent: 'Минимальное покрытие — от 30 000 GEL. Полис должен действовать с первого дня въезда и покрывать экстренную госпитализацию.' },
+    { id: 'sig-ge-2', country: 'GE', tile: 'money', subtopic: 'Банки, Вклады и Кредиты', severity: 'yellow', stage: 'Комплаенс банков • Грузия', isCity: false, title: 'TBC и Bank of Georgia обновили запрос подтверждения источника средств', what: 'При регулярных входящих переводах из-за рубежа свыше $3 000/мес банки запрашивают актуальную выписку или контракт в мобильном приложении.', who: 'Владельцы счетов в грузинских банках и ИП (Small Business 1%).', action: 'Подготовьте PDF-договор и выписку из налогового кабинета rs.ge на случай автоматического запроса.', sourceLabel: 'Комплаенс-уведомления TBC / BoG', sourceUrl: 'https://www.tbcbank.ge', herdCount: 540, safeMarker: 'Счет в Грузии / ИП 1%: Декларация до 15 числа', toolLabel: '📄 Пакет документов для банка', toolContent: '1. Выписка о регистрации ИП и статусе Малого бизнеса (rs.ge).\n2. Действующий контракт на английском языке.\n3. Выписка о движении средств за 3 месяца.' },
+    { id: 'sig-ge-3', country: 'GE', tile: 'home', subtopic: 'ЖКХ и Счета', severity: 'yellow', stage: 'Городское уведомление • Батуми', isCity: true, city: 'Батуми', title: 'Плановое отключение газа и воды в ряде районов из-за ремонта магистрали', what: 'Коммунальные службы проводят переврезку сетей: подача будет приостановлена с 10:00 до 18:00.', who: 'Жители и арендаторы квартир в городе.', action: 'Проверьте ваш район в списке улиц и закройте краны перед выходом из дома.', sourceLabel: 'Муниципальный вестник Батуми (batumi.ge)', sourceUrl: 'https://batumi.ge', herdCount: 310, safeMarker: 'ЖКХ Батуми: Лицевые счета Telasi / Batumi Water', toolLabel: '📞 Экстренные службы', toolContent: 'Единая горячая линия по коммунальным авариям: 112 или чат-бот поставщика по номеру абонента.' },
+    { id: 'sig-3', country: 'RU', tile: 'work', subtopic: 'Фриланс, Самозанятые и ИП', severity: 'red', stage: 'Принято • Дедлайн 25 числа • РФ', isCity: false, title: 'Обновлен формат чеков при работе самозанятых с юрлицами', what: 'При получении оплаты от ИП или ООО в чеке обязательно указывать ИНН заказчика и конкретный код услуги без общих формулировок.', who: 'Самозанятые (НПД) и ИП на НПД в РФ.', action: 'Проверьте шаблоны закрывающих чеков в приложении «Мой налог» до закрытия месяца.', sourceLabel: 'ФНС России • Официальное разъяснение (nalog.gov.ru)', sourceUrl: 'https://www.nalog.gov.ru', herdCount: 894, safeMarker: 'Налоговый статус: Самозанятый (НПД) • Проверка чеков', toolLabel: '📄 Формулировка для чека', toolContent: 'Корректно: «Разработка дизайн-макета посадочной страницы по договору №14».' },
+    { id: 'sig-5', country: 'RU', tile: 'home', subtopic: 'ЖКХ и Счета', severity: 'red', stage: 'Вступает в силу • Срок до 20 числа • РФ', isCity: true, title: 'Перерасчет платы за воду без действующей поверки счетчиков', what: 'При просрочке поверки ИПУ начисления автоматически переводятся на повышающий коэффициент 1.5.', who: 'Собственники квартир в РФ, оплачивающие ЖКХ по счетчикам.', action: 'Сверьте дату следующей поверки в квитанции ЕПД или реестре ФГИС «Аршин».', sourceLabel: 'ФГИС «Аршин» (fgis.gost.ru)', sourceUrl: 'https://fgis.gost.ru', herdCount: 529, safeMarker: 'Счетчик воды (ИПУ): Напомнить о поверке за 30 дней', toolLabel: '🔍 Инструкция проверки', toolContent: 'Откройте платежку ЖКХ -> колонка «Дата следующей поверки».' },
+    { id: 'sig-6', country: 'RU', tile: 'family', subtopic: 'Выплаты и Пособия', severity: 'yellow', stage: 'Обновление правил • РФ', isCity: false, title: 'Упрощен порядок переоформления единого пособия на детей', what: 'При продлении выплаты на новый 12-месячный срок справки о доходах подтягиваются автоматически.', who: 'Семьи с детьми до 17 лет в РФ.', action: 'Подайте электронное заявление в последний месяц текущего периода выплат.', sourceLabel: 'Социальный фонд России (sfr.gov.ru)', sourceUrl: 'https://sfr.gov.ru', herdCount: 710, safeMarker: 'Единое пособие на детей: Окно продления (12 мес.)', toolLabel: '📅 Расчет окна подачи', toolContent: 'Подать заявление можно с 1-го числа последнего месяца текущего срока выплаты.' },
+    { id: 'sig-kz-1', country: 'KZ', tile: 'travel', subtopic: 'Налоговое резидентство', severity: 'yellow', stage: 'Напоминание КГД • Казахстан', isCity: false, title: 'Обновлены формы всеобщего декларирования активов для резидентов', what: 'Уточнен порядок отражения зарубежных брокерских счетов и цифровых активов в декларации формы 270.00.', who: 'Налоговые резиденты Казахстана и обладатели ВНЖ.', action: 'Сверьте остатки на зарубежных счетах на 31 декабря перед подачей отчетности.', sourceLabel: 'Комитет госдоходов МФ РК (kgd.gov.kz)', sourceUrl: 'https://kgd.gov.kz', herdCount: 420, safeMarker: 'Декларация РК (ф. 270.00): Подготовка выписок', toolLabel: '📋 Чек-лист по счетам', toolContent: 'Подготовьте справки об остатках по всем иностранным счетам, где сумма превышает установленный порог МРП.' },
+    { id: 'sig-rs-1', country: 'RS', tile: 'travel', subtopic: 'Визы и Границы', severity: 'red', stage: 'Миграционный контроль • Сербия', isCity: false, title: 'Электронная подача на продление ВНЖ (Privremeni boravak) за 30 дней', what: 'Портал eUprava обновил требования к сканам подтверждения адреса (Beli karton) и медстраховки при продлении.', who: 'Резиденты Сербии с истекающим сроком боравка.', action: 'Подайте заявку не позднее чем за 30 дней до окончания текущего разрешения.', sourceLabel: 'Портал МВД Сербии (welcometoserbia.gov.rs)', sourceUrl: 'https://welcometoserbia.gov.rs', herdCount: 365, safeMarker: 'Боравак в Сербии: Подача на продление за 30 дней', toolLabel: '🧭 Список файлов для eUprava', toolContent: '1. Актуальный Beli karton.\n2. Выписка из сербского банка.\n3. Полис медстрахования.' },
+    { id: 'sig-chat-1', country: 'GLOBAL', tile: 'travel', subtopic: 'Визы и Границы', severity: 'yellow', isCommunity: true, stage: '💬 Полевой радар • Подтвердили 24 чел.', isCity: false, title: 'Усиленный выборочный досмотр на наземных КПП: время прохождения до 5 часов', what: 'Путешественники в профильных чатах погранпереходов отмечают введение ручной проверки документов и обратных билетов.', who: 'Выезжающие на наземном транспорте в ближайшие сутки.', action: 'Закладывайте резерв времени +4 часа к стыковкам и держите бронь жилья под рукой.', sourceLabel: 'Чат погранперехода (24 подтверждения)', sourceUrl: 'https://t.me', herdCount: 24, safeMarker: 'Маршрут через КПП: Заложить +4 часа резерва', toolLabel: '🧭 Чек-лист на границу', toolContent: '1. Распечатанные бронь жилья и страховка.\n2. Запас воды и заряженный пауэрбанк.' }
+  ];
+
+  const PULSE_SIGNALS = [
+    { id: 'pulse-1', tile: 'pulse', subtopic: 'Пульс дня • 🌍 Мировая экономика', severity: 'yellow', stage: 'Факт дня • 12:00', isCity: false, title: 'Ведущие центробанки сохранили базовые ставки без резких сдвигов', what: 'Глобальные регуляторы взяли паузу в изменении ставок. Волатильность основных валютных пар и условий по вкладам остается умеренной.', who: 'Вкладчики, инвесторы и те, кто держит средства в нескольких валютах.', action: 'Срочных действий не требуется — пересматривайте валютную корзину в плановом режиме.', sourceLabel: 'Сводка мировых регуляторов (BIS / ФРС / ЦБ)', sourceUrl: 'https://www.bis.org', herdCount: 1420, safeMarker: 'Валютная корзина: Плановая проверка раз в месяц', toolLabel: '📊 Сводка по ставкам', toolContent: 'Резких изменений доходности по депозитам и облигациям в ближайшие 2 недели не ожидается.' },
+    { id: 'pulse-2', tile: 'pulse', subtopic: 'Пульс дня • 🌍 Кибербезопасность', severity: 'red', stage: 'Факт дня • 12:00', isCity: false, title: 'Международная волна фишинга под видом налоговых и почтовых уведомлений', what: 'Злоумышленники рассылают поддельные ссылки на оплату «таможенной пошлины» или «подтверждение статуса резидента» в мессенджерах.', who: 'Все пользователи мессенджеров и электронной почты в любой стране.', action: 'Не переходите по ссылкам из входящих сообщений — проверяйте статусы только в официальных приложениях.', sourceLabel: 'Международный центр киберугроз', sourceUrl: 'https://www.cisa.gov', herdCount: 1180, safeMarker: '2FA на почте и в банках: Включено', toolLabel: '🛡️ 3 правила защиты', toolContent: '1. Ведомства не присылают ссылки на оплату в мессенджеры.\n2. Проверяйте доменное имя до первого слеша.\n3. Включите двухфакторную аутентификацию.' }
+  ];
+
+  const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, ch => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[ch]));
+  const safeHttpUrl = value => /^https?:\/\//i.test(String(value || '')) ? escapeHtml(value) : '#';
+  const formatIsoDate = iso => /^\d{4}-\d{2}-\d{2}$/.test(iso || '') ? iso.split('-').reverse().join('.') : '';
+
+  const mapCardEntry = entry => {
+    if (!entry || !entry.card) return null;
+    const card = entry.card;
+    const tile = TILES_DB[card.tile];
+    if (!tile || !tile.subtopics.some(item => item.name === card.subtopic)) return null;
+    if (!['red', 'yellow'].includes(card.severity)) return null;
+    const date = formatIsoDate(card.effective_date);
+    let stage = card.stage === 'draft' ? 'Проект' : card.stage === 'in_force' ? 'Действует' : 'Принято';
+    if (date) stage = card.stage === 'in_force' ? `Действует с ${date}` : `${stage} • с ${date}`;
+    if (entry.editor_review?.status === 'pending') stage += ' • на проверке';
+    const rawTitle = String(card.title || '');
+    const rawAction = String(card.action || '');
+    return {
+      id: String(card.id), country: card.country_scope, tile: card.tile, subtopic: card.subtopic,
+      severity: card.severity, stage: escapeHtml(stage), isCity: !!card.is_city_level, city: escapeHtml(card.city || ''),
+      title: escapeHtml(rawTitle), what: escapeHtml(card.what_changed || ''), who: escapeHtml(card.who_affected || ''),
+      action: escapeHtml(rawAction), sourceLabel: escapeHtml(card.source_name || ''), sourceUrl: safeHttpUrl(card.source_url),
+      herdCount: null, safeMarker: escapeHtml(card.safe_marker_template || ''), toolLabel: null, toolContent: null,
+      rawTitle, rawAction
+    };
+  };
+  const LIVE_SIGNALS = ((window.RADAR_CARDS && window.RADAR_CARDS.cards) || []).map(mapCardEntry).filter(Boolean);
+
+  const state = {
+    lang: 'ru', uiTheme: 'stone', tierMode: 'trial',
+    freeActiveTiles: ['work', 'money', 'digital', 'travel'],
+    activeSubtopicsByTile: { work: [0], money: [0], digital: [0], home: [0], family: [0], health: [0], travel: [0] },
+    freeSubLockedByTile: {}, country: 'RU', city: 'Москва', homeCountry: 'NONE',
+    communitySignals: false, morningCoffee: false, quietHours: true, haptic: true,
+    activeSignals: [...structuredClone(INITIAL_SIGNALS), ...LIVE_SIGNALS],
+    acceptedLog: [{ id: 'log-init-1', date: '13 дек 2026', tile: 'Деньги', title: 'Лимит беспошлинного ввоза товаров для личного пользования сохранен', action: 'Принято к сведению • Периметр подтвержден' }],
+    mySafeItems: [
+      { id: 'safe-1', tag: 'Налоговый статус', value: 'Самозанятый (НПД) • Лимит 2.4 млн ₽/год', deadline: 'Контроль чеков до 25 числа' },
+      { id: 'safe-2', tag: 'Документы', value: 'Загранпаспорт РФ (обезличенно)', deadline: 'Действует до 11.2028' }
+    ],
+    currentStack: [], currentIndex: 0, currentTileContext: null
+  };
+
+  const $ = id => document.getElementById(id);
+  const isFullPro = () => ['trial', 'day7', 'pro'].includes(state.tierMode);
+  const vibrate = (ms = 16) => state.haptic && navigator.vibrate?.(ms);
+
+  const isSignalRelevantToGeo = s => {
+    if (s.country === 'GLOBAL') return true;
+    if (s.country === state.country) {
+      return !(isFullPro() && s.isCity && s.city && s.city !== state.city);
+    }
+    return isFullPro() && state.homeCountry !== 'NONE' && s.country === state.homeCountry && !s.isCity;
+  };
+  const getTileSignals = id => {
+    const activeNames = isFullPro()
+      ? null
+      : (state.activeSubtopicsByTile[id] || [0]).map(i => TILES_DB[id]?.subtopics[i]?.name).filter(Boolean);
+    return state.activeSignals.filter(s =>
+      s.tile === id &&
+      isSignalRelevantToGeo(s) &&
+      (!s.isCommunity || (state.communitySignals && isFullPro())) &&
+      (!activeNames || activeNames.includes(s.subtopic))
+    );
+  };
+
+  function showToast(msg) {
+    const t = $('toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  function copyText(text, msg) {
+    const ta = Object.assign(document.createElement('textarea'), { value: text });
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+    showToast(msg); closeModal();
+  }
+
+  function openModal(title, html) {
+    $('modalTitle').textContent = title; $('modalBody').innerHTML = html; $('actionModal').classList.add('open');
+  }
+  const closeModal = e => (!e || e.target.id === 'actionModal') && $('actionModal').classList.remove('open');
+
+  function showScreen(name) {
+    document.querySelectorAll('.screen').forEach(s => { s.classList.remove('active'); s.scrollTop = 0; });
+    const target = $('screen-' + name); target.classList.add('active'); target.scrollTop = 0;
+  }
+
+  function enterRadar() {
+    vibrate(25); $('welcomeSplash').classList.add('hidden'); syncTierUI(); renderDashboard(); showScreen('dashboard');
+  }
+
+  function setUiTheme(theme) {
+    vibrate(14); state.uiTheme = theme; $('appShell').setAttribute('data-theme', theme);
+    ['stone', 'cashmere'].forEach(t => $('theme-' + t).classList.toggle('active', t === theme));
+    showToast(theme === 'stone' ? 'Палитра: Сланец / Камень' : 'Палитра: Кашемир / Лён');
+  }
+
+  function setTierMode(mode) {
+    vibrate(18); state.tierMode = mode;
+    if (mode !== 'free') state.freeSubLockedByTile = {};
+    syncTierUI(); renderDashboard();
+    showToast({ trial: 'Режим: Триал PRO (Дни 1–6 — Full)', day7: 'Режим: День 7 (Предупреждение за 24ч)', free: 'Режим: День 8+ FREE (4 темы + Пульс)', pro: 'Режим: Полная подписка PRO (Full)' }[mode]);
+  }
+
+  function syncTierUI() {
+    const full = isFullPro();
+    $('headerTierBadge').textContent = { trial: 'PRO • 7Д', day7: 'ОСТАЛСЯ 1Д', free: 'FREE', pro: 'PRO' }[state.tierMode];
+    ['trial', 'day7', 'free', 'pro'].forEach(m => $('sim-' + m)?.classList.toggle('active', state.tierMode === m));
+    $('trialWarningBanner').classList.toggle('show', state.tierMode === 'day7');
+    $('communityToggle')?.classList.toggle('on', state.communitySignals && full);
+    $('pulseSummaryText').textContent = state.tierMode === 'day7'
+      ? '⏳ Напоминание: завтра завершается 7-дневный PRO-триал. Зафиксируйте 4 темы.'
+      : 'Глобальные и региональные факты за день без мнений. Нажмите, чтобы пролистать.';
+    const second = (full && state.homeCountry !== 'NONE' && state.homeCountry !== state.country) ? COUNTRY_FLAGS[state.homeCountry] : 'не выбран';
+    const primary = full ? `${COUNTRY_FLAGS[state.country]} (${state.city})` : COUNTRY_FLAGS[state.country];
+    if ($('settingsGeoSummary')) $('settingsGeoSummary').textContent = `Основной: ${primary} • Второй: ${second}`;
+  }
+
+  const goHome = () => { renderDashboard(); showScreen('dashboard'); };
+
+  function toggleLang() {
+    state.lang = state.lang === 'ru' ? 'en' : 'ru';
+    $('langBtn').textContent = state.lang.toUpperCase();
+    $('welcomeOfferText').textContent = state.lang === 'ru'
+      ? 'Отсеиваем 99% инфошума и показываем только то, что экономит Ваши время и деньги'
+      : 'We filter out 99% of info-noise and show only what saves your time and money';
+    showToast(state.lang === 'ru' ? 'Язык: RU' : 'Language: EN'); renderDashboard();
+  }
+
+  function openGeoModal() {
+    const full = isFullPro();
+    const countryOpts = Object.keys(CITIES_BY_COUNTRY).map(c => `<option value="${c}" ${state.country === c ? 'selected' : ''}>${COUNTRY_FLAGS[c]}</option>`).join('');
+    const cityOpts = (CITIES_BY_COUNTRY[state.country] || ['Москва']).map(c => `<option value="${c}" ${state.city === c ? 'selected' : ''}>📍 ${c}</option>`).join('');
+    const secondOpts = ['NONE', ...Object.keys(CITIES_BY_COUNTRY)].map(c => `<option value="${c}" ${state.homeCountry === c ? 'selected' : ''}>${c === 'NONE' ? 'Только страна пребывания + 🌍 Мир' : COUNTRY_FLAGS[c]}</option>`).join('');
+    openModal('🌍 Гео-контуры наблюдения', `
+      <p class="txt-muted" style="margin-bottom:10px;">Слой <strong>🌍 Мир</strong> (ИИ, киберугрозы, авиа) включен всегда.</p>
+      <div class="mono-cap" style="margin-bottom:5px;">1. ГДЕ ЖИВУ СЕЙЧАС${full ? ' + ФИЛЬТР [ГОРОД]' : ''}</div>
+      <div class="select-row" style="margin-bottom:10px;">
+        <select class="dark-select" id="modalCountrySel" onchange="refreshModalCities()">${countryOpts}</select>
+        <select class="dark-select" id="modalCitySel" ${full ? '' : 'disabled'}>${cityOpts}</select>
+      </div>
+      <div class="mono-cap" style="margin-bottom:5px;">2. ВТОРОЙ КОНТУР (СТРАНА ПАСПОРТА / АКТИВОВ)</div>
+      <select class="dark-select" id="modalHomeCountrySel" style="margin-bottom:12px;" ${full ? '' : 'disabled'}>${secondOpts}</select>
+      ${full ? '' : '<div class="txt-muted" style="margin-bottom:10px;">🔒 Второй гео-контур и выбор города доступны в Триале 7д и PRO.</div>'}
+      <button class="btn btn-primary w-full" onclick="saveGeoSettings()">Применить гео-контур</button>`);
+  }
+
+  const refreshModalCities = () => $('modalCitySel').innerHTML = (CITIES_BY_COUNTRY[$('modalCountrySel').value] || ['Москва']).map(c => `<option value="${c}">📍 ${c}</option>`).join('');
+
+  function saveGeoSettings() {
+    state.country = $('modalCountrySel').value; state.city = $('modalCitySel').value;
+    if (isFullPro() && $('modalHomeCountrySel')) state.homeCountry = $('modalHomeCountrySel').value;
+    const locatorLabel = isFullPro() ? `${state.city} + 🌍 Мир` : `${COUNTRY_FLAGS[state.country]} + 🌍 Мир`;
+    syncTierUI(); renderDashboard(); closeModal(); showToast(`Локатор: ${locatorLabel}`);
+  }
+
+  function renderDashboard() {
+    const full = isFullPro();
+    const secondGeo = (full && state.homeCountry !== 'NONE' && state.homeCountry !== state.country) ? ` + ${COUNTRY_FLAGS[state.homeCountry]}` : '';
+    $('dashRegionLabel').textContent = full ? `${state.city}${secondGeo} + 🌍 Мир` : `${COUNTRY_FLAGS[state.country]} + 🌍 Мир (FREE: 4 темы)`;
+    $('pulseScheduleTag').textContent = state.morningCoffee ? '07:30 / 12:00 / 20:00' : '12:00 / 20:00';
+
+    $('dashboardTilesGrid').innerHTML = ALL_TILE_IDS.map(tid => {
+      const t = TILES_DB[tid], unlocked = full || state.freeActiveTiles.includes(tid), sigs = getTileSignals(tid);
+      const status = sigs.some(s => s.severity === 'red') ? 'red' : sigs.some(s => s.severity === 'yellow') ? 'yellow' : 'green';
+      const badge = !unlocked ? 'PRO 🔒' : (status === 'red' ? `${sigs.length} СРОЧНО` : status === 'yellow' ? `${sigs.length} ОБНОВЛ.` : 'ЧИСТО');
+      return `
+        <div class="radar-tile status-${status} ${unlocked ? '' : 'tile-locked'}" onclick="openTileSubtopics('${tid}')">
+          <div class="flex-between" style="align-items:flex-start; margin-bottom:6px;">
+            <div class="tile-totem" title="${t.animalRu}">${t.totem}</div>
+            <div class="status-beacon ${unlocked ? status : 'locked'}"><span>${unlocked ? '●' : ''}</span><span>${badge}</span></div>
+          </div>
+          <div>
+            <div class="tile-title">${state.lang === 'ru' ? t.nameRu : t.nameEn}</div>
+            <div class="tile-sub">${sigs[0]?.title || 'Дельт за 24ч нет. Все правила стабильны.'}</div>
+            <div class="tile-footer-sub"><span>Подтемы: ${full ? t.subtopics.length : (unlocked ? 1 : 0)}/${t.subtopics.length}</span><span>${unlocked ? 'Открыть →' : 'PRO'}</span></div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  function openTileSubtopics(tid) {
+    vibrate(14);
+    const full = isFullPro(), t = TILES_DB[tid];
+    if (!full && !state.freeActiveTiles.includes(tid)) {
+      return openModal(`${t.totem} ${t.nameRu} — Контур PRO`, `
+        <p class="txt-muted" style="font-size:13px; margin-bottom:12px;">В бесплатном режиме доступны <strong>4 базовые темы + Пульс дня</strong> (по 1 подтеме в каждой). Чтобы открыть все 7 тем и 24 подтемы без ограничений, подключите <strong>РАДАР PRO</strong>.</p>
+        <button class="btn btn-primary w-full" onclick="closeModal(); setTierMode('pro');">Открыть Full в PRO</button>`);
+    }
+    state.currentTileContext = tid;
+    const total = t.subtopics.length, locked = state.freeSubLockedByTile[tid];
+    const activeIdx = full ? t.subtopics.map((_, i) => i) : (state.activeSubtopicsByTile[tid] || [0]);
+
+    $('subtopicsHeaderTitle').textContent = `${t.totem} ${t.nameRu} • Подтемы`;
+    $('subtopicsLimitBadge').textContent = full ? (state.tierMode === 'pro' ? `PRO: все ${total}` : `ТРИАЛ: все ${total}`) : `FREE: 1 из ${total} 🔒`;
+    $('unlockAllSubBtn').style.display = state.tierMode === 'pro' ? 'none' : 'inline-flex';
+    $('subtopicsHintText').textContent = state.tierMode === 'day7'
+      ? '⏳ День 7: нажмите на ту подтему, которую хотите оставить активной завтра при переходе на FREE.'
+      : state.tierMode === 'free'
+        ? (locked ? '🔒 Подтема зафиксирована в FREE (повторная смена раз в 7 дн.). В PRO открыты все подтемы.' : '✨ Первая настройка в FREE: выберите любую 1 подтему для этого контура — после выбора она зафиксируется на 7 дней.')
+        : 'В PRO-триале и PRO открыты все подтемы этого контура одновременно.';
+
+    const cnt = getTileSignals(tid).length;
+    $('openSignalsFromSubBtn').textContent = cnt ? `Перейти к сигналам (${cnt}) →` : 'Проверить статус периметра →';
+
+    $('subtopicsGrid').innerHTML = t.subtopics.map((sub, i) => {
+      const active = activeIdx.includes(i);
+      const badge = active ? '<span class="chip green">Активно ✓</span>' : (state.tierMode === 'free' && !locked ? '<span class="chip city">Выбрать</span>' : '<span class="chip">PRO 🔒</span>');
+      return `<div class="subtopic-tile ${active ? 'active' : ''} ${!full && !active && locked ? 'locked' : ''}" onclick="selectSubtopic('${tid}', ${i})">
+        <div><div style="font-weight:700; font-size:13.5px; margin-bottom:2px;">${sub.name}</div><div style="font-size:11.5px; color:var(--text-secondary);">${sub.desc}</div></div>
+        <div>${badge}</div>
+      </div>`;
+    }).join('');
+    showScreen('subtopics');
+  }
+
+  function selectSubtopic(tid, i) {
+    vibrate(12);
+    if (state.tierMode === 'trial' || state.tierMode === 'pro') return showToast('Сейчас активны все подтемы контура');
+    if (state.tierMode === 'day7' || !state.freeSubLockedByTile[tid]) {
+      state.activeSubtopicsByTile[tid] = [i]; state.freeSubLockedByTile[tid] = true;
+      showToast(`Подтема зафиксирована на 7 дней: ${TILES_DB[tid].subtopics[i].name}`);
+      return openTileSubtopics(tid);
+    }
+    if ((state.activeSubtopicsByTile[tid] || [0])[0] === i) return openStack(tid);
+    showToast('⏳ Кулдаун FREE: смена подтемы раз в 7 дн. (в PRO — без ограничений)');
+  }
+
+  function openFixPerimeterModal() {
+    const rows = ALL_TILE_IDS.map(tid => {
+      const t = TILES_DB[tid], checked = state.freeActiveTiles.includes(tid), cur = (state.activeSubtopicsByTile[tid] || [0])[0];
+      const opts = t.subtopics.map((s, i) => `<option value="${i}" ${i === cur ? 'selected' : ''}>${s.name}</option>`).join('');
+      return `<div class="fix-row">
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:13px; font-weight:600;">
+          <input type="checkbox" class="fix-tile-cb" value="${tid}" ${checked ? 'checked' : ''} onchange="limitFixCheckboxes(this)">
+          <span>${t.totem} ${t.nameRu}</span>
+        </label>
+        <select class="mini-select" id="fix-sub-${tid}" style="display:${checked ? 'block' : 'none'};">${opts}</select>
+      </div>`;
+    }).join('');
+    openModal('⏳ Фиксация 4 тем и подтем перед 8-м днем', `
+      <p class="txt-muted" style="margin-bottom:8px;">Отметьте <strong>4 темы</strong> и выберите по <strong>1 нужной подтеме</strong> в каждой для FREE (+ Пульс дня):</p>
+      <div class="info-box">${rows}</div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-secondary btn-sm flex-1" onclick="confirmFixTiles()">Сохранить выбор</button>
+        <button class="btn btn-primary btn-sm flex-1" onclick="closeModal(); setTierMode('pro')">Оставить все 7 (PRO)</button>
+      </div>`);
+  }
+
+  function limitFixCheckboxes(el) {
+    if (document.querySelectorAll('.fix-tile-cb:checked').length > 4) { el.checked = false; return showToast('В FREE можно выбрать максимум 4 темы'); }
+    const sel = $('fix-sub-' + el.value); if (sel) sel.style.display = el.checked ? 'block' : 'none';
+  }
+
+  function confirmFixTiles() {
+    const picked = [...document.querySelectorAll('.fix-tile-cb:checked')].map(x => x.value);
+    if (!picked.length) return showToast('Выберите хотя бы 1 тему');
+    state.freeActiveTiles = picked;
+    picked.forEach(tid => {
+      const sel = $('fix-sub-' + tid); if (sel) state.activeSubtopicsByTile[tid] = [Number(sel.value)];
+      state.freeSubLockedByTile[tid] = true;
+    });
+    closeModal(); showToast(`Зафиксировано: ${picked.length} тем и выбранные подтемы`);
+  }
+
+  function openStack(tid) {
+    vibrate(15); state.currentTileContext = tid; state.currentIndex = 0;
+    if (tid === 'pulse') {
+      state.currentStack = structuredClone(PULSE_SIGNALS);
+      $('stackTileName').textContent = '🐜 Пульс дня • Мир + Регион';
+    } else {
+      const t = TILES_DB[tid]; state.currentStack = [...getTileSignals(tid)];
+      $('stackTileName').textContent = `${t.totem} ${t.nameRu} • ${t.animalRu}`;
+    }
+    renderCurrentCard(); showScreen('stack');
+  }
+  const openPulseStack = () => openStack('pulse');
+
+  function renderCurrentCard() {
+    const stage = $('cardStage'); $('screen-stack').scrollTop = 0;
+    if (state.currentIndex >= state.currentStack.length) {
+      $('stackCounter').textContent = '0 / 0';
+      stage.innerHTML = `<div class="perimeter-clear-box">
+        <div class="clear-shield">🛡️</div>
+        <div class="mono-cap" style="color:var(--status-green); letter-spacing:.08em; margin-bottom:6px;">ZERO INBOX ДОСТИГНУТ</div>
+        <h2 style="font-size:20px; font-weight:700; margin-bottom:8px;">Периметр чист</h2>
+        <p class="txt-muted" style="font-size:13px; margin-bottom:18px;">Все сигналы в этом контуре разобраны. Плитка переведена в зеленый статус спокойствия.</p>
+        <button class="btn btn-primary w-full" onclick="goHome()">Вернуться на Дашборд</button>
+      </div>`;
+      return;
+    }
+
+    const card = state.currentStack[state.currentIndex], full = isFullPro();
+    const geoBadge = card.country
+      ? (card.isCity ? (card.city ? `📍 [${card.city}]` : '📍 [Город]') : COUNTRY_FLAGS[card.country])
+      : '';
+    $('stackCounter').textContent = `${state.currentIndex + 1} / ${state.currentStack.length}`;
+
+    stage.innerHTML = `
+      <div class="signal-card border-${card.severity}" id="activeSignalCard">
+        <div class="card-meta-top">
+          <span class="chip ${card.severity === 'red' ? 'red' : 'yellow'}">${card.stage}</span>
+          ${geoBadge ? `<span class="chip city">${geoBadge}</span>` : ''}
+          <span class="chip">${card.subtopic}</span>
+        </div>
+        <h2 class="card-headline">${card.title}</h2>
+        <div class="card-block"><div class="card-block-label">1. Что изменилось</div><div class="card-block-text">${card.what}</div></div>
+        <div class="card-block"><div class="card-block-label">2. На кого влияет</div><div class="card-block-text">${card.who}</div></div>
+        <div class="card-block" style="border-color:var(--accent-radar-border);"><div class="card-block-label">3. Что сделать</div><div class="card-block-text">${card.action}</div></div>
+        <div class="flex-between" style="margin:8px 0; gap:8px;">
+          <a class="source-link-inline" href="${card.sourceUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">🔗 ${card.sourceLabel} ↗</a>
+          ${Number.isFinite(card.herdCount) ? `<span class="herd-counter" title="Коллективный фильтр">👥 ${card.herdCount}</span>` : ''}
+        </div>
+        <div class="card-tools-row">
+          ${card.toolLabel ? `<button class="tool-btn" onclick="openCardTool()"><span>${card.toolLabel}</span><span>${full ? '→' : 'PRO 🔒'}</span></button>` : ''}
+          <button class="safe-pin-btn" onclick="saveMarkerToSafe()">🔐 В Сейф</button>
+        </div>
+      </div>
+      <div class="swipe-dock-round">
+        <div class="round-action-wrap"><button class="round-btn noise" onclick="swipeCard('left')">✕</button><span class="round-hint">← Шум</span></div>
+        <div class="round-action-wrap"><button class="round-btn share" onclick="openShareCard()">↗</button><span class="round-hint">Переслать</span></div>
+        <div class="round-action-wrap"><button class="round-btn accept" onclick="swipeCard('right')">✓</button><span class="round-hint">Принято →</span></div>
+      </div>`;
+
+    const el = $('activeSignalCard');
+    let startX = 0, curX = 0;
+    el.addEventListener('touchstart', e => startX = e.touches[0].clientX, { passive: true });
+    el.addEventListener('touchmove', e => {
+      curX = e.touches[0].clientX - startX;
+      if (Math.abs(curX) > 12) el.style.transform = `translateX(${curX * .45}px) rotate(${curX * .03}deg)`;
+    }, { passive: true });
+    el.addEventListener('touchend', () => {
+      if (curX < -85) swipeCard('left'); else if (curX > 85) swipeCard('right'); else el.style.transform = '';
+      curX = 0;
+    });
+  }
+
+  function swipeCard(dir) {
+    const card = state.currentStack[state.currentIndex]; if (!card) return;
+    vibrate(dir === 'right' ? 22 : 12);
+    $('activeSignalCard')?.classList.add(dir === 'left' ? 'swipe-left' : 'swipe-right');
+    state.activeSignals = state.activeSignals.filter(s => s.id !== card.id);
+    if (dir === 'right') {
+      state.acceptedLog.unshift({ id: 'log-' + Date.now(), date: '14 дек 2026', tile: card.tile === 'pulse' ? 'Пульс дня' : TILES_DB[card.tile].nameRu, title: card.title, action: card.action });
+      showToast('Сохранено в Ленту решений');
+    } else showToast('Отмечено как шум • Учтено в калибровке');
+    setTimeout(() => { state.currentIndex++; renderCurrentCard(); }, 220);
+  }
+
+  function saveMarkerToSafe() {
+    const card = state.currentStack[state.currentIndex]; if (!card) return;
+    vibrate(20);
+    if (!isFullPro() && state.mySafeItems.length >= 3) return showToast('В FREE доступно до 3 записей в Моем сейфе (в PRO — безлимит)');
+    state.mySafeItems.unshift({ id: 'safe-' + Date.now(), tag: card.tile === 'pulse' ? 'Безопасность' : TILES_DB[card.tile].nameRu, value: card.safeMarker || card.title, deadline: card.stage });
+    renderSafe(); showToast('🔐 Закреплено в Моем сейфе на устройстве');
+  }
+
+  function openCardTool() {
+    const card = state.currentStack[state.currentIndex]; if (!card || !card.toolLabel) return;
+    if (!isFullPro()) return openModal(card.toolLabel, `<p class="txt-muted" style="font-size:13px; margin-bottom:12px;">Готовые калькуляторы лимитов, шаблоны заявлений и чек-листы доступны в <strong>РАДАР PRO</strong>.</p><button class="btn btn-primary w-full" onclick="closeModal(); setTierMode('pro'); renderCurrentCard();">Подключить PRO</button>`);
+    openModal(card.toolLabel, `<div class="info-box" style="font-size:13px; white-space:pre-line;">${card.toolContent}</div><button class="btn btn-secondary w-full" onclick="copyText(state.currentStack[state.currentIndex].toolContent, 'Скопировано в буфер обмена')">Скопировать текст</button>`);
+  }
+
+  function openShareCard() {
+    const card = state.currentStack[state.currentIndex]; if (!card) return;
+    const shareText = `📡 РАДАР | ${card.rawTitle || card.title}\nЧто сделать: ${card.rawAction || card.action}\nПроверено без шума лент: radar-app.io/ref/ak26`;
+    const proof = Number.isFinite(card.herdCount) ? `Подтвердили: ${card.herdCount} чел.` : `Источник: ${card.sourceLabel}`;
+    openModal('Поделиться предупреждением', `
+      <div class="share-preview-card">
+        <div class="mono-cap" style="margin-bottom:6px;">📡 РАДАР • ПРОВЕРЕННЫЙ СИГНАЛ (ОТСЕЯНО 99.6% ШУМА)</div>
+        <div style="font-weight:700; font-size:14px; margin-bottom:6px;">${card.title}</div>
+        <div class="txt-muted" style="margin-bottom:8px;">👉 ${card.action}</div>
+        <div class="mono-cap" style="color:var(--status-green);">${proof} • radar-app.io/ref/ak26</div>
+      </div>
+      <button class="btn btn-primary w-full" id="copyShareBtn">Скопировать карточку для пересылки</button>`);
+    $('copyShareBtn').onclick = () => copyText(shareText, 'Карточка-предупреждение скопирована');
+  }
+
+  function openAddSafeModal() {
+    if (!isFullPro() && state.mySafeItems.length >= 3) return showToast('Лимит FREE: 3 записи в Моем сейфе. Перейдите в PRO для безлимита.');
+    openModal('Добавить в Мой сейф (Zero-PII)', `
+      <p class="txt-muted" style="margin-bottom:10px;">Не указывайте ФИО и номера паспортов — только обезличенный маркер и срок для Личного Секретаря.</p>
+      <input type="text" id="safeTagInput" class="log-search" placeholder="Категория (напр. ЖКХ, Банк, Виза)">
+      <input type="text" id="safeValInput" class="log-search" placeholder="Маркер (напр. Поверка счетчика ГВС)">
+      <input type="text" id="safeDateInput" class="log-search" placeholder="Срок / Контроль (напр. до 20.05.2027)">
+      <button class="btn btn-primary w-full" onclick="confirmAddSafe()">Сохранить на этом телефоне</button>`);
+  }
+
+  function confirmAddSafe() {
+    const val = $('safeValInput').value.trim(); if (!val) return showToast('Введите название маркера или срока');
+    state.mySafeItems.unshift({ id: 'safe-' + Date.now(), tag: $('safeTagInput').value.trim() || 'Личный контур', value: val, deadline: $('safeDateInput').value.trim() || 'Постоянный контроль' });
+    renderSafe(); closeModal(); showToast('Добавлено в Мой сейф');
+  }
+
+  function openTransferModal() {
+    const key = `RDR-KEY-2026-${state.country}-SAFE(${state.mySafeItems.length})`;
+    openModal('📲 Перенос данных на другой телефон', `
+      <p class="txt-muted" style="font-size:13px; margin-bottom:12px;">Данные «Моего сейфа» хранятся локально на вашем устройстве. Для переноса на новый смартфон скопируйте зашифрованный ключ-снимок:</p>
+      <div class="info-box" style="font-family:var(--font-mono); font-size:11px; word-break:break-all;">${key}</div>
+      <button class="btn btn-primary w-full" id="copyKeyBtn">Скопировать ключ переноса</button>`);
+    $('copyKeyBtn').onclick = () => copyText(key, 'Зашифрованный ключ переноса скопирован');
+  }
+
+  function openDeleteAccountModal() {
+    openModal('🗑️ Удаление аккаунта (GDPR / ЕС)', `
+      <p class="txt-muted" style="font-size:13px; margin-bottom:12px;">В соответствии с регламентом ЕС (GDPR, право на забвение) все локальные данные «Моего сейфа», история журнала и привязка устройства будут безвозвратно стерты.</p>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-secondary flex-1" onclick="closeModal()">Отмена</button>
+        <button class="btn btn-danger flex-1" onclick="confirmDeleteAccount()">Удалить всё навсегда</button>
+      </div>`);
+  }
+
+  function confirmDeleteAccount() {
+    closeModal();
+    showToast('Аккаунт и все локальные данные удалены');
+    setTimeout(() => location.reload(), 500);
+  }
+
+  function openProfile(tab = 'log') {
+    vibrate(12); renderLog(); renderSafe(); syncTierUI(); showScreen('profile'); switchProfileTab(tab);
+  }
+
+  function switchProfileTab(tab) {
+    ['log', 'settings', 'pro'].forEach(t => { $('tab-' + t).classList.toggle('active', t === tab); $('profile-pane-' + t).style.display = t === tab ? 'block' : 'none'; });
+    $('screen-profile').scrollTop = 0;
+  }
+
+  function switchJournalSubtab(sub) {
+    ['decisions', 'safe'].forEach(s => { $('subtab-' + s).classList.toggle('active', s === sub); $('journal-' + s + '-pane').style.display = s === sub ? 'block' : 'none'; });
+  }
+
+  function renderLog() {
+    const q = ($('logSearchInput')?.value || '').toLowerCase().trim();
+    const list = state.acceptedLog.filter(i => [i.title, i.tile, i.action].some(f => f.toLowerCase().includes(q)));
+    $('logListContainer').innerHTML = list.length
+      ? list.map(i => `<div class="log-item"><div class="flex-between" style="font-family:var(--font-mono); font-size:11px; color:var(--text-secondary); margin-bottom:4px;"><span style="color:var(--accent-radar); font-weight:700;">${i.tile}</span><span>${i.date}</span></div><div style="font-weight:700; font-size:13.5px; margin-bottom:4px;">${i.title}</div><div style="font-size:12px; color:var(--status-green); font-weight:600;">✓ ${i.action}</div></div>`).join('')
+      : `<div class="txt-muted" style="text-align:center; padding:24px; font-size:13px;">В Ленте решений пока нет совпадений. Свайпните карточку вправо («Принято»), чтобы зафиксировать ее здесь.</div>`;
+  }
+
+  function renderSafe() {
+    $('safeCountBadge').textContent = state.mySafeItems.length;
+    $('safeListContainer').innerHTML = state.mySafeItems.length
+      ? state.mySafeItems.map(i => `<div class="log-item flex-between" style="align-items:flex-start; gap:8px;"><div><div class="mono-cap" style="margin-bottom:3px;">🔐 ${i.tag}</div><div style="font-weight:700; font-size:13.5px; margin-bottom:3px;">${i.value}</div><div style="font-size:12px; color:var(--status-yellow); font-weight:600;">⏱ ${i.deadline}</div></div><button class="btn-ghost" style="padding:4px 8px; font-size:12px;" onclick="removeSafeItem('${i.id}')">✕</button></div>`).join('')
+      : `<div class="txt-muted" style="text-align:center; padding:20px; font-size:13px;">Мой сейф пуст. Добавьте маркеры или сохраняйте сроки прямо из карточек сигналов.</div>`;
+  }
+
+  const removeSafeItem = id => { state.mySafeItems = state.mySafeItems.filter(x => x.id !== id); renderSafe(); showToast('Запись удалена из Моего сейфа'); };
+
+  function toggleSetting(key, el) {
+    vibrate(14);
+    if (key === 'communitySignals' && !isFullPro()) return showToast('Сигналы из чатов доступны в Триале 7д и тарифе PRO');
+    state[key] = !state[key]; el.classList.toggle('on', state[key]);
+    if (key === 'morningCoffee') showToast(state.morningCoffee ? 'Утренний кофе в 07:30 включен' : 'Утренний кофе отключен');
+    if (key === 'communitySignals') showToast(state.communitySignals ? '💬 Полевой радар (чаты) включен' : '💬 Полевой радар (чаты) выключен');
+  }
+
+  navigator.serviceWorker?.register('./sw.js').catch(() => {});
+  syncTierUI(); renderDashboard(); renderLog(); renderSafe();
+</script>
+</body>
+</html>

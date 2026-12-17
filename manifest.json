@@ -1,0 +1,28 @@
+{
+  "id": "./index.html",
+  "name": "РАДАР — Мониторинг изменений правил",
+  "short_name": "РАДАР",
+  "description": "Персональный комплаенс и информационная гигиена: приборная панель вместо новостной ленты.",
+  "lang": "ru",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#D8DCE0",
+  "theme_color": "#1B4965",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
