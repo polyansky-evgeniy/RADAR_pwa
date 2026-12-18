@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <title>РАДАР — Мониторинг изменений правил</title>
+  <title>RADAR — Мониторинг изменений правил</title>
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#1B4965">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -78,6 +78,7 @@
     .topbar-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
     .radar-logo, .lang-toggle, .profile-btn { width: 36px; height: 36px; border-radius: 10px; font-family: var(--font-mono); font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .themes-toggle { height: 36px; padding: 0 9px; border-radius: 10px; background: var(--bg-card); border: 1px solid var(--border-subtle); color: var(--accent-radar); font-family: var(--font-sans); font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
     .radar-logo, .profile-btn { background: var(--accent-radar); border: 1px solid rgba(255,255,255,.2); color: #F4F7F9; box-shadow: 0 3px 10px rgba(24,32,38,.2); position: relative; }
     .radar-logo span { font-size: 17px; letter-spacing: -.5px; }
     .radar-logo::after, .welcome-ring::after { content: ""; position: absolute; border-radius: 50%; border: 1px dashed rgba(255,255,255,.45); animation: spinSlow 15s linear infinite; }
@@ -88,6 +89,9 @@
     .lang-toggle:hover { border-color: var(--accent-radar); background: var(--bg-card-hover); }
     .profile-btn:hover { background: var(--accent-radar-hover); transform: scale(1.03); }
 
+    .themes-subtopics { display: flex; flex-direction: column; gap: 5px; margin-top: 6px; }
+    .theme-subtopic-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding-top: 6px; border-top: 1px solid var(--border-subtle); }
+    .theme-subtopic-row .theme-subtopic-desc { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
     .pro-badge-mini { font-family: var(--font-mono); font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: var(--accent-radar-bg); color: var(--accent-radar); border: 1px solid var(--accent-radar-border); }
 
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 15px; border-radius: var(--radius-md); font-family: var(--font-sans); font-size: 13.5px; font-weight: 600; border: 1px solid transparent; cursor: pointer; transition: .16s ease; user-select: none; }
@@ -113,7 +117,14 @@
     .welcome-splash.hidden { display: none; }
     .welcome-core { margin: auto 0; display: flex; flex-direction: column; align-items: center; }
     .welcome-ring { width: 76px; height: 76px; border-radius: 22px; background: var(--accent-radar); color: #F4F7F9; font-family: var(--font-mono); font-size: 32px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; animation: pulseRing 2.2s infinite; position: relative; }
-    .welcome-offer { font-size: 19px; font-weight: 700; line-height: 1.32; max-width: 340px; margin-bottom: 16px; }
+    .welcome-offer { font-size: 19px; font-weight: 700; line-height: 1.32; max-width: 340px; margin-bottom: 16px; text-align: center; }
+    .welcome-offer em { font-style: italic; }
+    .prototype-watermark {
+      position: absolute; inset: 0; z-index: 110; display: flex; align-items: center; justify-content: center;
+      pointer-events: none; user-select: none; transform: rotate(-24deg);
+      font-family: var(--font-mono); font-size: clamp(48px, 17vw, 82px); font-weight: 800;
+      letter-spacing: .10em; color: rgba(27,73,101,.11); white-space: nowrap;
+    }
     .trial-notice-card { background: var(--bg-card); border: 1px solid var(--accent-radar-border); border-radius: 14px; padding: 12px 14px; max-width: 360px; text-align: left; }
 
     .dark-select, .log-search { width: 100%; padding: 9px 11px; border-radius: var(--radius-sm); background: var(--bg-card); border: 1px solid var(--border-subtle); color: var(--text-primary); font-family: var(--font-sans); font-size: 12.5px; font-weight: 600; outline: none; }
@@ -131,6 +142,8 @@
     .trial-warning-banner.show { display: flex; }
     .perimeter-bar { padding: 8px 12px; margin-bottom: 10px; font-size: 11.5px; flex-shrink: 0; gap: 8px; cursor: pointer; }
     .perimeter-bar:hover { border-color: var(--accent-radar); }
+    .last-check-line { display: flex; align-items: center; gap: 2px; margin: -2px 3px 9px; font-size: 10.5px; color: var(--text-secondary); }
+    .last-check-line strong { color: var(--text-primary); font-weight: 700; }
     .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--status-green); box-shadow: 0 0 6px rgba(20,108,67,.5); display: inline-block; margin-right: 6px; }
 
     .tiles-grid { gap: 9px; margin-bottom: 12px; }
@@ -181,10 +194,11 @@
     .source-link-inline { color: var(--accent-radar); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; font-size: 11px; }
     .herd-counter { font-family: var(--font-mono); font-size: 10px; font-weight: 600; color: var(--text-secondary); background: var(--bg-elevated); padding: 3px 7px; border-radius: 6px; flex-shrink: 0; }
 
-    .card-tools-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 4px; }
-    .tool-btn { background: var(--bg-elevated); border: 1px solid var(--border-strong); color: var(--text-primary); padding: 9px 11px; border-radius: var(--radius-md); font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
+    .card-tools-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .tool-btn { flex: 1 1 100%; background: var(--bg-elevated); border: 1px solid var(--border-strong); color: var(--text-primary); padding: 9px 11px; border-radius: var(--radius-md); font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
     .tool-btn:hover { border-color: var(--accent-radar); background: var(--bg-card-hover); }
-    .safe-pin-btn { background: var(--accent-radar-bg); border: 1px solid var(--accent-radar-border); color: var(--accent-radar); padding: 9px 11px; border-radius: var(--radius-md); font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .safe-pin-btn { flex: 1 1 auto; background: var(--accent-radar-bg); border: 1px solid var(--accent-radar-border); color: var(--accent-radar); padding: 9px 11px; border-radius: var(--radius-md); font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .remind-pin-btn { flex: 1 1 auto; background: var(--bg-elevated); border: 1px solid var(--border-strong); color: var(--text-primary); padding: 9px 11px; border-radius: var(--radius-md); font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
 
     .swipe-dock-round { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 12px; padding-bottom: 6px; }
     .round-action-wrap { display: flex; flex-direction: column; align-items: center; gap: 3px; }
@@ -230,10 +244,10 @@
 
 <div class="app-shell" id="appShell" data-theme="stone">
   <div class="welcome-splash" id="welcomeSplash">
-    <div class="mono-cap" style="letter-spacing:.08em;">РАДАР • ПРОТОТИП • ДЕМО-ДАННЫЕ</div>
+    <div class="mono-cap" style="letter-spacing:.08em;">RADAR • Твой личный ассистент</div>
     <div class="welcome-core">
       <div class="welcome-ring">R</div>
-      <h1 class="welcome-offer" id="welcomeOfferText">Отсеиваем 99% инфошума и показываем только то, что экономит Ваши время и деньги</h1>
+      <h1 class="welcome-offer" id="welcomeOfferText">Отсеиваем 99% инфошума.<br>Показываем только сигналы, которые берегут ваши <em>деньги, время и спокойствие</em>.</h1>
       <div class="trial-notice-card">
         <div class="flex-between" style="margin-bottom:5px;">
           <span class="mono-cap">🟢 РЕЖИМ: PRO-ТРИАЛ НА 7 ДНЕЙ</span>
@@ -245,18 +259,19 @@
         <p class="txt-muted" style="line-height:1.42; margin-top:8px;">Это прототип для тестирования. Часть карточек демонстрационная.</p>
       </div>
     </div>
-    <button class="btn btn-primary w-full" onclick="enterRadar()">Включить Радар • Зеленой дороги →</button>
+    <button class="btn btn-primary w-full" onclick="enterRadar()">Включить RADAR • Зелёной дороги →</button>
   </div>
 
   <header class="topbar">
     <div class="brand" onclick="goHome()">
       <div class="radar-logo"><span>R</span></div>
       <div class="brand-text">
-        <div class="brand-title"><span>РАДАР</span><span class="pro-badge-mini" id="headerTierBadge">PRO • 7Д</span></div>
-        <div class="brand-sub">Прототип • демо-данные</div>
+        <div class="brand-title"><span>RADAR</span><span class="pro-badge-mini" id="headerTierBadge">PRO • 7Д</span></div>
+        <div class="brand-sub">Твой личный ассистент</div>
       </div>
     </div>
     <div class="topbar-controls">
+      <button class="themes-toggle" onclick="openAllThemes()" title="Все темы и подтемы">Темы</button>
       <button class="lang-toggle" id="langBtn" onclick="toggleLang()" title="Переключить язык">RU</button>
       <button class="profile-btn" onclick="openProfile()" title="Профиль и Бортовой журнал">АК</button>
     </div>
@@ -275,22 +290,25 @@
       <div style="font-weight:600; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"><span class="live-dot"></span><span id="dashRegionLabel">Москва + 🌍 Мир</span></div>
       <span style="font-size:11.5px; color:var(--accent-radar); font-weight:700; flex-shrink:0;">Регион ▾</span>
     </div>
+    <div class="last-check-line" id="lastCheckLine" style="display:none;"></div>
 
     <div class="tiles-grid" id="dashboardTilesGrid"></div>
 
-    <div class="pulse-dock" onclick="openPulseStack()">
-      <div class="flex-between" style="margin-bottom:4px;">
-        <div style="font-weight:700; font-size:13.5px;">🐜 Пульс дня (Бонус • Мир + Регион)</div>
-        <span class="pulse-time" id="pulseScheduleTag">12:00 / 20:00</span>
-      </div>
-      <div class="txt-muted" style="margin-bottom:7px;" id="pulseSummaryText">Глобальные и региональные факты за день без мнений. Нажмите, чтобы пролистать.</div>
-      <div class="spam-shield-bar"><span>🛡️ Отсеяно шума за 24ч:</span><strong>1 428 → 5 фактов (99.6%)</strong></div>
+  </section>
+
+  <section id="screen-themes" class="screen">
+    <div class="stack-header">
+      <button class="btn-ghost" onclick="goHome()">← На дашборд</button>
+      <div style="font-weight:700; font-size:14px;">Все темы</div>
+      <div style="width:60px;"></div>
     </div>
+    <p class="txt-muted" style="margin-bottom:10px;">7 тем и 24 подтемы. В FREE доступны 4 темы по одной подтеме; остальные открываются в PRO.</p>
+    <div id="themesList"></div>
   </section>
 
   <section id="screen-subtopics" class="screen">
     <div class="stack-header">
-      <button class="btn-ghost" onclick="goHome()">← На дашборд</button>
+      <button class="btn-ghost" onclick="openAllThemes()">← Все темы</button>
       <div style="font-weight:700; font-size:14px;" id="subtopicsHeaderTitle">Деньги • Подтемы</div>
       <span class="chip city" id="subtopicsLimitBadge">PRO • 7Д</span>
     </div>
@@ -337,7 +355,7 @@
 
       <div id="journal-safe-pane" style="display:none;">
         <div class="info-box" style="border-color:var(--accent-radar-border); color:var(--text-secondary);">
-          🛡️ <strong>Привязано к этому телефону (Zero-PII):</strong> без ФИО и номеров паспортов. Личный секретарь сверяет эти маркеры и сроки с внешними правилами.
+          🛡️ <strong>Привязано к этому телефону (Zero-PII):</strong> без ФИО и номеров паспортов. Личный секретарь хранит маркеры и сроки; напоминание можно добавить в календарь. Автоматическую проверку штрафов и платежей RADAR не выполняет.
         </div>
         <div id="safeListContainer"></div>
         <button class="btn btn-secondary w-full" style="margin-top:6px; font-size:13px;" onclick="openAddSafeModal()">+ Добавить срок или статус в Мой сейф</button>
@@ -355,8 +373,20 @@
 
       <div class="setting-card">
         <div class="mono-cap" style="margin-bottom:6px;">ГЕО-КОНТУРЫ (СЛОЙ 🌍 МИР ВКЛЮЧЕН ВСЕГДА)</div>
-        <div class="txt-muted" style="margin-bottom:8px;" id="settingsGeoSummary">Основной: 🇷🇺 РФ (Москва) • Второй: не выбран</div>
+        <div class="txt-muted" style="margin-bottom:8px;" id="settingsGeoSummary">Где живу: 🇷🇺 РФ (Москва) • Второй (паспорт/активы): не выбран</div>
         <button class="btn btn-secondary w-full btn-sm" onclick="openGeoModal()">Изменить страну, город и второй контур</button>
+      </div>
+
+      <div class="setting-card">
+        <div class="mono-cap" style="margin-bottom:6px;">НАЛОГОВОЕ РЕЗИДЕНТСТВО (ОТДЕЛЬНО ОТ ПАСПОРТА)</div>
+        <div class="txt-muted" style="margin-bottom:8px;">Страна, где вы платите налоги как резидент. Не путать со страной пребывания и страной паспорта.</div>
+        <select class="dark-select" id="taxResidencySelect" onchange="saveTaxResidency(this.value)">
+          <option value="NONE">Не указано</option>
+          <option value="RU">🇷🇺 РФ</option>
+          <option value="GE">🇬🇪 Грузия</option>
+          <option value="KZ">🇰🇿 Казахстан</option>
+          <option value="RS">🇷🇸 Сербия</option>
+        </select>
       </div>
 
       <div class="setting-card">
@@ -406,12 +436,12 @@
 
       <div class="pro-banner">
         <div class="flex-between" style="margin-bottom:8px;">
-          <span style="font-weight:700; font-size:17px; color:var(--accent-radar);">РАДАР PRO • FULL</span>
+          <span style="font-weight:700; font-size:17px; color:var(--accent-radar);">RADAR PRO • FULL</span>
           <span class="chip city">490 ₽ / мес</span>
         </div>
         <ul style="font-size:12.5px; padding-left:18px; display:flex; flex-direction:column; gap:5px; margin-bottom:12px;">
           <li><strong>Все 7 тем и 24 подтемы</strong> без замков и кулдаунов (в FREE — 4 темы + Пульс по 1 подтеме)</li>
-          <li><strong>Два гео-контура</strong> (Страна пребывания + Страна паспорта) и 🌍 Мир</li>
+          <li><strong>Два гео-контура</strong> (Где живу + страна паспорта / активов) и 🌍 Мир</li>
           <li>Безлимитный <strong>«Мой сейф»</strong> с автосверкой дедлайнов</li>
           <li>Кнопки действия: шаблоны заявлений, калькуляторы, чек-листы</li>
         </ul>
@@ -425,10 +455,12 @@
     </div>
   </section>
 
+  <div class="prototype-watermark" aria-hidden="true">ПРОТОТИП</div>
+
   <div class="modal-backdrop" id="actionModal" onclick="closeModal(event)">
     <div class="modal-sheet" onclick="event.stopPropagation()">
       <div class="flex-between" style="margin-bottom:10px;">
-        <strong id="modalTitle" style="font-size:15px;">Инструмент Радара</strong>
+        <strong id="modalTitle" style="font-size:15px;">Инструмент RADAR</strong>
         <button class="btn-ghost" onclick="closeModal()">✕</button>
       </div>
       <div id="modalBody"></div>
@@ -453,7 +485,7 @@
     money: { id: 'money', totem: '🐻', animalRu: 'Медведь', nameRu: 'Деньги', nameEn: 'Money', subtopics: [
       { name: 'Переводы и Платежки', desc: 'Лимиты СБП, SWIFT, комиссии за переводы' },
       { name: 'Банки, Вклады и Кредиты', desc: 'Ключевая ставка, условия счетов, самозапрет' },
-      { name: 'Инвестиции и Активы', desc: 'Налоги на капитал, дивиденды, правила бирж' },
+      { name: 'Инвестиции, Пенсии и Активы', desc: 'Налоги на капитал, дивиденды, правила бирж, пенсионные накопления и СФР' },
       { name: 'Крипта и Валюта', desc: 'Регулирование, курсы, валютные ограничения' }
     ]},
     digital: { id: 'digital', totem: '🦝', animalRu: 'Енот', nameRu: 'Цифра', nameEn: 'Digital', subtopics: [
@@ -509,6 +541,13 @@
   }[ch]));
   const safeHttpUrl = value => /^https?:\/\//i.test(String(value || '')) ? escapeHtml(value) : '#';
   const formatIsoDate = iso => /^\d{4}-\d{2}-\d{2}$/.test(iso || '') ? iso.split('-').reverse().join('.') : '';
+  const formatFullDateTime = value => {
+    if (!value) return '';
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return '';
+    const pad = number => String(number).padStart(2, '0');
+    return `${pad(date.getDate())}.${pad(date.getMonth() + 1)}.${String(date.getFullYear()).slice(-2)}, ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+  };
 
   const mapCardEntry = entry => {
     if (!entry || !entry.card) return null;
@@ -537,7 +576,7 @@
     lang: 'ru', uiTheme: 'stone', tierMode: 'trial',
     freeActiveTiles: ['work', 'money', 'digital', 'travel'],
     activeSubtopicsByTile: { work: [0], money: [0], digital: [0], home: [0], family: [0], health: [0], travel: [0] },
-    freeSubLockedByTile: {}, country: 'RU', city: 'Москва', homeCountry: 'NONE',
+    freeSubLockedByTile: {}, country: 'RU', city: 'Москва', homeCountry: 'NONE', taxResidency: 'NONE',
     communitySignals: false, morningCoffee: false, quietHours: true, haptic: true,
     activeSignals: [...structuredClone(INITIAL_SIGNALS), ...LIVE_SIGNALS],
     acceptedLog: [{ id: 'log-init-1', date: '13 дек 2026', tile: 'Деньги', title: 'Лимит беспошлинного ввоза товаров для личного пользования сохранен', action: 'Принято к сведению • Периметр подтвержден' }],
@@ -547,6 +586,48 @@
     ],
     currentStack: [], currentIndex: 0, currentTileContext: null
   };
+
+  const SAFE_STORAGE_KEY = 'radar_my_safe_v1';
+  function loadSavedSafe() {
+    try {
+      const raw = localStorage.getItem(SAFE_STORAGE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : null;
+    } catch (error) {
+      return null;
+    }
+  }
+  function persistSafe() {
+    try { localStorage.setItem(SAFE_STORAGE_KEY, JSON.stringify(state.mySafeItems)); } catch (error) {}
+  }
+  const PROFILE_STORAGE_KEY = 'radar_profile_v1';
+  function loadSavedProfile() {
+    try {
+      const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (error) {
+      return null;
+    }
+  }
+  function persistProfile() {
+    try {
+      localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify({
+        country: state.country, city: state.city, homeCountry: state.homeCountry, taxResidency: state.taxResidency,
+      }));
+    } catch (error) {}
+  }
+  const savedSafe = loadSavedSafe();
+  if (savedSafe) state.mySafeItems = savedSafe;
+  const savedProfile = loadSavedProfile();
+  if (savedProfile) {
+    if (CITIES_BY_COUNTRY[savedProfile.country]) {
+      state.country = savedProfile.country;
+      if ((CITIES_BY_COUNTRY[state.country] || []).includes(savedProfile.city)) state.city = savedProfile.city;
+    }
+    if (savedProfile.homeCountry === 'NONE' || CITIES_BY_COUNTRY[savedProfile.homeCountry]) state.homeCountry = savedProfile.homeCountry;
+    if (savedProfile.taxResidency === 'NONE' || COUNTRY_FLAGS[savedProfile.taxResidency]) state.taxResidency = savedProfile.taxResidency;
+  }
 
   const $ = id => document.getElementById(id);
   const isFullPro = () => ['trial', 'day7', 'pro'].includes(state.tierMode);
@@ -616,12 +697,10 @@
     ['trial', 'day7', 'free', 'pro'].forEach(m => $('sim-' + m)?.classList.toggle('active', state.tierMode === m));
     $('trialWarningBanner').classList.toggle('show', state.tierMode === 'day7');
     $('communityToggle')?.classList.toggle('on', state.communitySignals && full);
-    $('pulseSummaryText').textContent = state.tierMode === 'day7'
-      ? '⏳ Напоминание: завтра завершается 7-дневный PRO-триал. Зафиксируйте 4 темы.'
-      : 'Глобальные и региональные факты за день без мнений. Нажмите, чтобы пролистать.';
     const second = (full && state.homeCountry !== 'NONE' && state.homeCountry !== state.country) ? COUNTRY_FLAGS[state.homeCountry] : 'не выбран';
     const primary = full ? `${COUNTRY_FLAGS[state.country]} (${state.city})` : COUNTRY_FLAGS[state.country];
-    if ($('settingsGeoSummary')) $('settingsGeoSummary').textContent = `Основной: ${primary} • Второй: ${second}`;
+    if ($('settingsGeoSummary')) $('settingsGeoSummary').textContent = `Где живу: ${primary} • Второй (паспорт/активы): ${second}`;
+    if ($('taxResidencySelect')) $('taxResidencySelect').value = state.taxResidency;
   }
 
   const goHome = () => { renderDashboard(); showScreen('dashboard'); };
@@ -629,9 +708,9 @@
   function toggleLang() {
     state.lang = state.lang === 'ru' ? 'en' : 'ru';
     $('langBtn').textContent = state.lang.toUpperCase();
-    $('welcomeOfferText').textContent = state.lang === 'ru'
-      ? 'Отсеиваем 99% инфошума и показываем только то, что экономит Ваши время и деньги'
-      : 'We filter out 99% of info-noise and show only what saves your time and money';
+    $('welcomeOfferText').innerHTML = state.lang === 'ru'
+      ? 'Отсеиваем 99% инфошума.<br>Показываем только сигналы, которые берегут ваши <em>деньги, время и спокойствие</em>.'
+      : 'We filter out 99% of info-noise.<br>We show only signals that protect your <em>money, time and peace of mind</em>.';
     showToast(state.lang === 'ru' ? 'Язык: RU' : 'Language: EN'); renderDashboard();
   }
 
@@ -639,16 +718,17 @@
     const full = isFullPro();
     const countryOpts = Object.keys(CITIES_BY_COUNTRY).map(c => `<option value="${c}" ${state.country === c ? 'selected' : ''}>${COUNTRY_FLAGS[c]}</option>`).join('');
     const cityOpts = (CITIES_BY_COUNTRY[state.country] || ['Москва']).map(c => `<option value="${c}" ${state.city === c ? 'selected' : ''}>📍 ${c}</option>`).join('');
-    const secondOpts = ['NONE', ...Object.keys(CITIES_BY_COUNTRY)].map(c => `<option value="${c}" ${state.homeCountry === c ? 'selected' : ''}>${c === 'NONE' ? 'Только страна пребывания + 🌍 Мир' : COUNTRY_FLAGS[c]}</option>`).join('');
+    const secondOpts = ['NONE', ...Object.keys(CITIES_BY_COUNTRY)].map(c => `<option value="${c}" ${state.homeCountry === c ? 'selected' : ''}>${c === 'NONE' ? 'Без второго контура' : COUNTRY_FLAGS[c]}</option>`).join('');
     openModal('🌍 Гео-контуры наблюдения', `
       <p class="txt-muted" style="margin-bottom:10px;">Слой <strong>🌍 Мир</strong> (ИИ, киберугрозы, авиа) включен всегда.</p>
-      <div class="mono-cap" style="margin-bottom:5px;">1. ГДЕ ЖИВУ СЕЙЧАС${full ? ' + ФИЛЬТР [ГОРОД]' : ''}</div>
+      <div class="mono-cap" style="margin-bottom:5px;">1. ГДЕ ЖИВУ СЕЙЧАС (СТРАНА ПРЕБЫВАНИЯ)${full ? ' + ГОРОД' : ''}</div>
       <div class="select-row" style="margin-bottom:10px;">
         <select class="dark-select" id="modalCountrySel" onchange="refreshModalCities()">${countryOpts}</select>
         <select class="dark-select" id="modalCitySel" ${full ? '' : 'disabled'}>${cityOpts}</select>
       </div>
       <div class="mono-cap" style="margin-bottom:5px;">2. ВТОРОЙ КОНТУР (СТРАНА ПАСПОРТА / АКТИВОВ)</div>
-      <select class="dark-select" id="modalHomeCountrySel" style="margin-bottom:12px;" ${full ? '' : 'disabled'}>${secondOpts}</select>
+      <select class="dark-select" id="modalHomeCountrySel" style="margin-bottom:6px;" ${full ? '' : 'disabled'}>${secondOpts}</select>
+      <div class="txt-muted" style="margin-bottom:12px;">Налоговое резидентство указывается отдельно — в настройках профиля.</div>
       ${full ? '' : '<div class="txt-muted" style="margin-bottom:10px;">🔒 Второй гео-контур и выбор города доступны в Триале 7д и PRO.</div>'}
       <button class="btn btn-primary w-full" onclick="saveGeoSettings()">Применить гео-контур</button>`);
   }
@@ -659,21 +739,48 @@
     state.country = $('modalCountrySel').value; state.city = $('modalCitySel').value;
     if (isFullPro() && $('modalHomeCountrySel')) state.homeCountry = $('modalHomeCountrySel').value;
     const locatorLabel = isFullPro() ? `${state.city} + 🌍 Мир` : `${COUNTRY_FLAGS[state.country]} + 🌍 Мир`;
-    syncTierUI(); renderDashboard(); closeModal(); showToast(`Локатор: ${locatorLabel}`);
+    persistProfile(); syncTierUI(); renderDashboard(); closeModal(); showToast(`Локатор: ${locatorLabel}`);
+  }
+
+  function saveTaxResidency(value) {
+    state.taxResidency = value;
+    if ($('taxResidencySelect')) $('taxResidencySelect').value = value;
+    persistProfile();
+    showToast(value === 'NONE' ? 'Налоговое резидентство не указано' : `Налоговое резидентство: ${COUNTRY_FLAGS[value] || value}`);
   }
 
   function renderDashboard() {
     const full = isFullPro();
     const secondGeo = (full && state.homeCountry !== 'NONE' && state.homeCountry !== state.country) ? ` + ${COUNTRY_FLAGS[state.homeCountry]}` : '';
     $('dashRegionLabel').textContent = full ? `${state.city}${secondGeo} + 🌍 Мир` : `${COUNTRY_FLAGS[state.country]} + 🌍 Мир (FREE: 4 темы)`;
-    $('pulseScheduleTag').textContent = state.morningCoffee ? '07:30 / 12:00 / 20:00' : '12:00 / 20:00';
+    const lastCheckEl = $('lastCheckLine');
+    if (lastCheckEl) {
+      const lastCheck = formatFullDateTime(window.RADAR_CARDS?.last_check_at || window.RADAR_CARDS?.generated_at);
+      lastCheckEl.style.display = lastCheck ? 'flex' : 'none';
+      lastCheckEl.innerHTML = lastCheck ? `<span class="live-dot"></span><span>Последняя проверка источников: <strong>${escapeHtml(lastCheck)}</strong></span>` : '';
+    }
+
+    const pulseSignals = PULSE_SIGNALS;
+    const pulseStatus = pulseSignals.some(s => s.severity === 'red') ? 'red' : pulseSignals.some(s => s.severity === 'yellow') ? 'yellow' : 'green';
+    const pulseTile = `
+        <div class="radar-tile status-${pulseStatus}" onclick="openPulseStack()">
+          <div class="flex-between" style="align-items:flex-start; margin-bottom:6px;">
+            <div class="tile-totem" title="Муравей">🐜</div>
+            <div class="status-beacon ${pulseStatus}"><span>●</span><span>${pulseSignals.length} ФАКТА</span></div>
+          </div>
+          <div>
+            <div class="tile-title">Пульс дня</div>
+            <div class="tile-sub">${pulseSignals[0]?.title || 'Глобальные и региональные факты'}</div>
+            <div class="tile-footer-sub"><span>Бонус • ${state.morningCoffee ? '07:30 / 12:00 / 20:00' : '12:00 / 20:00'}</span><span>Открыть →</span></div>
+          </div>
+        </div>`;
 
     $('dashboardTilesGrid').innerHTML = ALL_TILE_IDS.map(tid => {
       const t = TILES_DB[tid], unlocked = full || state.freeActiveTiles.includes(tid), sigs = getTileSignals(tid);
       const status = sigs.some(s => s.severity === 'red') ? 'red' : sigs.some(s => s.severity === 'yellow') ? 'yellow' : 'green';
       const badge = !unlocked ? 'PRO 🔒' : (status === 'red' ? `${sigs.length} СРОЧНО` : status === 'yellow' ? `${sigs.length} ОБНОВЛ.` : 'ЧИСТО');
       return `
-        <div class="radar-tile status-${status} ${unlocked ? '' : 'tile-locked'}" onclick="openTileSubtopics('${tid}')">
+        <div class="radar-tile status-${status} ${unlocked ? '' : 'tile-locked'}" onclick="openThemeStack('${tid}')">
           <div class="flex-between" style="align-items:flex-start; margin-bottom:6px;">
             <div class="tile-totem" title="${t.animalRu}">${t.totem}</div>
             <div class="status-beacon ${unlocked ? status : 'locked'}"><span>${unlocked ? '●' : ''}</span><span>${badge}</span></div>
@@ -684,17 +791,55 @@
             <div class="tile-footer-sub"><span>Подтемы: ${full ? t.subtopics.length : (unlocked ? 1 : 0)}/${t.subtopics.length}</span><span>${unlocked ? 'Открыть →' : 'PRO'}</span></div>
           </div>
         </div>`;
+    }).join('') + pulseTile;
+  }
+
+  function showThemeLockedModal(t) {
+    return openModal(`${t.totem} ${t.nameRu} — Контур PRO`, `
+      <p class="txt-muted" style="font-size:13px; margin-bottom:12px;">В бесплатном режиме доступны <strong>4 базовые темы + Пульс дня</strong> (по 1 подтеме в каждой). Чтобы открыть все 7 тем и 24 подтемы без ограничений, подключите <strong>RADAR PRO</strong>.</p>
+      <button class="btn btn-primary w-full" onclick="closeModal(); setTierMode('pro');">Открыть Full в PRO</button>`);
+  }
+
+  function openThemeStack(tid) {
+    vibrate(14);
+    const t = TILES_DB[tid], full = isFullPro();
+    if (!full && !state.freeActiveTiles.includes(tid)) return showThemeLockedModal(t);
+    openStack(tid);
+  }
+
+  function openAllThemes() {
+    vibrate(14);
+    const full = isFullPro();
+    $('themesList').innerHTML = ALL_TILE_IDS.map(tid => {
+      const t = TILES_DB[tid];
+      const unlocked = full || state.freeActiveTiles.includes(tid);
+      const activeIdx = full ? t.subtopics.map((_, i) => i) : (state.activeSubtopicsByTile[tid] || [0]);
+      const subtopics = t.subtopics.map((sub, i) => {
+        const active = activeIdx.includes(i);
+        const badge = active
+          ? '<span class="chip green">Активна</span>'
+          : (!full ? `<span class="chip">${unlocked ? '🔒' : 'PRO 🔒'}</span>` : '');
+        return `<div class="theme-subtopic-row">
+          <div><div style="font-weight:600;">${sub.name}</div><div class="theme-subtopic-desc">${sub.desc}</div></div>
+          <div>${badge}</div>
+        </div>`;
+      }).join('');
+      const action = unlocked ? (full ? 'Подтемы' : 'Выбрать') : 'PRO 🔒';
+      return `<div class="setting-card">
+        <div class="flex-between" style="gap:10px; margin-bottom:4px;">
+          <div><div style="font-weight:700; font-size:14px;">${t.totem} ${t.nameRu}</div><div class="txt-muted">${t.subtopics.length} подтемы</div></div>
+          <button class="btn btn-secondary btn-sm" onclick="openTileSubtopics('${tid}')">${action}</button>
+        </div>
+        <div class="themes-subtopics">${subtopics}</div>
+      </div>`;
     }).join('');
+    showScreen('themes');
   }
 
   function openTileSubtopics(tid) {
     vibrate(14);
     const full = isFullPro(), t = TILES_DB[tid];
-    if (!full && !state.freeActiveTiles.includes(tid)) {
-      return openModal(`${t.totem} ${t.nameRu} — Контур PRO`, `
-        <p class="txt-muted" style="font-size:13px; margin-bottom:12px;">В бесплатном режиме доступны <strong>4 базовые темы + Пульс дня</strong> (по 1 подтеме в каждой). Чтобы открыть все 7 тем и 24 подтемы без ограничений, подключите <strong>РАДАР PRO</strong>.</p>
-        <button class="btn btn-primary w-full" onclick="closeModal(); setTierMode('pro');">Открыть Full в PRO</button>`);
-    }
+    if (!full && !state.freeActiveTiles.includes(tid)) return showThemeLockedModal(t);
     state.currentTileContext = tid;
     const total = t.subtopics.length, locked = state.freeSubLockedByTile[tid];
     const activeIdx = full ? t.subtopics.map((_, i) => i) : (state.activeSubtopicsByTile[tid] || [0]);
@@ -821,6 +966,7 @@
         </div>
         <div class="card-tools-row">
           ${card.toolLabel ? `<button class="tool-btn" onclick="openCardTool()"><span>${card.toolLabel}</span><span>${full ? '→' : 'PRO 🔒'}</span></button>` : ''}
+          <button class="remind-pin-btn" onclick="openCardReminder()">⏰ Напомнить</button>
           <button class="safe-pin-btn" onclick="saveMarkerToSafe()">🔐 В Сейф</button>
         </div>
       </div>
@@ -860,22 +1006,22 @@
     vibrate(20);
     if (!isFullPro() && state.mySafeItems.length >= 3) return showToast('В FREE доступно до 3 записей в Моем сейфе (в PRO — безлимит)');
     state.mySafeItems.unshift({ id: 'safe-' + Date.now(), tag: card.tile === 'pulse' ? 'Безопасность' : TILES_DB[card.tile].nameRu, value: card.safeMarker || card.title, deadline: card.stage });
-    renderSafe(); showToast('🔐 Закреплено в Моем сейфе на устройстве');
+    persistSafe(); renderSafe(); showToast('🔐 Закреплено в Моем сейфе на устройстве');
   }
 
   function openCardTool() {
     const card = state.currentStack[state.currentIndex]; if (!card || !card.toolLabel) return;
-    if (!isFullPro()) return openModal(card.toolLabel, `<p class="txt-muted" style="font-size:13px; margin-bottom:12px;">Готовые калькуляторы лимитов, шаблоны заявлений и чек-листы доступны в <strong>РАДАР PRO</strong>.</p><button class="btn btn-primary w-full" onclick="closeModal(); setTierMode('pro'); renderCurrentCard();">Подключить PRO</button>`);
+    if (!isFullPro()) return openModal(card.toolLabel, `<p class="txt-muted" style="font-size:13px; margin-bottom:12px;">Готовые калькуляторы лимитов, шаблоны заявлений и чек-листы доступны в <strong>RADAR PRO</strong>.</p><button class="btn btn-primary w-full" onclick="closeModal(); setTierMode('pro'); renderCurrentCard();">Подключить PRO</button>`);
     openModal(card.toolLabel, `<div class="info-box" style="font-size:13px; white-space:pre-line;">${card.toolContent}</div><button class="btn btn-secondary w-full" onclick="copyText(state.currentStack[state.currentIndex].toolContent, 'Скопировано в буфер обмена')">Скопировать текст</button>`);
   }
 
   function openShareCard() {
     const card = state.currentStack[state.currentIndex]; if (!card) return;
-    const shareText = `📡 РАДАР | ${card.rawTitle || card.title}\nЧто сделать: ${card.rawAction || card.action}\nПроверено без шума лент: radar-app.io/ref/ak26`;
+    const shareText = `📡 RADAR | ${card.rawTitle || card.title}\nЧто сделать: ${card.rawAction || card.action}\nПроверено без шума лент: radar-app.io/ref/ak26`;
     const proof = Number.isFinite(card.herdCount) ? `Подтвердили: ${card.herdCount} чел.` : `Источник: ${card.sourceLabel}`;
     openModal('Поделиться предупреждением', `
       <div class="share-preview-card">
-        <div class="mono-cap" style="margin-bottom:6px;">📡 РАДАР • ПРОВЕРЕННЫЙ СИГНАЛ (ОТСЕЯНО 99.6% ШУМА)</div>
+        <div class="mono-cap" style="margin-bottom:6px;">📡 RADAR • ПРОВЕРЕННЫЙ СИГНАЛ (ОТСЕЯНО 99.6% ШУМА)</div>
         <div style="font-weight:700; font-size:14px; margin-bottom:6px;">${card.title}</div>
         <div class="txt-muted" style="margin-bottom:8px;">👉 ${card.action}</div>
         <div class="mono-cap" style="color:var(--status-green);">${proof} • radar-app.io/ref/ak26</div>
@@ -884,20 +1030,99 @@
     $('copyShareBtn').onclick = () => copyText(shareText, 'Карточка-предупреждение скопирована');
   }
 
-  function openAddSafeModal() {
-    if (!isFullPro() && state.mySafeItems.length >= 3) return showToast('Лимит FREE: 3 записи в Моем сейфе. Перейдите в PRO для безлимита.');
-    openModal('Добавить в Мой сейф (Zero-PII)', `
-      <p class="txt-muted" style="margin-bottom:10px;">Не указывайте ФИО и номера паспортов — только обезличенный маркер и срок для Личного Секретаря.</p>
-      <input type="text" id="safeTagInput" class="log-search" placeholder="Категория (напр. ЖКХ, Банк, Виза)">
-      <input type="text" id="safeValInput" class="log-search" placeholder="Маркер (напр. Поверка счетчика ГВС)">
-      <input type="text" id="safeDateInput" class="log-search" placeholder="Срок / Контроль (напр. до 20.05.2027)">
+  let editingSafeId = null;
+
+  const safeDateTimeLabel = (date, time) => {
+    if (!date) return '';
+    return formatFullDateTime(`${date}T${time || '09:00'}:00`);
+  };
+
+  function openAddSafeModal(editId = null, prefill = {}) {
+    const existing = editId ? state.mySafeItems.find(item => item.id === editId) : null;
+    if (!existing && !isFullPro() && state.mySafeItems.length >= 3) return showToast('Лимит FREE: 3 записи в Моем сейфе. Перейдите в PRO для безлимита.');
+    editingSafeId = existing ? existing.id : null;
+    const tag = existing?.tag ?? prefill.tag ?? '';
+    const value = existing?.value ?? prefill.value ?? '';
+    const note = existing?.deadline ?? prefill.deadline ?? '';
+    const date = existing?.remindDate ?? prefill.remindDate ?? '';
+    const time = existing?.remindTime ?? prefill.remindTime ?? '';
+    const title = existing ? 'Редактировать запись в «Моём сейфе»' : (prefill.title || 'Добавить в Мой сейф (Zero-PII)');
+    openModal(title, `
+      <p class="txt-muted" style="margin-bottom:10px;">Не указывайте ФИО и номера паспортов — только обезличенный маркер. Дата и время нужны, чтобы добавить напоминание в календарь.</p>
+      <input type="text" id="safeTagInput" class="log-search" placeholder="Категория (напр. ЖКХ, Банк, Виза)" value="${escapeHtml(tag)}">
+      <input type="text" id="safeValInput" class="log-search" placeholder="Маркер (напр. Поверка счетчика ГВС)" value="${escapeHtml(value)}">
+      <input type="text" id="safeDeadlineInput" class="log-search" placeholder="Комментарий / срок (необязательно)" value="${escapeHtml(note)}">
+      <div class="mono-cap" style="margin-bottom:5px;">КОГДА НАПОМНИТЬ</div>
+      <div class="select-row" style="margin-bottom:8px;">
+        <input type="date" id="safeDateInput" class="log-search" value="${date}" aria-label="Дата напоминания">
+        <input type="time" id="safeTimeInput" class="log-search" value="${time}" aria-label="Время напоминания">
+      </div>
       <button class="btn btn-primary w-full" onclick="confirmAddSafe()">Сохранить на этом телефоне</button>`);
   }
 
   function confirmAddSafe() {
-    const val = $('safeValInput').value.trim(); if (!val) return showToast('Введите название маркера или срока');
-    state.mySafeItems.unshift({ id: 'safe-' + Date.now(), tag: $('safeTagInput').value.trim() || 'Личный контур', value: val, deadline: $('safeDateInput').value.trim() || 'Постоянный контроль' });
-    renderSafe(); closeModal(); showToast('Добавлено в Мой сейф');
+    const val = $('safeValInput').value.trim(); if (!val) return showToast('Введите название маркера или напоминания');
+    const date = $('safeDateInput').value;
+    const time = $('safeTimeInput').value || (date ? '09:00' : '');
+    if (time && !date) return showToast('Укажите дату напоминания');
+    const item = {
+      id: editingSafeId || 'safe-' + Date.now(),
+      tag: $('safeTagInput').value.trim() || 'Личный контур',
+      value: val,
+      deadline: $('safeDeadlineInput').value.trim(),
+      remindDate: date || null,
+      remindTime: date ? time : null,
+    };
+    if (editingSafeId) {
+      const index = state.mySafeItems.findIndex(x => x.id === editingSafeId);
+      if (index >= 0) state.mySafeItems[index] = item; else state.mySafeItems.unshift(item);
+      editingSafeId = null;
+      showToast('Запись обновлена в Моем сейфе');
+    } else {
+      state.mySafeItems.unshift(item);
+      showToast('Добавлено в Мой сейф');
+    }
+    persistSafe(); renderSafe(); closeModal();
+  }
+
+  function openCardReminder() {
+    const card = state.currentStack[state.currentIndex]; if (!card) return;
+    const tag = card.tile === 'pulse' ? 'Пульс дня' : (TILES_DB[card.tile]?.nameRu || 'RADAR');
+    openAddSafeModal(null, { tag, value: card.rawTitle || card.title, title: 'Напомнить о сигнале' });
+  }
+
+  function icsEscape(value) {
+    return String(value ?? '').replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
+  }
+
+  function downloadSafeIcs(id) {
+    const item = state.mySafeItems.find(x => x.id === id); if (!item) return;
+    if (!item.remindDate) return showToast('Сначала укажите дату напоминания');
+    const pad = number => String(number).padStart(2, '0');
+    const [year, month, day] = item.remindDate.split('-').map(Number);
+    const [hour, minute] = (item.remindTime || '09:00').split(':').map(Number);
+    const start = new Date(year, month - 1, day, hour, minute, 0);
+    const end = new Date(start.getTime() + 30 * 60 * 1000);
+    const localStamp = date => `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}T${pad(date.getHours())}${pad(date.getMinutes())}00`;
+    const utcStamp = date => `${date.getUTCFullYear()}${pad(date.getUTCMonth() + 1)}${pad(date.getUTCDate())}T${pad(date.getUTCHours())}${pad(date.getUTCMinutes())}${pad(date.getUTCSeconds())}Z`;
+    const ics = [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//RADAR//RU', 'CALSCALE:GREGORIAN',
+      'BEGIN:VEVENT',
+      `UID:${item.id}-${item.remindDate}@radar`,
+      `DTSTAMP:${utcStamp(new Date())}`,
+      `DTSTART:${localStamp(start)}`,
+      `DTEND:${localStamp(end)}`,
+      `SUMMARY:${icsEscape('RADAR: ' + item.value)}`,
+      `DESCRIPTION:${icsEscape(item.deadline || 'Напоминание из «Моего сейфа» RADAR')}`,
+      'END:VEVENT', 'END:VCALENDAR',
+    ].join('\r\n');
+    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url; link.download = `radar-reminder-${item.remindDate}.ics`;
+    document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    showToast('Файл для календаря сформирован');
   }
 
   function openTransferModal() {
@@ -920,6 +1145,7 @@
 
   function confirmDeleteAccount() {
     closeModal();
+    try { localStorage.removeItem(SAFE_STORAGE_KEY); localStorage.removeItem(PROFILE_STORAGE_KEY); } catch (error) {}
     showToast('Аккаунт и все локальные данные удалены');
     setTimeout(() => location.reload(), 500);
   }
@@ -947,12 +1173,34 @@
 
   function renderSafe() {
     $('safeCountBadge').textContent = state.mySafeItems.length;
-    $('safeListContainer').innerHTML = state.mySafeItems.length
-      ? state.mySafeItems.map(i => `<div class="log-item flex-between" style="align-items:flex-start; gap:8px;"><div><div class="mono-cap" style="margin-bottom:3px;">🔐 ${i.tag}</div><div style="font-weight:700; font-size:13.5px; margin-bottom:3px;">${i.value}</div><div style="font-size:12px; color:var(--status-yellow); font-weight:600;">⏱ ${i.deadline}</div></div><button class="btn-ghost" style="padding:4px 8px; font-size:12px;" onclick="removeSafeItem('${i.id}')">✕</button></div>`).join('')
+    const items = [...state.mySafeItems].sort((a, b) => {
+      const aKey = a.remindDate ? `${a.remindDate}T${a.remindTime || '09:00'}` : '9999-12-31T23:59';
+      const bKey = b.remindDate ? `${b.remindDate}T${b.remindTime || '09:00'}` : '9999-12-31T23:59';
+      return aKey.localeCompare(bKey);
+    });
+    $('safeListContainer').innerHTML = items.length
+      ? items.map(i => {
+        const reminder = i.remindDate ? safeDateTimeLabel(i.remindDate, i.remindTime) : '';
+        const note = i.deadline ? `<div style="font-size:12px; color:var(--text-secondary); margin-top:3px;">📝 ${escapeHtml(i.deadline)}</div>` : '';
+        const reminderLine = reminder ? `<div style="font-size:12px; color:var(--status-green); font-weight:700; margin-top:3px;">🔔 ${escapeHtml(reminder)}</div>` : '';
+        const calendarButton = i.remindDate ? `<button class="btn-ghost" style="padding:4px 8px; font-size:12px;" onclick="downloadSafeIcs('${i.id}')" title="Добавить в календарь">🗓</button>` : '';
+        return `<div class="log-item flex-between" style="align-items:flex-start; gap:8px;">
+          <div style="min-width:0;">
+            <div class="mono-cap" style="margin-bottom:3px;">🔐 ${escapeHtml(i.tag)}</div>
+            <div style="font-weight:700; font-size:13.5px; margin-bottom:3px;">${escapeHtml(i.value)}</div>
+            ${note}${reminderLine}
+          </div>
+          <div style="display:flex; gap:2px; flex-shrink:0;">
+            <button class="btn-ghost" style="padding:4px 8px; font-size:12px;" onclick="openAddSafeModal('${i.id}')" title="Редактировать">✎</button>
+            ${calendarButton}
+            <button class="btn-ghost" style="padding:4px 8px; font-size:12px;" onclick="removeSafeItem('${i.id}')" title="Удалить">✕</button>
+          </div>
+        </div>`;
+      }).join('')
       : `<div class="txt-muted" style="text-align:center; padding:20px; font-size:13px;">Мой сейф пуст. Добавьте маркеры или сохраняйте сроки прямо из карточек сигналов.</div>`;
   }
 
-  const removeSafeItem = id => { state.mySafeItems = state.mySafeItems.filter(x => x.id !== id); renderSafe(); showToast('Запись удалена из Моего сейфа'); };
+  const removeSafeItem = id => { state.mySafeItems = state.mySafeItems.filter(x => x.id !== id); persistSafe(); renderSafe(); showToast('Запись удалена из Моего сейфа'); };
 
   function toggleSetting(key, el) {
     vibrate(14);

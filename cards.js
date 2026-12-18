@@ -77,5 +77,6 @@ window.RADAR_CARDS = {
         "status": "not_required"
       }
     }
-  ]
+  ],
+  "last_check_at": "2026-12-18T12:40:29+03:00"
 };
