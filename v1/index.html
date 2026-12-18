@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1B4965">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <title>RADAR v1.0 — тест</title>
+  <style>
+    :root {
+      --bg-outer: #C7CCD1;
+      --bg-app: #D8DCE0;
+      --bg-card: #BFC5CC;
+      --bg-card-hover: #B4BBC3;
+      --bg-elevated: #AEB6BF;
+      --border-subtle: #A3ABB5;
+      --border-strong: #89939F;
+      --text-primary: #182026;
+      --text-secondary: #3E4852;
+      --accent: #1B4965;
+      --accent-hover: #13364C;
+      --accent-bg: rgba(27, 73, 101, .12);
+      --accent-border: rgba(27, 73, 101, .35);
+      --red: #B42318;
+      --red-bg: rgba(180, 35, 24, .13);
+      --red-border: rgba(180, 35, 24, .48);
+      --yellow: #995C00;
+      --yellow-bg: rgba(153, 92, 0, .14);
+      --yellow-border: rgba(153, 92, 0, .45);
+      --green: #146C43;
+      --green-bg: rgba(20, 108, 67, .14);
+      --green-border: rgba(20, 108, 67, .42);
+      --radius: 16px;
+      --font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; background: var(--bg-outer); color: var(--text-primary); font-family: var(--font); line-height: 1.4; }
+    body { display: flex; justify-content: center; }
+    button { font-family: var(--font); }
+    .app-shell {
+      width: 100%; max-width: 480px; height: 100dvh; background: var(--bg-app); position: relative;
+      overflow: hidden; display: flex; flex-direction: column; border-inline: 1px solid var(--border-subtle);
+      box-shadow: 0 12px 40px rgba(24, 32, 38, .14);
+    }
+    .prototype {
+      position: absolute; inset: 0; z-index: 0; display: flex; align-items: center; justify-content: center;
+      pointer-events: none; user-select: none; transform: rotate(-24deg); font-family: var(--mono);
+      font-size: clamp(48px, 17vw, 82px); font-weight: 800; letter-spacing: .10em;
+      color: rgba(27, 73, 101, .10); white-space: nowrap;
+    }
+    .topbar {
+      position: relative; z-index: 10; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+      background: rgba(216, 220, 224, .96); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-subtle);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; background: none; border: none; color: inherit; text-align: left; cursor: pointer; min-width: 0; }
+    .logo {
+      width: 38px; height: 38px; border-radius: 11px; background: var(--accent); color: #F4F7F9;
+      display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-weight: 700;
+      font-size: 18px; position: relative; flex-shrink: 0; box-shadow: 0 3px 10px rgba(24, 32, 38, .2);
+    }
+    .logo::after { content: ""; position: absolute; inset: 4px; border: 1px dashed rgba(255, 255, 255, .45); border-radius: 50%; }
+    .brand-title { font-size: 14px; font-weight: 700; letter-spacing: .04em; display: flex; align-items: center; gap: 6px; }
+    .v1 {
+      font-family: var(--mono); font-size: 9px; padding: 2px 5px; border: 1px solid var(--accent-border);
+      border-radius: 5px; color: var(--accent); background: var(--accent-bg);
+    }
+    .brand-sub { font-size: 10.5px; color: var(--text-secondary); white-space: nowrap; }
+    .pill {
+      border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text-primary);
+      border-radius: 10px; padding: 8px 10px; font-size: 11px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+    }
+    .pill:hover { border-color: var(--accent); background: var(--bg-card-hover); }
+    .screen {
+      position: relative; z-index: 1; flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden;
+      padding: 12px 14px calc(24px + env(safe-area-inset-bottom)); display: none; flex-direction: column;
+    }
+    .screen.active { display: flex; }
+    .last-check { display: flex; align-items: center; gap: 6px; font-size: 10.5px; color: var(--text-secondary); margin: 0 2px 10px; }
+    .last-check strong { color: var(--text-primary); font-weight: 700; }
+    .tiles-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 12px; }
+    .tile {
+      background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius);
+      padding: 11px; min-height: 122px; display: flex; flex-direction: column; justify-content: space-between;
+      cursor: pointer; transition: .15s; box-shadow: 0 2px 8px rgba(24, 32, 38, .06);
+    }
+    .tile:hover { transform: translateY(-2px); background: var(--bg-card-hover); }
+    .tile.status-red { border-color: var(--red-border); box-shadow: inset 0 3px 0 var(--red); }
+    .tile.status-yellow { border-color: var(--yellow-border); box-shadow: inset 0 3px 0 var(--yellow); }
+    .tile.status-green { border-color: var(--green-border); }
+    .tile.pulse { grid-column: 1 / -1; min-height: 104px; }
+    .tile-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
+    .totem {
+      width: 32px; height: 32px; border-radius: 9px; background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: center;
+      font-size: 17px; flex-shrink: 0;
+    }
+    .beacon {
+      display: inline-flex; align-items: center; gap: 4px; padding: 3px 7px; border-radius: 999px;
+      font-family: var(--mono); font-size: 9.5px; font-weight: 700; border: 1px solid transparent; white-space: nowrap;
+    }
+    .beacon.red { color: var(--red); border-color: var(--red-border); background: var(--red-bg); }
+    .beacon.yellow { color: var(--yellow); border-color: var(--yellow-border); background: var(--yellow-bg); }
+    .beacon.green { color: var(--green); border-color: var(--green-border); background: var(--green-bg); }
+    .tile-title { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+    .tile-sub {
+      font-size: 11px; color: var(--text-secondary); line-height: 1.3; display: -webkit-box;
+      -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .tile-footer {
+      font-family: var(--mono); font-size: 9.5px; color: var(--accent); font-weight: 600;
+      border-top: 1px solid rgba(24, 32, 38, .08); padding-top: 4px; display: flex; justify-content: space-between; gap: 6px;
+    }
+    .shield {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid var(--border-subtle);
+      padding-top: 8px; font-family: var(--mono); font-size: 10.5px; color: var(--text-secondary);
+    }
+    .shield strong { color: var(--green); }
+    .stack-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-shrink: 0; }
+    .back {
+      width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-card);
+      color: var(--text-primary); font-size: 16px; cursor: pointer;
+    }
+    .stack-header h2 { flex: 1; font-size: 15px; }
+    .count {
+      font-family: var(--mono); font-size: 11px; background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: 999px; padding: 4px 8px; white-space: nowrap;
+    }
+    .card-list { display: flex; flex-direction: column; gap: 8px; }
+    .card-item {
+      background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 12px;
+      cursor: pointer; transition: .15s;
+    }
+    .card-item:hover { background: var(--bg-card-hover); border-color: var(--border-strong); }
+    .card-item.red { border-left: 4px solid var(--red); }
+    .card-item.yellow { border-left: 4px solid var(--yellow); }
+    .card-meta { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 7px; align-items: center; }
+    .chip {
+      font-family: var(--mono); font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 5px;
+      background: var(--bg-elevated); border: 1px solid var(--border-subtle); color: var(--text-secondary);
+    }
+    .chip.red { color: var(--red); border-color: var(--red-border); background: var(--red-bg); }
+    .chip.yellow { color: var(--yellow); border-color: var(--yellow-border); background: var(--yellow-bg); }
+    .card-title { font-size: 14px; font-weight: 700; line-height: 1.28; margin-bottom: 4px; }
+    .card-what { font-size: 12px; color: var(--text-secondary); line-height: 1.38; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .card-date { font-size: 10px; color: var(--text-secondary); margin-top: 6px; font-family: var(--mono); }
+    .empty {
+      padding: 24px 16px; background: var(--bg-card); border: 1px dashed var(--border-strong); border-radius: 16px;
+      text-align: center; color: var(--text-secondary); font-size: 12.5px;
+    }
+    .empty strong { display: block; color: var(--text-primary); margin-bottom: 5px; font-size: 13px; }
+    .text-btn { background: none; border: none; color: var(--accent); font-size: 11px; font-weight: 700; cursor: pointer; }
+    .modal {
+      position: absolute; inset: 0; z-index: 90; background: rgba(24, 32, 38, .55); backdrop-filter: blur(4px);
+      display: none; align-items: flex-end; justify-content: center; padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+    }
+    .modal.open { display: flex; }
+    .sheet {
+      width: 100%; max-width: 452px; max-height: 86%; overflow-y: auto; background: var(--bg-app);
+      border: 1px solid var(--border-strong); border-radius: 18px; padding: 16px;
+      box-shadow: 0 16px 40px rgba(24, 32, 38, .25);
+    }
+    .sheet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+    .sheet h3 { font-size: 16px; line-height: 1.28; }
+    .close {
+      width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--bg-card);
+      color: var(--text-primary); cursor: pointer; flex-shrink: 0;
+    }
+    .block { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 9px 10px; margin-bottom: 7px; }
+    .block-label { font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); font-weight: 700; margin-bottom: 2px; }
+    .block-text { font-size: 12.5px; line-height: 1.38; white-space: pre-line; }
+    .quote { border-left: 3px solid var(--accent); padding-left: 9px; font-size: 12px; color: var(--text-secondary); font-style: italic; }
+    .actions { display: flex; gap: 8px; margin-top: 10px; }
+    .btn {
+      flex: 1; border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text-primary);
+      border-radius: 10px; padding: 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; text-align: center; text-decoration: none;
+    }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #F4F7F9; }
+    .btn:hover { border-color: var(--accent); }
+    .safe-item { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 10px; display: flex; gap: 8px; align-items: flex-start; margin-bottom: 8px; }
+    .safe-item .body { flex: 1; min-width: 0; }
+    .safe-item h4 { font-size: 12.5px; margin-bottom: 3px; }
+    .safe-item p { font-size: 11px; color: var(--text-secondary); }
+    .safe-item button { border: none; background: none; color: var(--red); font-size: 11px; font-weight: 700; cursor: pointer; }
+    .toast {
+      position: absolute; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(20px);
+      background: var(--text-primary); color: var(--bg-app); border-radius: 10px; padding: 9px 14px; font-size: 12px;
+      opacity: 0; pointer-events: none; transition: .2s; z-index: 120;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    @media (max-width: 380px) {
+      .brand-sub { display: none; }
+      .tile { min-height: 112px; padding: 9px; }
+      .tile-title { font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="prototype">ПРОТОТИП</div>
+
+    <header class="topbar">
+      <button class="brand" id="homeBtn" type="button" aria-label="На дашборд">
+        <span class="logo"><span>R</span></span>
+        <span>
+          <span class="brand-title">RADAR <span class="v1">v1.0</span></span>
+          <span class="brand-sub">4 темы + Пульс • личный тест</span>
+        </span>
+      </button>
+      <button class="pill" id="safeBtn" type="button">Сейф <span id="safeCount">0</span></button>
+    </header>
+
+    <main class="screen active" id="screen-dashboard">
+      <div class="last-check">Последняя проверка: <strong id="lastCheck">—</strong></div>
+      <div class="tiles-grid" id="tiles"></div>
+      <div class="shield">
+        <span>Отсеяно шума: <strong id="noiseCount">—</strong></span>
+        <span id="keptCount">—</span>
+      </div>
+    </main>
+
+    <main class="screen" id="screen-topic">
+      <div class="stack-header">
+        <button class="back" id="topicBack" type="button" aria-label="Назад">←</button>
+        <h2 id="topicTitle"></h2>
+        <span class="count" id="topicCount"></span>
+      </div>
+      <div class="card-list" id="topicCards"></div>
+    </main>
+
+    <main class="screen" id="screen-safe">
+      <div class="stack-header">
+        <button class="back" id="safeBack" type="button" aria-label="Назад">←</button>
+        <h2>Мой сейф</h2>
+        <button class="text-btn" id="clearSafe" type="button">Очистить</button>
+      </div>
+      <div id="safeList"></div>
+    </main>
+
+    <div class="modal" id="modal" aria-hidden="true">
+      <div class="sheet" id="sheet"></div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="./cards.js"></script>
+  <script>
+    (() => {
+      const DATA = window.RADAR_V1_DATA || { cards: [] };
+      const CARDS = Array.isArray(DATA.cards) ? DATA.cards : [];
+      const SAFE_KEY = 'radar_v1_safe';
+      const TOPICS = {
+        work: { name: 'Работа', totem: '🦅' },
+        money: { name: 'Деньги', totem: '🐻' },
+        digital: { name: 'Цифра', totem: '🦝' },
+        travel: { name: 'Путешествия', totem: '🦢' },
+        pulse: { name: 'Пульс дня', totem: '🐜' }
+      };
+      const SOURCE_NAMES = {
+        cbr_ru: 'Банк России',
+        fns_ru: 'ФНС России',
+        fed_gov: 'ФРС США',
+        cisa_gov: 'CISA',
+        mintrud_ru: 'Минтруд России',
+        kdmid_ru: 'КД МИД РФ',
+        mincifry_ru: 'Минцифры России',
+        rkn_ru: 'Роскомнадзор',
+        favt_ru: 'Росавиация',
+        sber_news_ru: 'Сбер',
+        sber_tariffs_ru: 'Сбер (тарифы)'
+      };
+      let currentTopic = null;
+      let safeItems = loadSafe();
+
+      const $ = (id) => document.getElementById(id);
+
+      function escapeHtml(value) {
+        return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[ch]));
+      }
+
+      function safeUrl(value) {
+        return /^https?:\/\//i.test(String(value || '')) ? escapeHtml(value) : '#';
+      }
+
+      function formatDate(value) {
+        if (!value) return '—';
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return String(value);
+        return date.toLocaleString('ru-RU', {
+          day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
+        });
+      }
+
+      function shortDate(value) {
+        if (!value) return '';
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return String(value);
+        return date.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric' });
+      }
+
+      function plural(n, one, few, many) {
+        const mod10 = n % 10;
+        const mod100 = n % 100;
+        if (mod10 === 1 && mod100 !== 11) return one;
+        if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return few;
+        return many;
+      }
+
+      function severityLabel(severity) {
+        return severity === 'red' ? 'СРОЧНО' : 'ВАЖНО';
+      }
+
+      function stageLabel(stage) {
+        return { adopted: 'Принято', in_force: 'Действует' }[stage] || stage || '';
+      }
+
+      function geoLabel(geo) {
+        if (geo === 'RU') return 'РФ';
+        if (geo === 'GLOBAL') return 'Мир';
+        return geo || '';
+      }
+
+      function sourceName(sourceId) {
+        return SOURCE_NAMES[sourceId] || sourceId || 'Источник';
+      }
+
+      function sortCards(list) {
+        return [...list].sort((a, b) => {
+          const severity = (a.severity === 'red' ? 0 : 1) - (b.severity === 'red' ? 0 : 1);
+          if (severity !== 0) return severity;
+          return String(b.source_published_at || '').localeCompare(String(a.source_published_at || ''));
+        });
+      }
+
+      function cardsForTopic(topic) {
+        return sortCards(CARDS.filter((card) => card.topic === topic));
+      }
+
+      function loadSafe() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(SAFE_KEY) || '[]');
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function persistSafe() {
+        try {
+          localStorage.setItem(SAFE_KEY, JSON.stringify(safeItems));
+        } catch {
+          /* localStorage may be unavailable */
+        }
+      }
+
+      function updateSafeCount() {
+        $('safeCount').textContent = String(safeItems.length);
+      }
+
+      function showScreen(name) {
+        document.querySelectorAll('.screen').forEach((screen) => screen.classList.remove('active'));
+        const screen = $('screen-' + name);
+        if (screen) screen.classList.add('active');
+        if (name === 'dashboard') renderTiles();
+        if (name === 'safe') renderSafe();
+      }
+
+      function renderTiles() {
+        const container = $('tiles');
+        container.innerHTML = Object.entries(TOPICS).map(([topic, meta]) => {
+          const cards = cardsForTopic(topic);
+          const status = cards.some((card) => card.severity === 'red') ? 'red'
+            : cards.some((card) => card.severity === 'yellow') ? 'yellow' : 'green';
+          const latest = cards[0];
+          const subtitle = latest
+            ? latest.title
+            : (topic === 'pulse' ? 'Суточная сводка пока не подключена' : 'Нет сигналов за 24 часа');
+          const count = cards.length;
+          const countText = count === 0 ? '0 фактов' : `${count} ${plural(count, 'факт', 'факта', 'фактов')}`;
+          const dateText = latest ? shortDate(latest.source_published_at) : '—';
+          const extra = topic === 'pulse' ? ' pulse' : '';
+          return `
+            <button class="tile status-${status}${extra}" type="button" onclick="openTopic('${topic}')">
+              <span class="tile-top">
+                <span class="totem">${meta.totem}</span>
+                <span class="beacon ${status}">● ${countText}</span>
+              </span>
+              <span>
+                <span class="tile-title">${escapeHtml(meta.name)}</span>
+                <span class="tile-sub">${escapeHtml(subtitle)}</span>
+              </span>
+              <span class="tile-footer"><span>${countText}</span><span>${escapeHtml(dateText)}</span></span>
+            </button>`;
+        }).join('');
+        $('lastCheck').textContent = formatDate(DATA.generated_at);
+        const processed = Number(DATA.processed || 0);
+        const dropped = Number(DATA.dropped || 0);
+        $('noiseCount').textContent = processed > 0 ? `${dropped} из ${processed}` : '—';
+        $('keptCount').textContent = processed > 0 ? `Оставлено: ${DATA.kept || 0}` : 'Нет данных';
+        updateSafeCount();
+      }
+
+      function openTopic(topic) {
+        currentTopic = topic;
+        const meta = TOPICS[topic];
+        const cards = cardsForTopic(topic);
+        $('topicTitle').textContent = meta ? meta.name : topic;
+        $('topicCount').textContent = `${cards.length} ${plural(cards.length, 'факт', 'факта', 'фактов')}`;
+        const container = $('topicCards');
+        if (!cards.length) {
+          container.innerHTML = `
+            <div class="empty">
+              <strong>Сигналов пока нет</strong>
+              ${topic === 'pulse' ? 'Суточная агрегация Пульса ещё не подключена.' : 'За последние 24 часа по этой теме ничего значимого не найдено.'}
+            </div>`;
+        } else {
+          container.innerHTML = cards.map((card) => cardItem(card)).join('');
+        }
+        showScreen('topic');
+        const screen = $('screen-topic');
+        if (screen) screen.scrollTop = 0;
+      }
+
+      function cardItem(card) {
+        const severity = card.severity === 'red' ? 'red' : 'yellow';
+        return `
+          <article class="card-item ${severity}" onclick="openCard('${escapeHtml(card.id)}')">
+            <div class="card-meta">
+              <span class="chip ${severity}">${escapeHtml(severityLabel(card.severity))}</span>
+              <span class="chip">${escapeHtml(card.subtopic || '')}</span>
+              <span class="chip">${escapeHtml(stageLabel(card.stage))}</span>
+            </div>
+            <div class="card-title">${escapeHtml(card.title || '')}</div>
+            <div class="card-what">${escapeHtml(card.what_changed || '')}</div>
+            <div class="card-date">${escapeHtml(sourceName(card.source_id))} • ${escapeHtml(formatDate(card.source_published_at))}</div>
+          </article>`;
+      }
+
+      function openCard(id) {
+        const card = CARDS.find((item) => item.id === id);
+        if (!card) return;
+        const severity = card.severity === 'red' ? 'red' : 'yellow';
+        const saved = safeItems.some((item) => item.id === card.id);
+        const blocks = [
+          ['Что изменилось', card.what_changed],
+          ['На кого влияет', card.who_affected],
+          ['Что сделать', card.what_to_do]
+        ].filter(([, value]) => value);
+        const quote = card.source_quote
+          ? `<div class="block"><div class="block-label">Цитата из источника</div><div class="block-text quote">${escapeHtml(card.source_quote)}</div></div>`
+          : '';
+        const marker = card.safe_marker
+          ? `<div class="block"><div class="block-label">Для «Моего сейфа»</div><div class="block-text">${escapeHtml(card.safe_marker)}</div></div>`
+          : '';
+        const sourceLink = card.url
+          ? `<a class="btn" href="${safeUrl(card.url)}" target="_blank" rel="noopener noreferrer">Открыть источник</a>`
+          : '';
+        $('sheet').innerHTML = `
+          <div class="sheet-head">
+            <h3>${escapeHtml(card.title || '')}</h3>
+            <button class="close" type="button" onclick="closeModal()" aria-label="Закрыть">×</button>
+          </div>
+          <div class="card-meta">
+            <span class="chip ${severity}">${escapeHtml(severityLabel(card.severity))}</span>
+            <span class="chip">${escapeHtml(card.subtopic || '')}</span>
+            <span class="chip">${escapeHtml(stageLabel(card.stage))}</span>
+            <span class="chip">${escapeHtml(geoLabel(card.geo))}</span>
+          </div>
+          ${blocks.map(([label, value]) => `
+            <div class="block">
+              <div class="block-label">${escapeHtml(label)}</div>
+              <div class="block-text">${escapeHtml(value)}</div>
+            </div>`).join('')}
+          ${quote}
+          ${marker}
+          <div class="card-date">${escapeHtml(sourceName(card.source_id))} • ${escapeHtml(formatDate(card.source_published_at))}</div>
+          <div class="actions">
+            ${sourceLink}
+            <button class="btn primary" type="button" onclick="saveCardById('${escapeHtml(card.id)}')">${saved ? 'В сейфе' : 'В сейф'}</button>
+          </div>`;
+        const modal = $('modal');
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeModal() {
+        const modal = $('modal');
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+      }
+
+      function saveCardById(id) {
+        const card = CARDS.find((item) => item.id === id);
+        if (!card) return;
+        if (safeItems.some((item) => item.id === card.id)) {
+          toast('Уже в сейфе');
+          return;
+        }
+        safeItems.unshift({
+          id: card.id,
+          title: card.title || '',
+          marker: card.safe_marker || card.what_to_do || '',
+          url: card.url || '',
+          saved_at: new Date().toISOString()
+        });
+        persistSafe();
+        updateSafeCount();
+        toast('Добавлено в сейф');
+        openCard(card.id);
+      }
+
+      function renderSafe() {
+        const container = $('safeList');
+        updateSafeCount();
+        if (!safeItems.length) {
+          container.innerHTML = '<div class="empty"><strong>Сейф пуст</strong>Карточки, которые ты сохранишь, появятся здесь.</div>';
+          return;
+        }
+        container.innerHTML = safeItems.map((item) => `
+          <div class="safe-item">
+            <div class="body">
+              <h4>${escapeHtml(item.title)}</h4>
+              <p>${escapeHtml(item.marker || '')}</p>
+            </div>
+            <button type="button" onclick="removeSafe('${escapeHtml(item.id)}')">Удалить</button>
+          </div>`).join('');
+      }
+
+      function removeSafe(id) {
+        safeItems = safeItems.filter((item) => item.id !== id);
+        persistSafe();
+        renderSafe();
+        updateSafeCount();
+      }
+
+      function clearSafe() {
+        if (!safeItems.length) return;
+        if (!window.confirm('Очистить «Мой сейф»?')) return;
+        safeItems = [];
+        persistSafe();
+        renderSafe();
+        updateSafeCount();
+      }
+
+      let toastTimer = null;
+      function toast(text) {
+        const el = $('toast');
+        el.textContent = text;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+      }
+
+      window.openTopic = openTopic;
+      window.openCard = openCard;
+      window.closeModal = closeModal;
+      window.saveCardById = saveCardById;
+      window.removeSafe = removeSafe;
+
+      $('homeBtn').addEventListener('click', () => showScreen('dashboard'));
+      $('safeBtn').addEventListener('click', () => { renderSafe(); showScreen('safe'); });
+      $('topicBack').addEventListener('click', () => showScreen('dashboard'));
+      $('safeBack').addEventListener('click', () => showScreen('dashboard'));
+      $('clearSafe').addEventListener('click', clearSafe);
+      $('modal').addEventListener('click', (event) => {
+        if (event.target === $('modal')) closeModal();
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closeModal();
+      });
+
+      renderTiles();
+      renderSafe();
+      updateSafeCount();
+
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>
