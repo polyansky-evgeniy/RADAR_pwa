@@ -278,7 +278,27 @@
         rkn_ru: 'Роскомнадзор',
         favt_ru: 'Росавиация',
         sber_news_ru: 'Сбер',
-        sber_tariffs_ru: 'Сбер (тарифы)'
+        sber_tariffs_ru: 'Сбер (тарифы)',
+        ec_press: 'Еврокомиссия',
+        consilium_eu: 'Совет ЕС',
+        eeas_eu: 'EEAS',
+        ecb_eu: 'ЕЦБ',
+        europarl_eu: 'Европарламент',
+        ustr_us: 'USTR',
+        treasury_us: 'Минфин США',
+        whitehouse_briefings: 'Белый дом (брифинги)',
+        whitehouse_releases: 'Белый дом (релизы)',
+        whitehouse_factsheets: 'Белый дом (факт-листы)',
+        pravo_president: 'Официальное опубликование (Президент)',
+        pravo_government: 'Официальное опубликование (Правительство)',
+        pravo_federal_authorities: 'Официальное опубликование (органы власти)',
+        government_rus: 'Правительство России',
+        mchs_official: 'МЧС России',
+        hmcru: 'Гидрометцентр России',
+        cikrossii: 'ЦИК России',
+        svo_online: 'Шереметьево',
+        dmepress: 'Домодедово',
+        vnukovoairport_VKO: 'Внуково'
       };
       const SIGNAL_LABELS = {
         verified: 'Проверено',
@@ -432,6 +452,8 @@
       function geoLabel(geo) {
         if (geo === 'RU') return 'РФ';
         if (geo === 'GLOBAL') return 'Мир';
+        if (geo === 'EU') return 'ЕС';
+        if (geo === 'US') return 'США';
         return geo || '';
       }
 
