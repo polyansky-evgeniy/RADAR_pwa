@@ -1,110 +1,14 @@
 window.RADAR_V1_DATA = {
   "schema": "v1.1",
-  "generated_at": "2026-12-21T11:50:10Z",
-  "processed": 43,
-  "kept": 18,
+  "generated_at": "2026-12-21T12:08:23Z",
+  "processed": 44,
+  "kept": 19,
   "dropped": 23,
-  "kept_messages": 20,
+  "kept_messages": 21,
   "deduped": 2,
   "events": [
     {
-      "id": "polymarket_geopolitics-462f68a4aab7ff76",
-      "event_id": "venezuela-leader-end-2026-market",
-      "source_id": "polymarket_geopolitics",
-      "keep": true,
-      "drop_reason": null,
-      "signal_type": "forecast",
-      "change_type": "update",
-      "stage": null,
-      "relevance": "systemic",
-      "horizon": "weeks_1_4",
-      "confidence": "medium",
-      "detected_at": "2026-12-21T11:47:31Z",
-      "first_seen": "2026-12-21T09:59:39Z",
-      "source_updated_at": "2026-12-21T11:48:57Z",
-      "source_published_at": "2026-12-21T11:48:57Z",
-      "geo": "GLOBAL",
-      "url": "https://polymarket.com/event/venezuela-leader-end-of-2026",
-      "title": "Рынок оценил шансы Мадуро остаться лидером Венесуэлы на конец 2026 года",
-      "what_changed": "Прогнозный рынок Polymarket оценивает вероятность того, что Николас Мадуро останется главой Венесуэлы на 31 декабря 2026 года, в 87,5% (No — 12,4%). Шансы Дельси Родригес — 12,2%, Марии Корины Мачадо и Эдмундо Гонсалеса — по 0,1%, вариант «нет главы государства» — 0,4%.",
-      "source_quote": "Will Nicolás Maduro be the leader of Venezuela end of 2026?: Yes 87.5%, No 12.4% (до 2027-01-01T04:59:00Z)",
-      "placements": [
-        {
-          "topic": "pulse",
-          "subtopic": "Пульс дня • 🌍 Мир и регион",
-          "severity": "yellow",
-          "who_affected": "Компании и инвесторы с активами, контрактами или операциями в Венесуэле, а также аналитики странового риска",
-          "what_to_do": "Учитывать рыночную вероятность как индикатор, а не факт: проверять сценарии по Венесуэле в своих страновых рисках и не принимать инвестиционных решений только на основе котировок Polymarket",
-          "safe_marker": "Polymarket: Мадуро — 87,5% остаться лидером Венесуэлы на конец 2026"
-        }
-      ]
-    },
-    {
-      "id": "polymarket_geopolitics-849cdfbe12cd5c92",
-      "event_id": "russia-forced-mobilization-2026-market",
-      "source_id": "polymarket_geopolitics",
-      "keep": true,
-      "drop_reason": null,
-      "signal_type": "forecast",
-      "change_type": "update",
-      "stage": null,
-      "relevance": "systemic",
-      "horizon": "weeks_1_4",
-      "confidence": "medium",
-      "detected_at": "2026-12-21T11:47:31Z",
-      "first_seen": "2026-12-21T09:59:39Z",
-      "source_updated_at": "2026-12-21T11:48:57Z",
-      "source_published_at": "2026-12-21T11:48:57Z",
-      "geo": "GLOBAL",
-      "url": "https://polymarket.com/event/will-russia-announce-a-new-forced-mobilization-byptptpt",
-      "title": "Рынок оценил шансы новой принудительной мобилизации в России до конца 2026 года",
-      "what_changed": "Прогнозный рынок Polymarket оценивает вероятность официального объявления Россией новой принудительной мобилизации до 31 декабря 2026 года в 3,0% (No — 97,0%); объём торгов за 24 часа — около 457,8 тыс., ликвидность — около 39,2 тыс.",
-      "source_quote": "Will Russia announce a new forced mobilization by December 31, 2026?: No 97.0%, Yes 3.0% (до 2027-01-01T04:59:00Z)",
-      "placements": [
-        {
-          "topic": "pulse",
-          "subtopic": "Пульс дня • 🌍 Мир и регион",
-          "severity": "yellow",
-          "who_affected": "Экспаты, релоканты и граждане РФ, планирующие поездки или проживание за рубежом и отслеживающие мобилизационные риски",
-          "what_to_do": "Учитывать рыночную вероятность 3% как индикатор, а не факт; следить за официальными указами и сообщениями властей РФ",
-          "safe_marker": "Polymarket: новая мобилизация в РФ до конца 2026 — Yes 3%"
-        }
-      ]
-    },
-    {
-      "id": "polymarket_geopolitics-abdfd874deda6bfe",
-      "event_id": "israel-iran-ceasefire-continues-market",
-      "source_id": "polymarket_geopolitics",
-      "keep": true,
-      "drop_reason": null,
-      "signal_type": "forecast",
-      "change_type": "update",
-      "stage": null,
-      "relevance": "systemic",
-      "horizon": "weeks_1_4",
-      "confidence": "medium",
-      "detected_at": "2026-12-21T11:47:31Z",
-      "first_seen": "2026-12-21T09:59:39Z",
-      "source_updated_at": "2026-12-21T11:48:57Z",
-      "source_published_at": "2026-12-21T11:48:57Z",
-      "geo": "GLOBAL",
-      "url": "https://polymarket.com/event/israel-x-iran-ceasefire-continues-throughptptpt-20260716224448963",
-      "title": "Рынок оценил вероятность сохранения перемирия Израиля и Ирана",
-      "what_changed": "Прогнозный рынок Polymarket оценивает вероятность сохранения перемирия Израиля и Ирана до 31 декабря в 93,5%, до 28 декабря — в 96,0%, до 23 декабря — в 99,0%. Объём торгов за 24 часа — около 189,5 тыс., ликвидность — около 257,0 тыс.",
-      "source_quote": "This market will resolve to \"Yes\" if a state of ceasefire remains in effect between Israel and Iran through the listed date, 11:59 PM Iran Standard Time (IRST).",
-      "placements": [
-        {
-          "topic": "pulse",
-          "subtopic": "Пульс дня • 🌍 Мир и регион",
-          "severity": "yellow",
-          "who_affected": "Компании и инвесторы, отслеживающие геополитические риски на Ближнем Востоке",
-          "what_to_do": "Учитывать рыночную вероятность как индикатор риска, а не как факт; следить за официальными сообщениями сторон",
-          "safe_marker": "Polymarket: перемирие Израиль–Иран до 31.12 — 93,5%"
-        }
-      ]
-    },
-    {
-      "id": "polymarket_economy-f878102398a1a57e",
+      "id": "polymarket_economy-5e2c1c508bc68316",
       "event_id": "fed-january-2027-rate-decision-market",
       "source_id": "polymarket_economy",
       "keep": true,
@@ -113,30 +17,30 @@ window.RADAR_V1_DATA = {
       "change_type": "update",
       "stage": null,
       "relevance": "systemic",
-      "horizon": "months_1_12",
+      "horizon": "weeks_1_4",
       "confidence": "medium",
-      "detected_at": "2026-12-21T11:47:31Z",
+      "detected_at": "2026-12-21T12:05:42Z",
       "first_seen": "2026-12-21T09:59:39Z",
-      "source_updated_at": "2026-12-21T11:48:57Z",
-      "source_published_at": "2026-12-21T11:48:57Z",
+      "source_updated_at": "2026-12-21T12:07:07Z",
+      "source_published_at": "2026-12-21T12:07:07Z",
       "geo": "GLOBAL",
       "url": "https://polymarket.com/event/fed-decision-in-january-20260729233815502",
       "title": "Рынок оценил вероятность повышения ставки ФРС на 25 б.п. в январе 2027 года",
-      "what_changed": "Прогнозный рынок Polymarket по решению ФРС 26–27 января 2027 года: повышение ставки на 25 б.п. оценивается в 84,5%, сохранение без изменений — 14,5%, снижение на 25 б.п. — 0,4%. Объём торгов за 24 часа — около $277,8 тыс., ликвидность — около $3,27 млн.",
+      "what_changed": "Прогнозный рынок Polymarket оценивает вероятность повышения верхней границы ставки ФРС на 25 б.п. после заседания 26–27 января 2027 года в 84,5%, сохранения ставки — в 14,5%, снижения на 25 б.п. — в 0,4%.",
       "source_quote": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?: Yes 84.5%, No 15.5% (до 2027-01-28T04:59:00Z)",
       "placements": [
         {
           "topic": "money",
           "subtopic": "Банки, Вклады и Кредиты",
           "severity": "yellow",
-          "who_affected": "Заёмщики с плавающими ставками, вкладчики и держатели кредитов, привязанных к ставке ФРС",
-          "what_to_do": "Учитывать рыночную вероятность повышения ставки при планировании кредитов и вкладов; дождаться официального решения FOMC 27 января 2027 года",
-          "safe_marker": "Polymarket: повышение ставки ФРС на 25 б.п. в январе 2027 — 84,5%"
+          "who_affected": "Вкладчики, заёмщики и инвесторы, чувствительные к ставкам ФРС и стоимости долларовых кредитов",
+          "what_to_do": "Учитывать рыночную вероятность повышения ставки при планировании вкладов и кредитов в долларах; следить за заседанием FOMC 26–27 января 2027 года",
+          "safe_marker": "Polymarket: вероятность повышения ставки ФРС на 25 б.п. в январе 2027 — 84,5%"
         }
       ]
     },
     {
-      "id": "polymarket_economy-080029bab1e0aa13",
+      "id": "polymarket_economy-853893953be5862e",
       "event_id": "hormuz-traffic-normal-dec-2026-market",
       "source_id": "polymarket_economy",
       "keep": true,
@@ -147,28 +51,28 @@ window.RADAR_V1_DATA = {
       "relevance": "systemic",
       "horizon": "weeks_1_4",
       "confidence": "medium",
-      "detected_at": "2026-12-21T11:47:31Z",
+      "detected_at": "2026-12-21T12:05:42Z",
       "first_seen": "2026-12-21T09:59:39Z",
-      "source_updated_at": "2026-12-21T11:48:57Z",
-      "source_published_at": "2026-12-21T11:48:57Z",
+      "source_updated_at": "2026-12-21T12:07:07Z",
+      "source_published_at": "2026-12-21T12:07:07Z",
       "geo": "GLOBAL",
       "url": "https://polymarket.com/event/strait-of-hormuz-traffic-returns-to-normal-by-december-31",
-      "title": "Рынок оценил шансы нормализации судоходства в Ормузском проливе до конца 2026 года",
-      "what_changed": "Прогнозный рынок Polymarket оценивает вероятность того, что 7-дневная скользящая средняя числа судозаходов в Ормузский пролив по данным IMF Portwatch достигнет 60 и выше до 31 декабря 2026 года, в 0,4% (No — 99,7%). Объём торгов за 24 часа — около 86,2 тыс., ликвидность — около 330,1 тыс.",
+      "title": "Рынок оценил шансы нормализации трафика Ормузского пролива до конца года",
+      "what_changed": "Прогнозный рынок Polymarket оценивает вероятность возврата трафика Ормузского пролива к норме до 31 декабря 2026 года: «Нет» — 99,7%, «Да» — 0,4%. Условие — 7-дневная скользящая средняя числа судозаходов по IMF Portwatch не ниже 60.",
       "source_quote": "This market will resolve to “Yes” if IMF Portwatch publishes a 7-day moving average of transit calls (“Arrivals of Ships”) for the Strait of Hormuz equal to or above 60 for any date between market creation and December 31, 2026.",
       "placements": [
         {
           "topic": "pulse",
           "subtopic": "Пульс дня • 🌍 Мировая экономика",
           "severity": "yellow",
-          "who_affected": "Экспортёры и импортёры энергоносителей, судоходные и логистические компании, а также инвесторы, следящие за ценами на нефть и фрахт",
-          "what_to_do": "Учитывать вероятность сбоя судоходства в Ормузском проливе как рыночный сценарий, а не факт; проверять данные IMF Portwatch и не принимать инвестиционных решений только по котировкам прогнозного рынка",
-          "safe_marker": "Polymarket: нормализация судоходства в Ормузском проливе до 31.12.2026 — Yes 0,4%"
+          "who_affected": "Экспортёры и импортёры энергоносителей, логистические компании и инвесторы, чувствительные к ценам на нефть и фрахт",
+          "what_to_do": "Учитывать высокую вероятность сохранения ограничений в Ормузском проливе до конца года и закладывать риск перебоев поставок и роста фрахта в расчёты",
+          "safe_marker": "Polymarket: нормализация трафика Ормузского пролива до 31.12.2026 — вероятность 0,4%"
         }
       ]
     },
     {
-      "id": "polymarket_economy-a230b5d7e2ca5fd5",
+      "id": "polymarket_economy-ef41379e8cad466f",
       "event_id": "fed-june-2027-rate-decision-market",
       "source_id": "polymarket_economy",
       "keep": true,
@@ -179,78 +83,110 @@ window.RADAR_V1_DATA = {
       "relevance": "systemic",
       "horizon": "months_1_12",
       "confidence": "medium",
-      "detected_at": "2026-12-21T11:47:31Z",
+      "detected_at": "2026-12-21T12:05:42Z",
       "first_seen": "2026-12-21T09:59:39Z",
-      "source_updated_at": "2026-12-21T11:48:57Z",
-      "source_published_at": "2026-12-21T11:48:57Z",
+      "source_updated_at": "2026-12-21T12:07:07Z",
+      "source_published_at": "2026-12-21T12:07:07Z",
       "geo": "GLOBAL",
       "url": "https://polymarket.com/event/fed-decision-in-june-2027",
-      "title": "Рынок оценил вероятность изменения ставки ФРС в июне 2027 года",
-      "what_changed": "Прогнозный рынок Polymarket оценивает вероятность сохранения ставки ФРС без изменений после заседания 9 июня 2027 года в 66,5%, повышения на 25 б.п. — в 25,5%, снижения на 25 б.п. — в 6,0%.",
+      "title": "Рынок оценил шансы изменения ставки ФРС после заседания в июне 2027 года",
+      "what_changed": "Прогнозный рынок Polymarket оценивает вероятность сохранения ставки ФРС после июньского заседания 2027 года в 66,5%, повышения на 25 б.п. — в 26,0%, снижения на 25 б.п. — в 6,0%. Это рыночная вероятность, а не решение ФРС.",
       "source_quote": "Will there be no change in Fed interest rates after the June 2027 meeting?: Yes 66.5%, No 33.5% (до 2027-06-09T23:59:00Z)",
       "placements": [
         {
           "topic": "money",
           "subtopic": "Банки, Вклады и Кредиты",
           "severity": "yellow",
-          "who_affected": "Вкладчики, заёмщики и инвесторы, чьи ставки и доходность привязаны к доллару и ставке ФРС",
-          "what_to_do": "Учитывать рыночную вероятность паузы ФРС как сценарий, а не факт, и не пересматривать кредитные или вкладные решения только на основании котировок Polymarket",
-          "safe_marker": "Polymarket: пауза ФРС в июне 2027 — 66,5%, повышение на 25 б.п. — 25,5%"
+          "who_affected": "Вкладчики, заёмщики и инвесторы, чьи ставки и доходность зависят от политики ФРС",
+          "what_to_do": "Учитывать рыночную вероятность как сценарий, а не как факт, и не принимать кредитных или валютных решений только на её основе",
+          "safe_marker": "Polymarket: шанс сохранения ставки ФРС в июне 2027 — 66,5%"
         }
       ]
     },
     {
-      "id": "polymarket_politics-0d24dc531514f974",
-      "event_id": "france-presidential-election-2027-market",
+      "id": "polymarket_politics-ae378290be8b813b",
+      "event_id": "france-2027-presidential-election-market",
       "source_id": "polymarket_politics",
       "keep": true,
       "drop_reason": null,
       "signal_type": "forecast",
-      "change_type": "new",
+      "change_type": "update",
       "stage": null,
       "relevance": "systemic",
       "horizon": "months_1_12",
       "confidence": "medium",
-      "detected_at": "2026-12-21T11:47:31Z",
-      "first_seen": "2026-12-21T11:47:31Z",
-      "source_updated_at": "2026-12-21T11:48:56Z",
-      "source_published_at": "2026-12-21T11:48:56Z",
+      "detected_at": "2026-12-21T12:05:42Z",
+      "first_seen": "2026-12-21T09:59:39Z",
+      "source_updated_at": "2026-12-21T12:07:06Z",
+      "source_published_at": "2026-12-21T12:07:06Z",
       "geo": "GLOBAL",
       "url": "https://polymarket.com/event/next-french-presidential-election",
-      "title": "Рынок оценил шансы кандидатов на выборах президента Франции 2027 года",
-      "what_changed": "Прогнозный рынок Polymarket по выборам президента Франции 2027 года показывает вероятность победы Марин Ле Пен 46,8%, Давида Лиснара 30,1%, Жан-Люка Меланшона 8,5%, Франсуа Олланда 3,0% и Доминика де Вильпена 1,6%.",
+      "title": "Рынок обновил шансы кандидатов на выборах президента Франции 2027 года",
+      "what_changed": "Прогнозный рынок Polymarket оценил вероятность победы Марин Ле Пен на выборах президента Франции 2027 года в 46,8%, Давида Лиснара — в 30,1%, Жан-Люка Меланшона — в 8,5%. Выборы ожидаются около апреля 2027 года.",
       "source_quote": "Will Marine Le Pen win the 2027 French presidential election?: No 53.2%, Yes 46.8% (до 2027-04-19T03:59:00Z)",
       "placements": [
         {
           "topic": "pulse",
           "subtopic": "Пульс дня • 🌍 Мир и регион",
           "severity": "yellow",
-          "who_affected": "Наблюдатели за политическими рисками во Франции и ЕС, инвесторы и экспаты, планирующие дела в регионе",
-          "what_to_do": "Учитывать рыночные вероятности как индикатор, а не факт; следить за официальными данными МВД Франции и не принимать инвестиционных решений только по котировкам Polymarket",
-          "safe_marker": "Polymarket: выборы президента Франции 2027, Ле Пен 46,8%"
+          "who_affected": "Наблюдатели за политическими рисками и рынками, связанными с Францией и ЕС",
+          "what_to_do": "Учитывать вероятности как рыночную оценку, а не факт; следить за обновлениями рынка и официальными данными о выборах",
+          "safe_marker": "Polymarket: шансы Ле Пен на выборах Франции 2027 — 46,8%"
         }
       ]
     },
     {
-      "id": "polymarket_politics-3b0c611f01103a0f",
-      "event_id": "trump-out-before-2027-market",
-      "source_id": "polymarket_politics",
+      "id": "polymarket_geopolitics-54f4a1c28842b7a2",
+      "event_id": "venezuela-leader-end-2026-market",
+      "source_id": "polymarket_geopolitics",
       "keep": true,
       "drop_reason": null,
       "signal_type": "forecast",
-      "change_type": "new",
+      "change_type": "update",
       "stage": null,
       "relevance": "systemic",
       "horizon": "weeks_1_4",
       "confidence": "medium",
-      "detected_at": "2026-12-21T11:47:31Z",
-      "first_seen": "2026-12-21T11:47:31Z",
-      "source_updated_at": "2026-12-21T11:48:56Z",
-      "source_published_at": "2026-12-21T11:48:56Z",
+      "detected_at": "2026-12-21T12:05:42Z",
+      "first_seen": "2026-12-21T09:59:39Z",
+      "source_updated_at": "2026-12-21T12:07:06Z",
+      "source_published_at": "2026-12-21T12:07:06Z",
+      "geo": "GLOBAL",
+      "url": "https://polymarket.com/event/venezuela-leader-end-of-2026",
+      "title": "Рынок оценил шансы Мадуро остаться лидером Венесуэлы на конец 2026 года",
+      "what_changed": "Прогнозный рынок Polymarket оценивает вероятность того, что Николас Мадуро останется главой Венесуэлы на 31 декабря 2026 года, в 89,1% (No — 10,9%). Вероятность Дельси Родригес — 10,9%, отсутствия главы государства — 0,4%.",
+      "source_quote": "Will Nicolás Maduro be the leader of Venezuela end of 2026?: Yes 89.1%, No 10.9%",
+      "placements": [
+        {
+          "topic": "pulse",
+          "subtopic": "Пульс дня • 🌍 Мир и регион",
+          "severity": "yellow",
+          "who_affected": "Компании и инвесторы с интересами в Венесуэле, а также читатели, следящие за политическими рисками региона",
+          "what_to_do": "Учитывать рыночную вероятность как индикатор риска, а не как факт; следить за официальными сообщениями о статусе главы государства Венесуэлы",
+          "safe_marker": "Polymarket: Мадуро — 89,1% остаться лидером Венесуэлы на конец 2026 года"
+        }
+      ]
+    },
+    {
+      "id": "polymarket_politics-7766eb256a6bfb44",
+      "event_id": "trump-out-as-president-2026-market",
+      "source_id": "polymarket_politics",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "forecast",
+      "change_type": "update",
+      "stage": null,
+      "relevance": "systemic",
+      "horizon": "weeks_1_4",
+      "confidence": "medium",
+      "detected_at": "2026-12-21T12:05:42Z",
+      "first_seen": "2026-12-21T09:59:39Z",
+      "source_updated_at": "2026-12-21T12:07:06Z",
+      "source_published_at": "2026-12-21T12:07:06Z",
       "geo": "GLOBAL",
       "url": "https://polymarket.com/event/trump-out-as-president-before-2027",
       "title": "Рынок оценил шансы досрочного ухода Трампа с поста президента до 2027 года",
-      "what_changed": "Прогнозный рынок Polymarket оценивает вероятность того, что Дональд Трамп перестанет быть президентом США до 31 декабря 2026 года, в 0,4% (No — 99,6%). Объём торгов за 24 часа — около 154,5 тыс., ликвидность — около 552,6 тыс.",
+      "what_changed": "Прогнозный рынок Polymarket оценивает вероятность досрочного ухода Дональда Трампа с поста президента США до 31 декабря 2026 года в 0,4% (No — 99,6%). Объём торгов за 24 часа — около 154,5 тыс., ликвидность — около 552,6 тыс.",
       "source_quote": "This market will resolve to “Yes” if Donald Trump resigns or is removed as President or otherwise ceases to be the President of the United States for any period of time by December 31, 2026, 11:59 PM ET.",
       "placements": [
         {
@@ -258,8 +194,72 @@ window.RADAR_V1_DATA = {
           "subtopic": "Пульс дня • 🌍 Мир и регион",
           "severity": "yellow",
           "who_affected": "Наблюдатели за политикой США, рынками и международными рисками",
-          "what_to_do": "Учитывать вероятность 0,4% как рыночную оценку, а не факт; следить за официальными сообщениями о статусе президента США",
-          "safe_marker": "Polymarket: уход Трампа до 2027 — 0,4%"
+          "what_to_do": "Учитывать вероятность 0,4% как рыночную оценку, а не факт; следить за обновлениями рынка и официальными сообщениями",
+          "safe_marker": "Polymarket: уход Трампа до 2027 — Yes 0,4%"
+        }
+      ]
+    },
+    {
+      "id": "polymarket_geopolitics-a3eadd8648f16355",
+      "event_id": "russia-forced-mobilization-2026-market",
+      "source_id": "polymarket_geopolitics",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "forecast",
+      "change_type": "update",
+      "stage": null,
+      "relevance": "systemic",
+      "horizon": "weeks_1_4",
+      "confidence": "medium",
+      "detected_at": "2026-12-21T12:05:42Z",
+      "first_seen": "2026-12-21T09:59:39Z",
+      "source_updated_at": "2026-12-21T12:07:06Z",
+      "source_published_at": "2026-12-21T12:07:06Z",
+      "geo": "GLOBAL",
+      "url": "https://polymarket.com/event/will-russia-announce-a-new-forced-mobilization-byptptpt",
+      "title": "Рынок оценил шансы объявления новой принудительной мобилизации в России",
+      "what_changed": "Прогнозный рынок Polymarket оценивает вероятность официального объявления новой принудительной мобилизации в России до 31 декабря 2026 года в 2,9% (No — 97,2%). Объём торгов за 24 часа — около 458 тыс., ликвидность — около 37 тыс.",
+      "source_quote": "Will Russia announce a new forced mobilization by December 31, 2026?: No 97.2%, Yes 2.9%",
+      "placements": [
+        {
+          "topic": "pulse",
+          "subtopic": "Пульс дня • 🌍 Мир и регион",
+          "severity": "yellow",
+          "who_affected": "Экспаты, релоканты и граждане России, планирующие поездки или проживание за рубежом",
+          "what_to_do": "Учитывать рыночную вероятность как индикатор риска, а не как факт; следить за официальными сообщениями властей России",
+          "safe_marker": "Polymarket: новая мобилизация в РФ до конца 2026 — Yes 2,9%"
+        }
+      ]
+    },
+    {
+      "id": "polymarket_geopolitics-9293499f7476d5ab",
+      "event_id": "israel-iran-ceasefire-continues-market",
+      "source_id": "polymarket_geopolitics",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "forecast",
+      "change_type": "update",
+      "stage": null,
+      "relevance": "systemic",
+      "horizon": "weeks_1_4",
+      "confidence": "medium",
+      "detected_at": "2026-12-21T12:05:42Z",
+      "first_seen": "2026-12-21T09:59:39Z",
+      "source_updated_at": "2026-12-21T12:07:06Z",
+      "source_published_at": "2026-12-21T12:07:06Z",
+      "geo": "GLOBAL",
+      "url": "https://polymarket.com/event/israel-x-iran-ceasefire-continues-throughptptpt-20260716224448963",
+      "title": "Рынок оценил шансы сохранения перемирия Израиля и Ирана до конца декабря",
+      "what_changed": "Прогнозный рынок Polymarket оценивает вероятность сохранения перемирия Израиля и Ирана до 31 декабря в 93,5%, до 28 декабря — в 96,0%, до 23 декабря — в 99,0%. Рынок разрешится по факту отсутствия квалифицирующего военного удара до указанной даты.",
+      "source_quote": "This market will resolve to \"Yes\" if a state of ceasefire remains in effect between Israel and Iran through the listed date, 11:59 PM Iran Standard Time (IRST).",
+      "placements": [
+        {
+          "topic": "pulse",
+          "subtopic": "Пульс дня • 🌍 Мир и регион",
+          "severity": "yellow",
+          "who_affected": "Люди, отслеживающие риски эскалации на Ближнем Востоке и влияние на региональную безопасность",
+          "what_to_do": "Учитывать рыночную вероятность как индикатор риска, а не как факт; следить за официальными сообщениями о перемирии",
+          "safe_marker": "Polymarket: перемирие Израиль–Иран до 31 декабря — 93,5%"
         }
       ]
     },
@@ -270,19 +270,19 @@ window.RADAR_V1_DATA = {
       "keep": true,
       "drop_reason": null,
       "signal_type": "verified",
-      "change_type": "new",
+      "change_type": "update",
       "stage": "in_force",
       "relevance": "personal",
-      "horizon": null,
+      "horizon": "weeks_1_4",
       "confidence": null,
-      "detected_at": "2026-12-21T11:47:31Z",
+      "detected_at": "2026-12-21T12:05:42Z",
       "first_seen": "2026-12-21T11:47:31Z",
       "source_updated_at": "2026-12-21T11:14:39Z",
       "source_published_at": "2026-12-21T11:14:39Z",
       "geo": "RU",
       "url": "https://t.me/vnukovoairport_VKO/4934",
       "title": "Внуково: авиакомпании добавили рейсы по 20 направлениям на новогодние праздники",
-      "what_changed": "Перед длинными выходными и в новогодние каникулы из аэропорта Внуково зафиксирован рост числа рейсов по 20 направлениям. Дополнительные перелёты назначены, в частности, в Стамбул (+22 рейса), Санкт-Петербург (+13), Самару (+12), Тбилиси (+11), Батуми и Минск (+8), Ереван и Сочи (+7).",
+      "what_changed": "Перед новогодними праздниками и в каникулы из аэропорта Внуково авиакомпании назначили дополнительные рейсы по 20 направлениям. В топе — Стамбул (+22 рейса), Санкт-Петербург (+13), Самара (+12), Тбилиси (+11), Батуми и Минск (+8), Ереван и Сочи (+7).",
       "source_quote": "В этот раз из Международного аэропорта Внуково перед длинными выходными и в сами каникулы рост числа рейсов зафиксирован по 20 направлениям.",
       "placements": [
         {
@@ -290,7 +290,7 @@ window.RADAR_V1_DATA = {
           "subtopic": "Авиа и Страховки",
           "severity": "yellow",
           "who_affected": "Пассажиры, планирующие перелёты из Внуково на новогодние праздники и каникулы, в том числе по направлениям Стамбул, Санкт-Петербург, Самара, Тбилиси, Батуми, Минск, Ереван и Сочи",
-          "what_to_do": "Проверить расписание и наличие билетов на дополнительные рейсы у авиакомпаний перед покупкой и вылетом",
+          "what_to_do": "Проверить расписание и наличие билетов на дополнительные рейсы по нужному направлению и заранее забронировать перелёт",
           "safe_marker": "Внуково: дополнительные рейсы по 20 направлениям на новогодние праздники"
         }
       ]
@@ -307,23 +307,23 @@ window.RADAR_V1_DATA = {
       "relevance": "systemic",
       "horizon": null,
       "confidence": null,
-      "detected_at": "2026-12-21T11:47:31Z",
+      "detected_at": "2026-12-21T12:05:42Z",
       "first_seen": "2026-12-21T11:06:22Z",
       "source_updated_at": "2026-12-21T11:00:00Z",
       "source_published_at": "2026-12-21T11:00:00Z",
       "geo": "EU",
       "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221_1~3342f1c4a1.en.html",
       "title": "ЕЦБ обновил макропруденциальную стратегию для банковского сектора",
-      "what_changed": "ЕЦБ опубликовал обновлённую макропруденциальную стратегию для банковского сектора: поддержка раннего и постепенного накопления высвобождаемых капитальных буферов и более согласованное применение капитальных инструментов в банковском союзе.",
+      "what_changed": "ЕЦБ опубликовал обновлённую макропруденциальную стратегию для банковского сектора: приоритет — устойчивость банков к системным рискам и поддержка раннего постепенного накопления высвобождаемых капитальных буферов. Стратегия также предусматривает согласованное применение капитальных макропруденциальных инструментов в банковском союзе.",
       "source_quote": "The primary objective of the updated strategy is to ensure that the banking sector remains sufficiently resilient to systemic risks and continues providing credit to households and firms when systemic shocks materialise.",
       "placements": [
         {
           "topic": "money",
           "subtopic": "Банки, Вклады и Кредиты",
           "severity": "yellow",
-          "who_affected": "Клиенты банков ЕС, заёмщики и вкладчики, а также компании, зависящие от банковского кредитования",
-          "what_to_do": "Учитывать, что при системных шоках регуляторы смогут быстрее высвобождать капитальные буферы банков; следить за условиями кредитования и ставками по вкладам",
-          "safe_marker": "ЕЦБ обновил макропруденциальную стратегию: раннее накопление высвобождаемых буферов"
+          "who_affected": "Вкладчики, заёмщики и клиенты банков ЕС, а также компании, зависящие от банковского кредитования",
+          "what_to_do": "Учитывайте, что ЕЦБ усиливает политику накопления высвобождаемых капитальных буферов; при планировании кредитов и вкладов следите за решениями национальных регуляторов о буферах и мерах по ипотеке.",
+          "safe_marker": "ЕЦБ обновил макропруденциальную стратегию: раннее накопление высвобождаемых капитальных буферов"
         }
       ]
     },
@@ -339,23 +339,23 @@ window.RADAR_V1_DATA = {
       "relevance": "systemic",
       "horizon": "months_1_12",
       "confidence": "medium",
-      "detected_at": "2026-12-21T11:47:31Z",
+      "detected_at": "2026-12-21T12:05:42Z",
       "first_seen": "2026-12-21T11:06:22Z",
       "source_updated_at": "2026-12-21T11:00:00Z",
       "source_published_at": "2026-12-21T11:00:00Z",
       "geo": "EU",
       "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221~54ea4b183b.en.html",
       "title": "Евросистема предложила упростить пруденциальные требования к банкам ЕС",
-      "what_changed": "Евросистема опубликовала позиционный документ с предложениями к предстоящей реформе пруденциального регулирования ЕС: объединить CCyB и SyRB в единый высвобождаемый буфер с обязательной ранней активацией и общими методологиями калибровки, а также упростить надбавки к леверидж-коэффициенту. Документ призван информировать будущий законодательный процесс, а не вводит нормы немедленно.",
+      "what_changed": "Евросистема опубликовала позиционный документ с предложениями к предстоящей реформе пруденциального регулирования ЕС: объединить CCyB и SyRB в единый высвобождаемый буфер с ранней активацией и общими методологиями калибровки, а также упростить надбавки к леверидж-коэффициенту. Документ призван повлиять на будущий законодательный процесс, конкретные нормы пока не приняты.",
       "source_quote": "The Eurosystem today published a position paper setting out operational proposals to simplify the EU prudential framework , increase consistency and efficiency in the setting of capital requirements while preserving the resilience of the European",
       "placements": [
         {
           "topic": "money",
           "subtopic": "Банки, Вклады и Кредиты",
           "severity": "yellow",
-          "who_affected": "Банки ЕС, их вкладчики и заёмщики, а также инвесторы в банковские активы, на которых повлияет будущая калибровка капитальных требований",
-          "what_to_do": "Следить за ходом законодательного процесса по пересмотру банковского законодательства ЕС и за параметрами единого высвобождаемого буфера; учитывать возможное изменение требований к капиталу банков при оценке их устойчивости",
-          "safe_marker": "Евросистема предложила объединить CCyB и SyRB в единый высвобождаемый буфер и упростить надбавки к леверидж-коэффициенту"
+          "who_affected": "Клиенты и вкладчики банков ЕС, а также компании, привлекающие банковское финансирование в еврозоне",
+          "what_to_do": "Следить за ходом законодательного обзора банковского регулирования ЕС и за возможным изменением требований к капиталу банков; пересматривать условия кредитов и вкладов при появлении принятых норм",
+          "safe_marker": "Евросистема предложила упростить пруденциальные требования к банкам ЕС"
         }
       ]
     },
@@ -371,14 +371,14 @@ window.RADAR_V1_DATA = {
       "relevance": "personal",
       "horizon": "weeks_1_4",
       "confidence": null,
-      "detected_at": "2026-12-21T11:47:31Z",
+      "detected_at": "2026-12-21T12:05:42Z",
       "first_seen": "2026-12-21T11:06:22Z",
       "source_updated_at": "2026-12-21T10:18:00Z",
       "source_published_at": "2026-12-21T10:18:00Z",
       "geo": "RU",
       "url": "https://t.me/government_rus/35027",
       "title": "Пассажиров поездов Краснодар — Крым перевезут через Керченскую паромную переправу",
-      "what_changed": "Оперативный штаб поручил перевозить пассажиров поездов между Краснодарским краем и Крымом через Керченскую паромную переправу. По железнодорожной части Крымского моста пригородные поезда идут по отдельному графику, полноценное движение возможно только после восстановления конструкций.",
+      "what_changed": "Вице-премьер Андрей Никитин поручил перевозить пассажиров поездов между Краснодарским краем и Крымом через Керченскую паромную переправу. По железнодорожной части Крымского моста пока идёт только пригородное движение по отдельному графику, полноценное движение возможно после восстановления конструкций.",
       "source_quote": "Пассажиры поездов, направляющихся из Краснодарского края в Республику Крым и в обратном направлении, будут перевезены через Керченскую паромную переправу.",
       "placements": [
         {
@@ -386,7 +386,7 @@ window.RADAR_V1_DATA = {
           "subtopic": "Авиа и Страховки",
           "severity": "yellow",
           "who_affected": "Пассажиры поездов, следующих между Краснодарским краем и Республикой Крым",
-          "what_to_do": "Проверьте у перевозчика обновлённый маршрут и время отправления, заложите время на паромную переправу и уточните порядок пересадки",
+          "what_to_do": "Проверьте маршрут и время отправления в билете и у перевозчика; учитывайте пересадку на паромную переправу и возможные задержки.",
           "safe_marker": "Поезда Краснодар — Крым: перевозка через Керченскую паромную переправу"
         }
       ]
@@ -403,23 +403,55 @@ window.RADAR_V1_DATA = {
       "relevance": "systemic",
       "horizon": null,
       "confidence": null,
-      "detected_at": "2026-12-21T11:47:31Z",
+      "detected_at": "2026-12-21T12:05:42Z",
       "first_seen": "2026-12-21T09:59:39Z",
       "source_updated_at": "2026-12-21T08:46:08Z",
       "source_published_at": "2026-12-21T08:46:08Z",
       "geo": "GLOBAL",
       "url": "https://blog.github.com/changelog/2026-12-21-new-webhook-event-for-sarif-processing-completion/",
       "title": "GitHub добавил webhook о завершении обработки SARIF в code scanning",
-      "what_changed": "GitHub выпустил в публичном превью webhook code_scanning_analysis: он отправляет событие completed по окончании обработки SARIF-загрузки, успешной или неуспешной, с URL анализа и санитизированными ошибками.",
+      "what_changed": "GitHub выпустил в публичном превью webhook code_scanning_analysis: он присылает событие completed после завершения обработки SARIF-загрузки, успешной или неуспешной, с URL анализа и санитизированными ошибками.",
       "source_quote": "The code_scanning_analysis webhook sends a completed event when processing ends, whether it succeeds or fails.",
       "placements": [
         {
           "topic": "digital",
           "subtopic": "ИИ и Софт",
           "severity": "yellow",
-          "who_affected": "Разработчики и команды, интегрирующие GitHub code scanning и обрабатывающие SARIF-загрузки через API.",
-          "what_to_do": "Настроить webhook и подписаться на событие code_scanning_analysis, чтобы ждать completed вместо опроса API.",
-          "safe_marker": "GitHub code scanning: webhook code_scanning_analysis о завершении обработки SARIF (public preview)."
+          "who_affected": "Разработчики и команды, интегрирующие GitHub code scanning и автоматизирующие обработку SARIF-отчётов",
+          "what_to_do": "Настроить webhook и подписаться на событие code_scanning_analysis, чтобы ждать completed вместо опроса API",
+          "safe_marker": "GitHub code scanning: webhook code_scanning_analysis о завершении обработки SARIF (public preview)"
+        }
+      ]
+    },
+    {
+      "id": "government_rus-bbae504c9fb7b5b9",
+      "event_id": "ru-yaroslavl-rail-rolling-stock-funding-2026",
+      "source_id": "government_rus",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "early_warning",
+      "change_type": "new",
+      "stage": "announced",
+      "relevance": "personal",
+      "horizon": "months_1_12",
+      "confidence": "high",
+      "detected_at": "2026-12-21T12:05:42Z",
+      "first_seen": "2026-12-21T12:05:42Z",
+      "source_updated_at": "2026-12-21T08:31:07Z",
+      "source_published_at": "2026-12-21T08:31:07Z",
+      "geo": "RU",
+      "url": "https://t.me/government_rus/35024",
+      "title": "Правительство направит 35,5 млрд рублей на обновление поездов Ярославского",
+      "what_changed": "В ближайшие 3 года на обновление подвижного состава Ярославского направления Московской железной дороги будет направлено 35,5 млрд рублей. Федеральное финансирование возместит затраты на закупку современных электропоездов для пригородных перевозок.",
+      "source_quote": "В ближайшие 3 года на это будет направлено 35,5 млрд рублей.",
+      "placements": [
+        {
+          "topic": "travel",
+          "subtopic": "Авиа и Страховки",
+          "severity": "yellow",
+          "who_affected": "Пассажиры пригородных поездов Ярославского направления Московской железной дороги",
+          "what_to_do": "Следить за объявлениями перевозчика о графике замены подвижного состава и возможных изменениях расписания",
+          "safe_marker": "Обновление поездов Ярославского направления: 35,5 млрд руб. на 3 года"
         }
       ]
     },
@@ -433,25 +465,25 @@ window.RADAR_V1_DATA = {
       "change_type": "update",
       "stage": "adopted",
       "relevance": "systemic",
-      "horizon": null,
+      "horizon": "months_1_12",
       "confidence": null,
-      "detected_at": "2026-12-21T11:47:31Z",
+      "detected_at": "2026-12-21T12:05:42Z",
       "first_seen": "2026-12-21T09:59:39Z",
       "source_updated_at": "2026-12-21T08:03:26Z",
       "source_published_at": "2026-12-21T08:03:26Z",
       "geo": "RU",
       "url": "https://t.me/government_rus/35022",
       "title": "Правительство установило квоты на ввоз семян из недружественных стран на 2027 год",
-      "what_changed": "Правительство установило нулевую квоту на ввоз семян пшеницы, ржи, ячменя, кукурузы, соевых бобов, подсолнечника, сахарной свёклы и гороха из недружественных стран. Квота на семена ярового рапса составит 0,3 тыс. т, картофеля — 5 тыс. т; решение действует до конца 2027 года.",
+      "what_changed": "Правительство установило нулевые квоты на ввоз семян пшеницы, ржи, ячменя, кукурузы, соевых бобов, подсолнечника, сахарной свёклы и гороха из недружественных стран в 2027 году. Квота на семена ярового рапса — 0,3 тыс. т, картофеля — 5 тыс. т; решение действует до конца 2027 года.",
       "source_quote": "Установлен нулевой объём для ввоза семян пшеницы, ржи, ячменя, кукурузы, соевых бобов, подсолнечника, сахарной свёклы, гороха.",
       "placements": [
         {
           "topic": "pulse",
           "subtopic": "Пульс дня • 🌍 Мировая экономика",
           "severity": "yellow",
-          "who_affected": "Российские импортёры и дистрибьюторы семян, сельхозпроизводители, закупающие семена из недружественных стран",
-          "what_to_do": "Проверить действующие контракты и планы закупок семян на 2027 год; при необходимости переориентироваться на отечественных поставщиков или получить квоту.",
-          "safe_marker": "Квоты на ввоз семян из недружественных стран на 2027 год: нулевые по ряду культур, 0,3 тыс. т рапса, 5 тыс. т картофеля."
+          "who_affected": "Российские импортёры и трейдеры семян, сельхозпроизводители и агропереработчики, закупающие семена из недружественных стран",
+          "what_to_do": "Проверить планы закупок семян на 2027 год и заранее переориентироваться на отечественных поставщиков или страны, не входящие в перечень недружественных",
+          "safe_marker": "Квоты на ввоз семян из недружественных стран на 2027 год: нулевые по ряду культур"
         }
       ]
     },
@@ -467,22 +499,22 @@ window.RADAR_V1_DATA = {
       "relevance": "systemic",
       "horizon": null,
       "confidence": null,
-      "detected_at": "2026-12-21T11:47:31Z",
+      "detected_at": "2026-12-21T12:05:42Z",
       "first_seen": "2026-12-21T11:06:22Z",
       "source_updated_at": "2026-12-20T23:00:00Z",
       "source_published_at": "2026-12-20T23:00:00Z",
       "geo": "EU",
       "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2881",
       "title": "ЕК одобрила €3 млрд компенсации La Poste за госуслуги на 2026–2030",
-      "what_changed": "Еврокомиссия по правилам госпомощи ЕС одобрила план Франции компенсировать La Poste €3 млрд за универсальную почтовую услугу, территориальное присутствие и доставку прессы на 2026–2030 годы.",
+      "what_changed": "Еврокомиссия по правилам госпомощи ЕС одобрила план Франции компенсировать La Poste €3 млрд за универсальную почтовую службу, территориальное присутствие и перевозку прессы на 2026–2030 годы.",
       "source_quote": "The European Commission has approved, under EU State aid rules, France's plans to compensate La Poste for its universal postal service obligation, its territorial presence mission and its press transport and distribution mission over the period",
       "placements": [
         {
           "topic": "pulse",
           "subtopic": "Пульс дня • 🌍 Мировая экономика",
           "severity": "yellow",
-          "who_affected": "Компании и инвесторы, отслеживающие госпомощь в ЕС и устойчивость почтовой и логистической инфраструктуры Франции",
-          "what_to_do": "Учесть одобрение €3 млрд госпомощи La Poste на 2026–2030 при оценке французского почтового и логистического рынка и рисков господдержки",
+          "who_affected": "Компании и инвесторы, отслеживающие госпомощь ЕС и французский почтовый сектор",
+          "what_to_do": "Учесть одобрение €3 млрд госпомощи La Poste на 2026–2030 при оценке французского почтового рынка и конкуренции",
           "safe_marker": "ЕК одобрила €3 млрд компенсации La Poste на 2026–2030"
         }
       ]
@@ -497,16 +529,16 @@ window.RADAR_V1_DATA = {
       "change_type": "update",
       "stage": "adopted",
       "relevance": "systemic",
-      "horizon": null,
+      "horizon": "weeks_1_4",
       "confidence": null,
-      "detected_at": "2026-12-21T11:47:31Z",
+      "detected_at": "2026-12-21T12:05:42Z",
       "first_seen": "2026-12-21T09:59:39Z",
       "source_updated_at": "2026-12-20T23:00:00Z",
       "source_published_at": "2026-12-20T23:00:00Z",
       "geo": "EU",
       "url": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026R2822",
       "title": "ЕС обновил автономные тарифные квоты на промышленные и сельхозтовары",
-      "what_changed": "Регламент Совета (ЕС) 2026/2822 от 11 декабря 2026 года заменяет приложение к Регламенту (ЕС) 2021/2283: открываются новые нулевые квоты (09.2520–09.2523), меняются описания и коды TARIC, объёмы квот 09.2542 и 09.2557 увеличены, а 09.2572, 09.2575 и 09.2638 уменьшены; квоты 09.2723, 09.2842 и 09.2931 закрываются. Изменения применяются с 1 января 2027 года.",
+      "what_changed": "Регламент Совета (ЕС) 2026/2822 от 11 декабря 2026 года заменяет приложение к Регламенту (ЕС) 2021/2283: открываются новые квоты 09.2520–09.2523 по нулевой ставке, меняются описания и коды TARIC, объёмы квот 09.2542 и 09.2557 увеличены, а 09.2572, 09.2575 и 09.2638 уменьшены; квоты 09.2723, 09.2842 и 09.2931 закрываются. Изменения применяются с 1 января 2027 года.",
       "source_quote": "This Regulation shall enter into force on the day following that of its publication in the Official Journal of the European Union . It shall apply from 1 January 2027.",
       "placements": [
         {
@@ -514,8 +546,8 @@ window.RADAR_V1_DATA = {
           "subtopic": "Пульс дня • 🌍 Мировая экономика",
           "severity": "yellow",
           "who_affected": "Импортёры и производители в ЕС, закупающие промышленные и сельскохозяйственные товары по автономным тарифным квотам",
-          "what_to_do": "Проверить в приложении к Регламенту (ЕС) 2026/2822 новые и изменённые номера квот, коды CN/TARIC и объёмы до 1 января 2027 года",
-          "safe_marker": "ЕС: обновлены автономные тарифные квоты с 01.01.2027"
+          "what_to_do": "Проверить с 1 января 2027 года новые и изменённые номера квот, коды TARIC и объёмы в приложении к Регламенту (ЕС) 2026/2822 до подачи таможенной декларации",
+          "safe_marker": "ЕС: с 01.01.2027 обновлены автономные тарифные квоты (Регламент 2026/2822)"
         }
       ]
     },
@@ -526,19 +558,19 @@ window.RADAR_V1_DATA = {
       "keep": true,
       "drop_reason": null,
       "signal_type": "verified",
-      "change_type": "new",
+      "change_type": "update",
       "stage": "adopted",
       "relevance": "systemic",
       "horizon": null,
       "confidence": null,
-      "detected_at": "2026-12-21T11:47:31Z",
+      "detected_at": "2026-12-21T12:05:42Z",
       "first_seen": "2026-12-21T11:47:31Z",
       "source_updated_at": "2026-12-20T23:00:00Z",
       "source_published_at": "2026-12-20T23:00:00Z",
       "geo": "EU",
       "url": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2840",
       "title": "ЕС изменил санкционный режим против дестабилизирующей деятельности России",
-      "what_changed": "Совет ЕС решением (CFSP) 2026/2840 от 18 декабря 2026 года внёс изменения в Решение (CFSP) 2024/2643 о ограничительных мерах в связи с дестабилизирующей деятельностью России. Текст решения опубликован в официальном журнале ЕС.",
+      "what_changed": "Совет ЕС решением (CFSP) 2026/2840 от 18 декабря 2026 года изменил решение (CFSP) 2024/2643 об ограничительных мерах в связи с дестабилизирующей деятельностью России.",
       "source_quote": "Council Decision (CFSP) 2026/2840 of 18 December 2026 amending Decision (CFSP) 2024/2643 concerning restrictive measures in view of Russia’s destabilising activities",
       "placements": [
         {
@@ -563,23 +595,23 @@ window.RADAR_V1_DATA = {
       "relevance": "systemic",
       "horizon": null,
       "confidence": null,
-      "detected_at": "2026-12-21T11:47:31Z",
+      "detected_at": "2026-12-21T12:05:42Z",
       "first_seen": "2026-12-21T09:59:39Z",
       "source_updated_at": "2026-12-20T23:00:00Z",
       "source_published_at": "2026-12-20T23:00:00Z",
       "geo": "EU",
       "url": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2839",
       "title": "ЕС обновил санкционную запись AFC по ДР Конго",
-      "what_changed": "Совет ЕС решением 2026/2839 от 18 декабря 2026 года заменил запись 11 в приложении I к Регламенту (ЕС) № 1183/2005: санкционная запись ALLIANCE FLEUVE CONGO (AFC) обновлена по данным Комитета Совбеза ООН от 11 ноября 2026 года. Решение вступило в силу на следующий день после публикации в Официальном журнале ЕС.",
+      "what_changed": "Совет ЕС обновил запись 11 в Annex I к Регламенту (EC) No 1183/2005: ALLIANCE FLEUVE CONGO (AFC) получила обновлённые данные, включая дату внесения в санкционный список ООН 14 июля 2026 года и изменение от 11 ноября 2026 года. Решение вступило в силу на следующий день после публикации в Official Journal.",
       "source_quote": "In Annex I to Regulation (EC) No 1183/2005, under the heading ‘b) List of entities referred to in Articles 2 and 2a’, entry 11 is replaced by the following: ‘11. ALLIANCE FLEUVE CONGO (AFC)",
       "placements": [
         {
           "topic": "pulse",
           "subtopic": "Пульс дня • 🌍 Мир и регион",
           "severity": "yellow",
-          "who_affected": "Компании и лица, работающие с ДР Конго или имеющие контрагентов, связанных с AFC и M23/ARC",
-          "what_to_do": "Проверить контрагентов и платежи по списку санкций ЕС (приложение I к Регламенту 1183/2005) на предмет обновлённой записи AFC",
-          "safe_marker": "ЕС обновил санкционную запись AFC (ДР Конго)"
+          "who_affected": "Компании и финансовые организации ЕС, работающие с контрагентами в восточной части ДР Конго или связанные с AFC и M23/ARC.",
+          "what_to_do": "Проверить контрагентов и операции на соответствие обновлённой санкционной записи AFC в Annex I Регламента (EC) No 1183/2005.",
+          "safe_marker": "ЕС обновил санкционную запись AFC по ДР Конго"
         }
       ]
     }
