@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'radar-v1-shell-7';
+const CACHE_VERSION = 'radar-v1-shell-8';
 const APP_SHELL = [
   './',
   './index.html',

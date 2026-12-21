@@ -485,6 +485,17 @@
         return label ? chip(label, 'change') : '';
       }
 
+      function isRepeat(event) {
+        if (!event.first_seen || !event.detected_at) return false;
+        const first = Date.parse(event.first_seen);
+        const detected = Date.parse(event.detected_at);
+        return Number.isFinite(first) && Number.isFinite(detected) && first < detected;
+      }
+
+      function repeatChip(event) {
+        return isRepeat(event) ? chip('Повтор', 'change') : '';
+      }
+
       function stageChip(event) {
         const label = stageLabel(event.stage);
         return label ? chip(label) : '';
@@ -606,6 +617,7 @@
               <span class="chip">${escapeHtml(placement.subtopic || '')}</span>
               ${signalChip(event)}
               ${changeChip(event)}
+              ${repeatChip(event)}
               ${stageChip(event)}
               ${extra}
             </div>
@@ -632,6 +644,9 @@
         const marker = placement.safe_marker
           ? `<div class="block"><div class="block-label">Для «Моего сейфа»</div><div class="block-text">${escapeHtml(placement.safe_marker)}</div></div>`
           : '';
+        const firstSeen = event.first_seen
+          ? `<div class="block"><div class="block-label">Впервые в RADAR</div><div class="block-text">${escapeHtml(formatDate(event.first_seen))}</div></div>`
+          : '';
         const currentKey = `${placement.topic}|${placement.subtopic}`;
         const others = event.placements.filter((item) => `${item.topic}|${item.subtopic}` !== currentKey);
         const also = others.length
@@ -648,6 +663,7 @@
           chip(placement.subtopic),
           signalChip(event),
           changeChip(event),
+          repeatChip(event),
           stageChip(event),
           event.geo ? chip(geoLabel(event.geo)) : '',
           RELEVANCE_LABELS[event.relevance] ? chip(RELEVANCE_LABELS[event.relevance], 'relevance') : '',
@@ -668,6 +684,7 @@
             </div>`).join('')}
           ${quote}
           ${marker}
+          ${firstSeen}
           ${also}
           <div class="card-date">${escapeHtml(sourceName(event.source_id))} • ${escapeHtml(formatDate(event.source_published_at))}</div>
           <div class="actions">
