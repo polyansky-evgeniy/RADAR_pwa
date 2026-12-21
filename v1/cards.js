@@ -1,6 +1,6 @@
 window.RADAR_V1_DATA = {
   "schema": "v1.1",
-  "generated_at": "2026-12-21T09:17:29Z",
+  "generated_at": "2026-12-21T09:25:03Z",
   "processed": 25,
   "kept": 2,
   "dropped": 23,
@@ -19,13 +19,13 @@ window.RADAR_V1_DATA = {
       "relevance": "systemic",
       "horizon": null,
       "confidence": null,
-      "detected_at": "2026-12-21T09:16:22Z",
+      "detected_at": "2026-12-21T09:23:48Z",
       "source_updated_at": "2026-12-21T08:46:08Z",
       "source_published_at": "2026-12-21T08:46:08Z",
       "geo": "GLOBAL",
       "url": "https://blog.github.com/changelog/2026-12-21-new-webhook-event-for-sarif-processing-completion/",
       "title": "GitHub добавил webhook о завершении обработки SARIF в code scanning",
-      "what_changed": "GitHub выпустил в публичном превью webhook code_scanning_analysis: он отправляет событие completed после окончания обработки SARIF-загрузки, успешной или неуспешной, и позволяет интеграциям не опрашивать API. В payload входят URL анализа, алерты, санитизированные ошибки и данные workflow run для загрузок из GitHub Actions.",
+      "what_changed": "GitHub выпустил в публичном превью webhook code_scanning_analysis: он отправляет событие completed после окончания обработки SARIF-загрузки, успешной или неуспешной, с URL анализа и санитизированными ошибками. Интеграциям больше не нужно опрашивать API или реагировать на отдельные алерты до завершения загрузки.",
       "source_quote": "The code_scanning_analysis webhook sends a completed event when processing ends, whether it succeeds or fails.",
       "placements": [
         {
@@ -33,16 +33,8 @@ window.RADAR_V1_DATA = {
           "subtopic": "ИИ и Софт",
           "severity": "yellow",
           "who_affected": "Разработчики и команды, интегрирующие GitHub code scanning и автоматизирующие обработку SARIF-отчётов",
-          "what_to_do": "Настроить webhook и подписаться на событие code_scanning_analysis, затем перевести интеграцию с опроса API на ожидание события completed",
-          "safe_marker": "GitHub: webhook code_scanning_analysis для завершения SARIF-обработки"
-        },
-        {
-          "topic": "work",
-          "subtopic": "Рынок и ИИ в работе",
-          "severity": "yellow",
-          "who_affected": "Команды разработки и подрядчики, которые настраивают CI/CD и security-интеграции на GitHub",
-          "what_to_do": "Проверить, можно ли заменить polling API на webhook code_scanning_analysis в текущих CI/CD-процессах",
-          "safe_marker": "GitHub: новый webhook для SARIF в code scanning"
+          "what_to_do": "Настроить webhook и подписаться на событие code_scanning_analysis, чтобы получать completed вместо опроса API",
+          "safe_marker": "GitHub: webhook code_scanning_analysis для завершения SARIF (public preview)"
         }
       ]
     },
@@ -58,7 +50,7 @@ window.RADAR_V1_DATA = {
       "relevance": "systemic",
       "horizon": "months_1_12",
       "confidence": null,
-      "detected_at": "2026-12-21T09:16:22Z",
+      "detected_at": "2026-12-21T09:23:48Z",
       "source_updated_at": "2026-12-21T08:03:26Z",
       "source_published_at": "2026-12-21T08:03:26Z",
       "geo": "RU",
@@ -72,7 +64,7 @@ window.RADAR_V1_DATA = {
           "subtopic": "Пульс дня • 🌍 Мировая экономика",
           "severity": "yellow",
           "who_affected": "Российские агропроизводители и импортёры семян, закупающие посевной материал в недружественных странах",
-          "what_to_do": "Проверить действующие контракты и планы закупок семян на 2027 год и заранее переориентироваться на отечественных поставщиков или страны, не входящие в перечень недружественных",
+          "what_to_do": "Проверить действующие контракты и планы закупок семян на 2027 год и заранее переориентироваться на отечественных поставщиков или квоты",
           "safe_marker": "Квоты на ввоз семян из недружественных стран на 2027 год: нулевой объём по ряду культур"
         }
       ]
