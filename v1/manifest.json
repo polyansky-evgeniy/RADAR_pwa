@@ -1,7 +1,7 @@
 {
-  "name": "RADAR v1.0 — личный тест",
+  "name": "RADAR v1.1 — личный тест",
   "short_name": "RADAR v1",
-  "description": "Тестовый контур RADAR v1.0: 4 темы + Пульс",
+  "description": "Тестовый контур RADAR v1.1: события + размещения, 4 темы + Пульс",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

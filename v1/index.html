@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" href="./icon-192.png">
-  <title>RADAR v1.0 — тест</title>
+  <title>RADAR v1.1 — тест</title>
   <style>
     :root {
       --bg-outer: #C7CCD1;
@@ -146,6 +146,9 @@
     }
     .chip.red { color: var(--red); border-color: var(--red-border); background: var(--red-bg); }
     .chip.yellow { color: var(--yellow); border-color: var(--yellow-border); background: var(--yellow-bg); }
+    .chip.verified { color: var(--green); border-color: var(--green-border); background: var(--green-bg); }
+    .chip.early { color: var(--yellow); border-color: var(--yellow-border); background: var(--yellow-bg); }
+    .chip.forecast, .chip.change, .chip.relevance { color: var(--accent); border-color: var(--accent-border); background: var(--accent-bg); }
     .card-title { font-size: 14px; font-weight: 700; line-height: 1.28; margin-bottom: 4px; }
     .card-what { font-size: 12px; color: var(--text-secondary); line-height: 1.38; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .card-date { font-size: 10px; color: var(--text-secondary); margin-top: 6px; font-family: var(--mono); }
@@ -208,7 +211,7 @@
       <button class="brand" id="homeBtn" type="button" aria-label="На дашборд">
         <span class="logo"><span>R</span></span>
         <span>
-          <span class="brand-title">RADAR <span class="v1">v1.0</span></span>
+          <span class="brand-title">RADAR <span class="v1">v1.1</span></span>
           <span class="brand-sub">4 темы + Пульс • личный тест</span>
         </span>
       </button>
@@ -252,8 +255,10 @@
   <script src="./cards.js"></script>
   <script>
     (() => {
-      const DATA = window.RADAR_V1_DATA || { cards: [] };
-      const CARDS = Array.isArray(DATA.cards) ? DATA.cards : [];
+      const DATA = window.RADAR_V1_DATA || {};
+      const RAW_EVENTS = Array.isArray(DATA.events)
+        ? DATA.events
+        : (Array.isArray(DATA.cards) ? DATA.cards : []);
       const SAFE_KEY = 'radar_v1_safe';
       const TOPICS = {
         work: { name: 'Работа', totem: '🦅' },
@@ -275,10 +280,112 @@
         sber_news_ru: 'Сбер',
         sber_tariffs_ru: 'Сбер (тарифы)'
       };
+      const SIGNAL_LABELS = {
+        verified: 'Проверено',
+        early_warning: 'Раннее предупреждение',
+        forecast: 'Прогноз'
+      };
+      const SIGNAL_CLASSES = {
+        verified: 'verified',
+        early_warning: 'early',
+        forecast: 'forecast'
+      };
+      const CHANGE_LABELS = {
+        new: 'Впервые',
+        update: 'Обновление',
+        removal: 'Отмена',
+        operational: 'Операционно'
+      };
+      const STAGE_LABELS = {
+        proposal: 'Предложено',
+        announced: 'Объявлено',
+        scheduled: 'Запланировано',
+        adopted: 'Принято',
+        in_force: 'Действует'
+      };
+      const RELEVANCE_LABELS = {
+        personal: 'Личное',
+        systemic: 'Системное',
+        both: 'Личное и системное'
+      };
+      const HORIZON_LABELS = {
+        hours_days: 'Часы–дни',
+        weeks_1_4: '1–4 недели',
+        months_1_12: '1–12 месяцев'
+      };
+      const CONFIDENCE_LABELS = {
+        high: 'Высокая',
+        medium: 'Средняя',
+        low: 'Низкая'
+      };
+      const EVENTS = dedupeEvents(
+        RAW_EVENTS
+          .map(normalizeEvent)
+          .filter((event) => event.keep !== false && event.placements.length)
+      );
       let currentTopic = null;
       let safeItems = loadSafe();
-
       const $ = (id) => document.getElementById(id);
+
+      function normalizeEvent(raw) {
+        const event = { ...raw };
+        event.event_id = event.event_id || event.id || '';
+        event.keep = event.keep !== false;
+        event.signal_type = event.signal_type || 'verified';
+        event.change_type = event.change_type || 'new';
+        if (!Array.isArray(event.placements)) {
+          const legacyPlacements = [];
+          if (raw.topic && raw.subtopic) {
+            legacyPlacements.push({
+              topic: raw.topic,
+              subtopic: raw.subtopic,
+              severity: raw.severity === 'red' ? 'red' : 'yellow',
+              who_affected: raw.who_affected || '',
+              what_to_do: raw.what_to_do || '',
+              safe_marker: raw.safe_marker || ''
+            });
+          }
+          event.placements = legacyPlacements;
+        }
+        event.placements = (event.placements || []).filter(
+          (placement) => placement && placement.subtopic && TOPICS[placement.topic]
+        );
+        return event;
+      }
+
+      function eventTimestamp(event) {
+        for (const field of ['source_updated_at', 'source_published_at', 'detected_at']) {
+          const value = Date.parse(event[field]);
+          if (!Number.isNaN(value)) return value;
+        }
+        return 0;
+      }
+
+      function dedupeEvents(list) {
+        const groups = new Map();
+        list.forEach((event) => {
+          if (!event.event_id) return;
+          if (!groups.has(event.event_id)) groups.set(event.event_id, []);
+          groups.get(event.event_id).push(event);
+        });
+        const merged = [];
+        for (const [eventId, group] of groups) {
+          group.sort((a, b) => eventTimestamp(a) - eventTimestamp(b));
+          const base = { ...group[group.length - 1] };
+          const placements = new Map();
+          group.slice().reverse().forEach((event) => {
+            (event.placements || []).forEach((placement) => {
+              const key = `${placement.topic}|${placement.subtopic}`;
+              if (!placements.has(key)) placements.set(key, placement);
+            });
+          });
+          base.event_id = eventId;
+          base.placements = [...placements.values()];
+          if (base.placements.length) merged.push(base);
+        }
+        merged.sort((a, b) => eventTimestamp(b) - eventTimestamp(a));
+        return merged;
+      }
 
       function escapeHtml(value) {
         return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
@@ -319,7 +426,7 @@
       }
 
       function stageLabel(stage) {
-        return { adopted: 'Принято', in_force: 'Действует' }[stage] || stage || '';
+        return STAGE_LABELS[stage] || '';
       }
 
       function geoLabel(geo) {
@@ -332,16 +439,40 @@
         return SOURCE_NAMES[sourceId] || sourceId || 'Источник';
       }
 
-      function sortCards(list) {
-        return [...list].sort((a, b) => {
-          const severity = (a.severity === 'red' ? 0 : 1) - (b.severity === 'red' ? 0 : 1);
-          if (severity !== 0) return severity;
-          return String(b.source_published_at || '').localeCompare(String(a.source_published_at || ''));
-        });
+      function chip(text, className) {
+        return `<span class="chip${className ? ' ' + className : ''}">${escapeHtml(text)}</span>`;
       }
 
-      function cardsForTopic(topic) {
-        return sortCards(CARDS.filter((card) => card.topic === topic));
+      function signalChip(event) {
+        const label = SIGNAL_LABELS[event.signal_type];
+        return label ? chip(label, SIGNAL_CLASSES[event.signal_type]) : '';
+      }
+
+      function changeChip(event) {
+        const label = CHANGE_LABELS[event.change_type];
+        return label ? chip(label, 'change') : '';
+      }
+
+      function stageChip(event) {
+        const label = stageLabel(event.stage);
+        return label ? chip(label) : '';
+      }
+
+      function eventsForTopic(topic) {
+        return EVENTS
+          .filter((event) => event.placements.some((placement) => placement.topic === topic))
+          .sort((a, b) => {
+            const aRed = a.placements.some((placement) => placement.topic === topic && placement.severity === 'red') ? 0 : 1;
+            const bRed = b.placements.some((placement) => placement.topic === topic && placement.severity === 'red') ? 0 : 1;
+            if (aRed !== bRed) return aRed - bRed;
+            return eventTimestamp(b) - eventTimestamp(a);
+          });
+      }
+
+      function primaryPlacement(event, topic) {
+        const placements = event.placements.filter((placement) => placement.topic === topic);
+        if (!placements.length) return event.placements[0] || null;
+        return placements.find((placement) => placement.severity === 'red') || placements[0];
       }
 
       function loadSafe() {
@@ -376,15 +507,16 @@
       function renderTiles() {
         const container = $('tiles');
         container.innerHTML = Object.entries(TOPICS).map(([topic, meta]) => {
-          const cards = cardsForTopic(topic);
-          const status = cards.some((card) => card.severity === 'red') ? 'red'
-            : cards.some((card) => card.severity === 'yellow') ? 'yellow' : 'green';
-          const latest = cards[0];
+          const events = eventsForTopic(topic);
+          const status = events.some((event) => event.placements.some((placement) => placement.topic === topic && placement.severity === 'red')) ? 'red'
+            : events.some((event) => event.placements.some((placement) => placement.topic === topic && placement.severity === 'yellow')) ? 'yellow'
+              : 'green';
+          const latest = events[0];
           const subtitle = latest
             ? latest.title
-            : (topic === 'pulse' ? 'Суточная сводка пока не подключена' : 'Нет сигналов за 24 часа');
-          const count = cards.length;
-          const countText = count === 0 ? '0 фактов' : `${count} ${plural(count, 'факт', 'факта', 'фактов')}`;
+            : (topic === 'pulse' ? 'Суточная сводка пока не подключена' : 'Нет событий за 24 часа');
+          const count = events.length;
+          const countText = count === 0 ? '0 событий' : `${count} ${plural(count, 'событие', 'события', 'событий')}`;
           const dateText = latest ? shortDate(latest.source_published_at) : '—';
           const extra = topic === 'pulse' ? ' pulse' : '';
           return `
@@ -404,76 +536,99 @@
         const processed = Number(DATA.processed || 0);
         const dropped = Number(DATA.dropped || 0);
         $('noiseCount').textContent = processed > 0 ? `${dropped} из ${processed}` : '—';
-        $('keptCount').textContent = processed > 0 ? `Оставлено: ${DATA.kept || 0}` : 'Нет данных';
+        $('keptCount').textContent = processed > 0 ? `Событий: ${EVENTS.length}` : 'Нет данных';
         updateSafeCount();
       }
 
       function openTopic(topic) {
         currentTopic = topic;
         const meta = TOPICS[topic];
-        const cards = cardsForTopic(topic);
+        const events = eventsForTopic(topic);
         $('topicTitle').textContent = meta ? meta.name : topic;
-        $('topicCount').textContent = `${cards.length} ${plural(cards.length, 'факт', 'факта', 'фактов')}`;
+        $('topicCount').textContent = `${events.length} ${plural(events.length, 'событие', 'события', 'событий')}`;
         const container = $('topicCards');
-        if (!cards.length) {
+        if (!events.length) {
           container.innerHTML = `
             <div class="empty">
-              <strong>Сигналов пока нет</strong>
+              <strong>Событий пока нет</strong>
               ${topic === 'pulse' ? 'Суточная агрегация Пульса ещё не подключена.' : 'За последние 24 часа по этой теме ничего значимого не найдено.'}
             </div>`;
         } else {
-          container.innerHTML = cards.map((card) => cardItem(card)).join('');
+          container.innerHTML = events.map((event) => cardItem(event, topic)).join('');
         }
         showScreen('topic');
         const screen = $('screen-topic');
         if (screen) screen.scrollTop = 0;
       }
 
-      function cardItem(card) {
-        const severity = card.severity === 'red' ? 'red' : 'yellow';
+      function cardItem(event, topic) {
+        const placement = primaryPlacement(event, topic);
+        if (!placement) return '';
+        const severity = placement.severity === 'red' ? 'red' : 'yellow';
+        const topicPlacements = event.placements.filter((item) => item.topic === topic);
+        const extra = topicPlacements.length > 1 ? chip(`+${topicPlacements.length - 1}`, 'more') : '';
         return `
-          <article class="card-item ${severity}" onclick="openCard('${escapeHtml(card.id)}')">
+          <article class="card-item ${severity}" onclick="openEvent('${escapeHtml(event.event_id)}','${escapeHtml(topic)}')">
             <div class="card-meta">
-              <span class="chip ${severity}">${escapeHtml(severityLabel(card.severity))}</span>
-              <span class="chip">${escapeHtml(card.subtopic || '')}</span>
-              <span class="chip">${escapeHtml(stageLabel(card.stage))}</span>
+              <span class="chip ${severity}">${escapeHtml(severityLabel(placement.severity))}</span>
+              <span class="chip">${escapeHtml(placement.subtopic || '')}</span>
+              ${signalChip(event)}
+              ${changeChip(event)}
+              ${stageChip(event)}
+              ${extra}
             </div>
-            <div class="card-title">${escapeHtml(card.title || '')}</div>
-            <div class="card-what">${escapeHtml(card.what_changed || '')}</div>
-            <div class="card-date">${escapeHtml(sourceName(card.source_id))} • ${escapeHtml(formatDate(card.source_published_at))}</div>
+            <div class="card-title">${escapeHtml(event.title || '')}</div>
+            <div class="card-what">${escapeHtml(event.what_changed || '')}</div>
+            <div class="card-date">${escapeHtml(sourceName(event.source_id))} • ${escapeHtml(formatDate(event.source_published_at))}</div>
           </article>`;
       }
 
-      function openCard(id) {
-        const card = CARDS.find((item) => item.id === id);
-        if (!card) return;
-        const severity = card.severity === 'red' ? 'red' : 'yellow';
-        const saved = safeItems.some((item) => item.id === card.id);
+      function openEvent(eventId, topic) {
+        const event = EVENTS.find((item) => item.event_id === eventId);
+        if (!event) return;
+        const placement = primaryPlacement(event, topic);
+        if (!placement) return;
+        const severity = placement.severity === 'red' ? 'red' : 'yellow';
         const blocks = [
-          ['Что изменилось', card.what_changed],
-          ['На кого влияет', card.who_affected],
-          ['Что сделать', card.what_to_do]
+          ['Что изменилось', event.what_changed],
+          ['На кого влияет', placement.who_affected],
+          ['Что сделать', placement.what_to_do]
         ].filter(([, value]) => value);
-        const quote = card.source_quote
-          ? `<div class="block"><div class="block-label">Цитата из источника</div><div class="block-text quote">${escapeHtml(card.source_quote)}</div></div>`
+        const quote = event.source_quote
+          ? `<div class="block"><div class="block-label">Цитата из источника</div><div class="block-text quote">${escapeHtml(event.source_quote)}</div></div>`
           : '';
-        const marker = card.safe_marker
-          ? `<div class="block"><div class="block-label">Для «Моего сейфа»</div><div class="block-text">${escapeHtml(card.safe_marker)}</div></div>`
+        const marker = placement.safe_marker
+          ? `<div class="block"><div class="block-label">Для «Моего сейфа»</div><div class="block-text">${escapeHtml(placement.safe_marker)}</div></div>`
           : '';
-        const sourceLink = card.url
-          ? `<a class="btn" href="${safeUrl(card.url)}" target="_blank" rel="noopener noreferrer">Открыть источник</a>`
+        const currentKey = `${placement.topic}|${placement.subtopic}`;
+        const others = event.placements.filter((item) => `${item.topic}|${item.subtopic}` !== currentKey);
+        const also = others.length
+          ? `<div class="block"><div class="block-label">Также влияет на</div><div class="block-text">${others.map((item) => {
+              const topicName = TOPICS[item.topic] ? TOPICS[item.topic].name : item.topic;
+              return escapeHtml(`• ${topicName}: ${item.subtopic}`);
+            }).join('\n')}</div></div>`
           : '';
+        const sourceLink = event.url
+          ? `<a class="btn" href="${safeUrl(event.url)}" target="_blank" rel="noopener noreferrer">Открыть источник</a>`
+          : '';
+        const meta = [
+          `<span class="chip ${severity}">${escapeHtml(severityLabel(placement.severity))}</span>`,
+          chip(placement.subtopic),
+          signalChip(event),
+          changeChip(event),
+          stageChip(event),
+          event.geo ? chip(geoLabel(event.geo)) : '',
+          RELEVANCE_LABELS[event.relevance] ? chip(RELEVANCE_LABELS[event.relevance], 'relevance') : '',
+          HORIZON_LABELS[event.horizon] ? chip(`Горизонт: ${HORIZON_LABELS[event.horizon]}`) : '',
+          CONFIDENCE_LABELS[event.confidence] ? chip(`Уверенность: ${CONFIDENCE_LABELS[event.confidence]}`) : ''
+        ].join('');
+        const saved = isEventSaved(event);
         $('sheet').innerHTML = `
           <div class="sheet-head">
-            <h3>${escapeHtml(card.title || '')}</h3>
+            <h3>${escapeHtml(event.title || '')}</h3>
             <button class="close" type="button" onclick="closeModal()" aria-label="Закрыть">×</button>
           </div>
-          <div class="card-meta">
-            <span class="chip ${severity}">${escapeHtml(severityLabel(card.severity))}</span>
-            <span class="chip">${escapeHtml(card.subtopic || '')}</span>
-            <span class="chip">${escapeHtml(stageLabel(card.stage))}</span>
-            <span class="chip">${escapeHtml(geoLabel(card.geo))}</span>
-          </div>
+          <div class="card-meta">${meta}</div>
           ${blocks.map(([label, value]) => `
             <div class="block">
               <div class="block-label">${escapeHtml(label)}</div>
@@ -481,10 +636,11 @@
             </div>`).join('')}
           ${quote}
           ${marker}
-          <div class="card-date">${escapeHtml(sourceName(card.source_id))} • ${escapeHtml(formatDate(card.source_published_at))}</div>
+          ${also}
+          <div class="card-date">${escapeHtml(sourceName(event.source_id))} • ${escapeHtml(formatDate(event.source_published_at))}</div>
           <div class="actions">
             ${sourceLink}
-            <button class="btn primary" type="button" onclick="saveCardById('${escapeHtml(card.id)}')">${saved ? 'В сейфе' : 'В сейф'}</button>
+            <button class="btn primary" type="button" onclick="saveEvent('${escapeHtml(event.event_id)}','${escapeHtml(topic)}')">${saved ? 'В сейфе' : 'В сейф'}</button>
           </div>`;
         const modal = $('modal');
         modal.classList.add('open');
@@ -497,24 +653,30 @@
         modal.setAttribute('aria-hidden', 'true');
       }
 
-      function saveCardById(id) {
-        const card = CARDS.find((item) => item.id === id);
-        if (!card) return;
-        if (safeItems.some((item) => item.id === card.id)) {
+      function isEventSaved(event) {
+        return safeItems.some((item) => item.id === event.event_id || item.id === event.id);
+      }
+
+      function saveEvent(eventId, topic) {
+        const event = EVENTS.find((item) => item.event_id === eventId);
+        if (!event) return;
+        const placement = primaryPlacement(event, topic);
+        if (!placement) return;
+        if (isEventSaved(event)) {
           toast('Уже в сейфе');
           return;
         }
         safeItems.unshift({
-          id: card.id,
-          title: card.title || '',
-          marker: card.safe_marker || card.what_to_do || '',
-          url: card.url || '',
+          id: event.event_id,
+          title: event.title || '',
+          marker: placement.safe_marker || placement.what_to_do || '',
+          url: event.url || '',
           saved_at: new Date().toISOString()
         });
         persistSafe();
         updateSafeCount();
         toast('Добавлено в сейф');
-        openCard(card.id);
+        openEvent(eventId, topic);
       }
 
       function renderSafe() {
@@ -560,9 +722,9 @@
       }
 
       window.openTopic = openTopic;
-      window.openCard = openCard;
+      window.openEvent = openEvent;
       window.closeModal = closeModal;
-      window.saveCardById = saveCardById;
+      window.saveEvent = saveEvent;
       window.removeSafe = removeSafe;
 
       $('homeBtn').addEventListener('click', () => showScreen('dashboard'));

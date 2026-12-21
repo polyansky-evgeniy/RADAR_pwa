@@ -1,7 +1,10 @@
 window.RADAR_V1_DATA = {
-  "generated_at": "2026-12-21T07:55:10Z",
+  "schema": "v1.1",
+  "generated_at": "2026-12-21T08:33:30Z",
   "processed": 2,
   "kept": 0,
   "dropped": 2,
-  "cards": []
+  "kept_messages": 0,
+  "deduped": 0,
+  "events": []
 };
