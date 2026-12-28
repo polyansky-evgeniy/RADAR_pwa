@@ -9,7 +9,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" href="./icon-192.png">
-  <title>RADAR v1.1 — тест</title>
+  <meta name="apple-mobile-web-app-title" content="RADAR v1">
+  <title>RADAR v1.1 — твой личный ассистент по событиям</title>
   <style>
     :root {
       --bg-outer: #C7CCD1;
@@ -28,12 +29,30 @@
       --red: #B42318;
       --red-bg: rgba(180, 35, 24, .13);
       --red-border: rgba(180, 35, 24, .48);
-      --yellow: #995C00;
-      --yellow-bg: rgba(153, 92, 0, .14);
-      --yellow-border: rgba(153, 92, 0, .45);
+      /* Красный текст на фоне карточки: 5,13 : 1 (у --red там 3,78 : 1) */
+      --red-text: #8F1D14;
+      /* «Важно»: янтарный заголовок группы и полоса, не бейдж */
+      --yellow: #8A5300;
+      --yellow-bg: rgba(138, 83, 0, .14);
+      --yellow-border: rgba(138, 83, 0, .45);
       --green: #146C43;
       --green-bg: rgba(20, 108, 67, .14);
       --green-border: rgba(20, 108, 67, .42);
+      /* Слот 1 — достоверность: фон / текст */
+      --b-verified-bg: #E7F4EE; --b-verified: #146C43;
+      --b-early-bg: #FFF1E0; --b-early: #B45309;
+      --b-forecast-bg: #EEF2FF; --b-forecast: #4F46E5;
+      --b-platform-bg: #E6F4F1; --b-platform: #0F766E;
+      --b-media-bg: #E2E8F0; --b-media: #475569;
+      /* Слот 2 — статус: фон / текст */
+      --b-urgent-bg: #FEE4E2; --b-urgent: #B42318;
+      --b-repeat-bg: #E5E7EB; --b-repeat: #1F2937;
+      --b-update-bg: #DBEAFE; --b-update: #1D4ED8;
+      --b-removal-bg: #FDE8E8; --b-removal: #9B1C1C;
+      --b-operational-bg: #F1F5F9; --b-operational: #475569;
+      /* Полоса «Пульс дня»: «Кашемир / Лён» из мастер-контекста v3.2 */
+      --linen: #E5DFD7;
+      --linen-line: #CFC6BC;
       --radius: 16px;
       --font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -41,7 +60,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body { height: 100%; background: var(--bg-outer); color: var(--text-primary); font-family: var(--font); line-height: 1.4; }
     body { display: flex; justify-content: center; }
-    button { font-family: var(--font); }
+    button { font-family: var(--font); font-size: 14px; }
     .app-shell {
       width: 100%; max-width: 480px; height: 100dvh; background: var(--bg-app); position: relative;
       overflow: hidden; display: flex; flex-direction: column; border-inline: 1px solid var(--border-subtle);
@@ -66,11 +85,16 @@
     }
     .logo::after { content: ""; position: absolute; inset: 4px; border: 1px dashed rgba(255, 255, 255, .45); border-radius: 50%; }
     .brand-title { font-size: 14px; font-weight: 700; letter-spacing: .04em; display: flex; align-items: center; gap: 6px; }
+    /* Текст по центру в любом движке: высота задана, строка обрезана по высоте прописных и базовой линии */
     .v1 {
-      font-family: var(--mono); font-size: 9px; padding: 2px 5px; border: 1px solid var(--accent-border);
+      display: inline-flex; align-items: center; justify-content: center; height: 18px; padding: 0 5px;
+      font-family: var(--mono); font-size: 11px; line-height: 1; border: 1px solid var(--accent-border);
       border-radius: 5px; color: var(--accent); background: var(--accent-bg);
     }
-    .brand-sub { font-size: 10.5px; color: var(--text-secondary); white-space: nowrap; }
+    .v1 > span { display: block; text-box: trim-both cap alphabetic; }
+    /* Слоган: на телефоне уже 360 px — короткий вариант, полный рядом с кнопкой «Сейф» не помещается */
+    .brand-sub { font-size: 11px; color: var(--text-secondary); white-space: nowrap; }
+    .brand-sub .sub-short { display: none; }
     .pill {
       border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text-primary);
       border-radius: 10px; padding: 8px 10px; font-size: 11px; font-weight: 700; cursor: pointer; flex-shrink: 0;
@@ -81,85 +105,187 @@
       padding: 12px 14px calc(24px + env(safe-area-inset-bottom)); display: none; flex-direction: column;
     }
     .screen.active { display: flex; }
-    .last-check { display: flex; align-items: center; gap: 6px; font-size: 10.5px; color: var(--text-secondary); margin: 0 2px 10px; }
+    .screen > * { flex-shrink: 0; }
+    .icon { width: 1em; height: 1em; flex-shrink: 0; display: block; }
+    .last-check { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-secondary); margin: 0 0 10px; }
     .last-check strong { color: var(--text-primary); font-weight: 700; }
-    .tiles-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 12px; }
+    /* Сбой ленты: лента не загрузилась, устарела или источники молчат — это не «тихо» */
+    .feed-alert {
+      background: var(--yellow-bg); border: 1px solid var(--yellow-border); border-radius: 12px; padding: 10px 12px;
+      margin-bottom: 16px; font-size: 13px; line-height: 18px;
+    }
+    .feed-alert[hidden] { display: none; }
+    .feed-alert strong { display: block; margin-bottom: 2px; }
+    button:focus-visible, a:focus-visible, [role="button"]:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .sheet:focus { outline: none; }
+
+    /* Бейджи: слот 1 — достоверность (всегда), слот 2 — статус (если есть) */
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; align-items: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 8px;
+      font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap;
+    }
+    .badge .icon { width: 12px; height: 12px; }
+    .badge.verified { background: var(--b-verified-bg); color: var(--b-verified); }
+    .badge.early_warning { background: var(--b-early-bg); color: var(--b-early); }
+    .badge.forecast { background: var(--b-forecast-bg); color: var(--b-forecast); }
+    .badge.platform_update { background: var(--b-platform-bg); color: var(--b-platform); }
+    .badge.media_signal { background: var(--b-media-bg); color: var(--b-media); }
+    .badge.urgent { background: var(--b-urgent-bg); color: var(--b-urgent); }
+    .badge.repeat { background: var(--b-repeat-bg); color: var(--b-repeat); }
+    .badge.update { background: var(--b-update-bg); color: var(--b-update); }
+    .badge.removal { background: var(--b-removal-bg); color: var(--b-removal); }
+    .badge.operational { background: var(--b-operational-bg); color: var(--b-operational); }
+
+    /* Пульс дня: полоса на всю ширину над темами */
+    .pulse {
+      background: var(--linen); border: 1px solid var(--linen-line); border-radius: var(--radius);
+      padding: 12px; margin-bottom: 16px;
+    }
+    .pulse-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .pulse-head h2 { display: flex; align-items: center; gap: 6px; font-size: 16px; line-height: 20px; font-weight: 700; }
+    .pulse-head h2 .icon { width: 16px; height: 16px; }
+    .pulse-count { font-size: 11px; color: var(--text-secondary); white-space: nowrap; }
+    .pulse-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .pulse-item {
+      display: flex; flex-direction: column; gap: 4px; width: 100%; min-height: 44px; padding: 8px 10px; text-align: left;
+      background: transparent; border: 1px solid var(--linen-line); border-radius: 12px; color: var(--text-primary);
+      cursor: pointer; transition: .15s;
+    }
+    .pulse-item:hover { border-color: var(--border-strong); background: rgba(24, 32, 38, .04); }
+    .pulse-item.red { border-left: 4px solid var(--red); padding-left: 7px; }
+    .pulse-title {
+      font-size: 13px; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere;
+    }
+    /* Ряд через «·»: точка рисуется слева от пункта, у первого в строке она за краем и обрезана,
+       поэтому на стыке строк точки нет ни в конце, ни в начале. */
+    .dots { display: block; overflow: hidden; }
+    .dots-row { display: flex; flex-wrap: wrap; align-items: center; row-gap: 2px; margin-left: -12px; }
+    .dots-row > span { position: relative; padding-left: 12px; min-width: 0; }
+    .dots-row > span::before { content: "·"; position: absolute; left: 0; width: 12px; text-align: center; }
+    .dots-row > .keep { white-space: nowrap; }
+    .pulse-meta { font-size: 11px; line-height: 16px; color: var(--text-secondary); }
+    .pulse-meta .mark { display: inline-flex; align-items: center; gap: 6px; vertical-align: top; }
+    .pulse-meta .badge { font-size: 11px; line-height: 16px; padding: 0 6px; }
+    .pulse-meta .icon { width: 12px; height: 12px; }
+    .pulse-meta .verified .icon { color: var(--b-verified); }
+    .pulse-meta .early_warning .icon { color: var(--b-early); }
+    .pulse-meta .forecast .icon { color: var(--b-forecast); }
+    .pulse-meta .platform_update .icon { color: var(--b-platform); }
+    .pulse-meta .media_signal .icon { color: var(--b-media); }
+    .pulse-empty { font-size: 12px; line-height: 16px; color: var(--text-secondary); }
+    .pulse-empty strong { display: block; font-size: 13px; line-height: 18px; color: var(--text-primary); margin-bottom: 2px; }
+
+    /* Темы: на телефоне список, с 768 — 2 колонки, с 1024 — 3×3.
+       Нижний ряд (#extras: «Прогнозы», «Дайджест», «Общее») стоит по той же сетке: 1, 2 и 3 колонки. */
+    .section-label { font-size: 16px; line-height: 20px; font-weight: 700; color: var(--text-primary); margin: 0 0 8px; }
+    .tiles-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-bottom: 16px; }
     .tile {
-      background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius);
-      padding: 11px; min-height: 122px; display: flex; flex-direction: column; justify-content: space-between;
+      display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; grid-template-areas: "icon title status" "icon sub date";
+      column-gap: 10px; row-gap: 2px; align-items: center; width: 100%; min-height: 56px; padding: 10px 11px; text-align: left;
+      background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius); color: var(--text-primary);
       cursor: pointer; transition: .15s; box-shadow: 0 2px 8px rgba(24, 32, 38, .06);
     }
-    .tile:hover { transform: translateY(-2px); background: var(--bg-card-hover); }
+    button.tile:hover { transform: translateY(-2px); background: var(--bg-card-hover); }
     .tile.status-red { border-color: var(--red-border); box-shadow: inset 0 3px 0 var(--red); }
     .tile.status-yellow { border-color: var(--yellow-border); box-shadow: inset 0 3px 0 var(--yellow); }
     .tile.status-green { border-color: var(--green-border); }
-    .tile.pulse { grid-column: 1 / -1; min-height: 104px; }
-    .tile-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
+    .tile.stub {
+      background: var(--bg-app); border: 1px dashed var(--border-strong); box-shadow: none; cursor: default;
+      color: var(--text-secondary);
+    }
     .totem {
-      width: 32px; height: 32px; border-radius: 9px; background: var(--bg-elevated);
+      grid-area: icon; width: 32px; height: 32px; border-radius: 9px; background: var(--bg-elevated);
       border: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: center;
-      font-size: 17px; flex-shrink: 0;
+      font-size: 18px; color: var(--accent);
     }
-    .beacon {
-      display: inline-flex; align-items: center; gap: 4px; padding: 3px 7px; border-radius: 999px;
-      font-family: var(--mono); font-size: 9.5px; font-weight: 700; border: 1px solid transparent; white-space: nowrap;
+    @media (max-width: 767px) {
+      .tile.no-date .tile-sub { grid-column: 2 / -1; }
+      .tile.no-sub { grid-template-areas: "icon title status"; }
+      .tile.no-sub .tile-status { align-self: center; }
     }
-    .beacon.red { color: var(--red); border-color: var(--red-border); background: var(--red-bg); }
-    .beacon.yellow { color: var(--yellow); border-color: var(--yellow-border); background: var(--yellow-bg); }
-    .beacon.green { color: var(--green); border-color: var(--green-border); background: var(--green-bg); }
-    .tile-title { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+    .tile.stub .tile-sub { -webkit-line-clamp: 2; }
+    .tile.stub .totem { background: transparent; border-style: dashed; border-color: var(--border-strong); color: var(--text-secondary); }
+    .tile-title { grid-area: title; font-size: 14px; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
     .tile-sub {
-      font-size: 11px; color: var(--text-secondary); line-height: 1.3; display: -webkit-box;
-      -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      grid-area: sub; font-size: 11px; color: var(--text-secondary); line-height: 1.3; display: -webkit-box;
+      -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere;
     }
-    .tile-footer {
-      font-family: var(--mono); font-size: 9.5px; color: var(--accent); font-weight: 600;
-      border-top: 1px solid rgba(24, 32, 38, .08); padding-top: 4px; display: flex; justify-content: space-between; gap: 6px;
+    .tile-status {
+      grid-area: status; display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700;
+      white-space: nowrap; align-self: start; line-height: 18px;
     }
+    .tile-date { grid-area: date; font-size: 11px; line-height: 1.3; color: var(--text-secondary); white-space: nowrap; justify-self: end; }
+    .lamp { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; border: 1px solid transparent; }
+    .lamp.red { background: var(--red); }
+    .lamp.yellow { background: var(--yellow); }
+    .lamp.green { background: var(--green); }
+    .lamp.none { background: transparent; border-color: var(--text-secondary); }
     .shield {
       display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid var(--border-subtle);
-      padding-top: 8px; font-family: var(--mono); font-size: 10.5px; color: var(--text-secondary);
+      padding-top: 8px; font-family: var(--mono); font-size: 11px; color: var(--text-secondary);
     }
     .shield strong { color: var(--green); }
+
     .stack-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-shrink: 0; }
+    /* Зона нажатия 40 px, видимая кнопка 34 px: рамка рисуется внутри, отрицательные поля держат высоту шапки */
     .back {
-      width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-card);
-      color: var(--text-primary); font-size: 16px; cursor: pointer;
+      position: relative; width: 40px; height: 40px; margin: -3px; flex-shrink: 0; border: none; background: none; border-radius: 12px;
+      color: var(--text-primary); font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center;
     }
-    .stack-header h2 { flex: 1; font-size: 15px; }
+    .back::before {
+      content: ""; position: absolute; inset: 3px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-card);
+    }
+    .back .icon, .close .icon { position: relative; }
+    .stack-header h2 { flex: 1; font-size: 18px; line-height: 24px; }
     .count {
       font-family: var(--mono); font-size: 11px; background: var(--bg-card); border: 1px solid var(--border-subtle);
       border-radius: 999px; padding: 4px 8px; white-space: nowrap;
     }
-    .card-list { display: flex; flex-direction: column; gap: 8px; }
+    /* «Срочно» и «Важно» — заголовки групп, не бейджи на карточках */
+    .group-head {
+      display: flex; align-items: center; gap: 8px; margin: 6px 0 8px; font-size: 16px; line-height: 20px; font-weight: 700;
+    }
+    .group-head::before { content: ""; width: 4px; height: 16px; border-radius: 2px; background: currentColor; }
+    .group-head.red { color: var(--red); }
+    .group-head.yellow { color: var(--yellow); }
+    .group-head.plain { color: var(--text-secondary); }
+    .group-head span { color: var(--text-secondary); font-weight: 600; }
+    .card-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-bottom: 14px; }
     .card-item {
       background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 12px;
-      cursor: pointer; transition: .15s;
+      cursor: pointer; transition: .15s; min-width: 0;
     }
     .card-item:hover { background: var(--bg-card-hover); border-color: var(--border-strong); }
-    .card-item.red { border-left: 4px solid var(--red); }
-    .card-item.yellow { border-left: 4px solid var(--yellow); }
-    .card-meta { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 7px; align-items: center; }
-    .chip {
-      font-family: var(--mono); font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 5px;
-      background: var(--bg-elevated); border: 1px solid var(--border-subtle); color: var(--text-secondary);
+    .card-item.red { border-left: 4px solid var(--red); padding-left: 9px; }
+    .card-item.yellow { border-left: 4px solid var(--yellow); padding-left: 9px; }
+    .card-item.plain { border-left: 1px solid var(--border-subtle); padding-left: 12px; }
+    .card-title { font-size: 14px; font-weight: 700; line-height: 1.28; margin-bottom: 4px; overflow-wrap: anywhere; }
+    .card-what { font-size: 12px; color: var(--text-secondary); line-height: 1.38; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+    .card-date { font-size: 11px; color: var(--text-secondary); margin-top: 6px; line-height: 1.35; overflow-wrap: anywhere; }
+    .also-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin-bottom: 14px; }
+    .also-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 44px; padding: 8px 10px;
+      text-align: left; background: var(--bg-app); border: 1px solid var(--border-subtle); border-radius: 12px;
+      color: var(--text-primary); cursor: pointer; transition: .15s;
     }
-    .chip.red { color: var(--red); border-color: var(--red-border); background: var(--red-bg); }
-    .chip.yellow { color: var(--yellow); border-color: var(--yellow-border); background: var(--yellow-bg); }
-    .chip.verified { color: var(--green); border-color: var(--green-border); background: var(--green-bg); }
-    .chip.early { color: var(--yellow); border-color: var(--yellow-border); background: var(--yellow-bg); }
-    .chip.forecast, .chip.change, .chip.relevance, .chip.platform { color: var(--accent); border-color: var(--accent-border); background: var(--accent-bg); }
-    .card-title { font-size: 14px; font-weight: 700; line-height: 1.28; margin-bottom: 4px; }
-    .card-what { font-size: 12px; color: var(--text-secondary); line-height: 1.38; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .card-date { font-size: 10px; color: var(--text-secondary); margin-top: 6px; font-family: var(--mono); }
+    .also-item:hover { border-color: var(--border-strong); background: var(--bg-outer); }
+    .also-item .icon { width: 14px; height: 14px; color: var(--accent); }
+    .also-title { font-size: 13px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+    .also-meta { font-size: 11px; color: var(--text-secondary); overflow-wrap: anywhere; }
     .empty {
       padding: 24px 16px; background: var(--bg-card); border: 1px dashed var(--border-strong); border-radius: 16px;
-      text-align: center; color: var(--text-secondary); font-size: 12.5px;
+      text-align: center; color: var(--text-secondary); font-size: 13px;
     }
     .empty strong { display: block; color: var(--text-primary); margin-bottom: 5px; font-size: 13px; }
-    .text-btn { background: none; border: none; color: var(--accent); font-size: 11px; font-weight: 700; cursor: pointer; }
+    .empty + .group-head { margin-top: 14px; }
+    .text-btn {
+      background: none; border: none; color: var(--accent); font-size: 11px; font-weight: 700; cursor: pointer;
+      min-height: 40px; padding: 0 8px; margin: -3px -8px -3px 0; border-radius: 8px;
+    }
     .modal {
-      position: absolute; inset: 0; z-index: 90; background: rgba(24, 32, 38, .55); backdrop-filter: blur(4px);
+      position: fixed; inset: 0; z-index: 90; background: rgba(24, 32, 38, .55); backdrop-filter: blur(4px);
       display: none; align-items: flex-end; justify-content: center; padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
     }
     .modal.open { display: flex; }
@@ -169,41 +295,168 @@
       box-shadow: 0 16px 40px rgba(24, 32, 38, .25);
     }
     .sheet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
-    .sheet h3 { font-size: 16px; line-height: 1.28; }
+    .sheet h3 { font-size: 16px; line-height: 1.28; overflow-wrap: anywhere; }
     .close {
-      width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--bg-card);
-      color: var(--text-primary); cursor: pointer; flex-shrink: 0;
+      position: relative; width: 40px; height: 40px; margin: -5px; flex-shrink: 0; border: none; background: none; border-radius: 12px;
+      color: var(--text-primary); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 14px;
+    }
+    .close::before {
+      content: ""; position: absolute; inset: 5px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--bg-card);
     }
     .block { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 9px 10px; margin-bottom: 7px; }
-    .block-label { font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); font-weight: 700; margin-bottom: 2px; }
-    .block-text { font-size: 12.5px; line-height: 1.38; white-space: pre-line; }
+    .block-label { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); font-weight: 700; margin-bottom: 2px; }
+    .block-text { font-size: 13px; line-height: 1.38; white-space: pre-line; overflow-wrap: anywhere; }
     .quote { border-left: 3px solid var(--accent); padding-left: 9px; font-size: 12px; color: var(--text-secondary); font-style: italic; }
-    .actions { display: flex; gap: 8px; margin-top: 10px; }
+    /* Подвал окна события: всё, что убрано с карточки */
+    .details { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3px 12px; font-size: 12px; line-height: 1.38; }
+    .details dt { color: var(--text-secondary); }
+    .details dd { overflow-wrap: anywhere; }
+    /* Действия окна: «Открыть источник» и «В сейф» рядом, «Переслать» — отдельной строкой на всю ширину.
+       На узком телефоне (до 374 px) кнопки стоят столбиком: две в ряд там переносят подпись. */
+    .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+    .actions > .wide { grid-column: 1 / -1; }
     .btn {
-      flex: 1; border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text-primary);
-      border-radius: 10px; padding: 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; text-align: center; text-decoration: none;
+      display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px;
+      border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text-primary);
+      border-radius: 10px; padding: 10px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; text-decoration: none;
     }
     .btn.primary { background: var(--accent); border-color: var(--accent); color: #F4F7F9; }
+    /* Сохранено: светлая кнопка с галочкой вместо синей */
+    .btn.saved { background: var(--b-verified-bg); border-color: var(--green-border); color: var(--b-verified); }
+    .btn .icon { width: 14px; height: 14px; }
+    /* Значок и подпись: строка подписи обрезана по высоте строчных, поэтому строчные стоят по центру значка */
+    .btn > span { display: block; text-box: trim-both ex alphabetic; }
+    @supports not (text-box: trim-both ex alphabetic) {
+      .btn .icon { position: relative; top: 1px; }
+    }
     .btn:hover { border-color: var(--accent); }
+    .btn[aria-disabled="true"] { opacity: .55; pointer-events: none; }
+    /* Лист «Переслать»: поверх окна события */
+    #shareModal { z-index: 95; }
+    .share-preview {
+      display: block; width: 100%; max-width: 240px; height: auto; aspect-ratio: 4 / 5; margin: 0 auto; border-radius: 12px;
+      border: 1px solid var(--border-strong); background: var(--bg-card);
+    }
+    .share-text {
+      display: block; width: 100%; min-height: 112px; margin-top: 8px; padding: 9px 10px; border-radius: 10px;
+      border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text-primary);
+      font-family: var(--font); font-size: 12px; line-height: 1.38; resize: vertical;
+    }
+    .share-text[hidden] { display: none; }
     .safe-item { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 10px; display: flex; gap: 8px; align-items: flex-start; margin-bottom: 8px; }
     .safe-item .body { flex: 1; min-width: 0; }
-    .safe-item h4 { font-size: 12.5px; margin-bottom: 3px; }
-    .safe-item p { font-size: 11px; color: var(--text-secondary); }
-    .safe-item button { border: none; background: none; color: var(--red); font-size: 11px; font-weight: 700; cursor: pointer; }
+    .safe-item h4 { font-size: 13px; margin-bottom: 3px; overflow-wrap: anywhere; }
+    .safe-item p { font-size: 11px; color: var(--text-secondary); overflow-wrap: anywhere; }
+    .safe-item p a {
+      display: inline-flex; align-items: center; min-height: 40px; margin: 2px 0 -8px -8px; padding: 0 8px; border-radius: 8px;
+      color: var(--accent); font-weight: 700; outline-offset: -3px;
+    }
+    .safe-item button {
+      border: none; background: none; color: var(--red-text); font-size: 11px; font-weight: 700; cursor: pointer;
+      align-self: center; min-height: 40px; padding: 0 8px; margin-right: -4px; border-radius: 8px; outline-offset: -3px;
+    }
+    /* 7. Хранилище отказало: запись временная — говорим об этом в окне и в сейфе, пока они открыты */
+    .save-note {
+      margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: var(--yellow-bg); border: 1px solid var(--yellow-border);
+      font-size: 12px; line-height: 16px; scroll-margin-bottom: 16px;
+    }
+    .save-note[hidden] { display: none; }
+    .save-note.ok { background: var(--green-bg); border-color: var(--green-border); }
+    #safeNote { margin: 0 0 8px; }
     .toast {
       position: absolute; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(20px);
       background: var(--text-primary); color: var(--bg-app); border-radius: 10px; padding: 9px 14px; font-size: 12px;
-      opacity: 0; pointer-events: none; transition: .2s; z-index: 120;
+      opacity: 0; pointer-events: none; transition: .2s; z-index: 120; width: max-content; max-width: calc(100% - 28px); text-align: center;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    @media (max-width: 374px) {
+      .actions { grid-template-columns: minmax(0, 1fr); }
+    }
     @media (max-width: 380px) {
-      .brand-sub { display: none; }
-      .tile { min-height: 112px; padding: 9px; }
       .tile-title { font-size: 13px; }
+    }
+    @media (max-width: 359px) {
+      .brand-sub .sub-full { display: none; }
+      .brand-sub .sub-short { display: inline; }
+    }
+    @media (min-width: 768px) {
+      .app-shell { max-width: 1200px; }
+      .topbar { padding-inline: 24px; }
+      .screen { padding: 16px 24px calc(24px + env(safe-area-inset-bottom)); }
+      .pulse-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .tiles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .tile {
+        grid-template-columns: 32px minmax(0, 1fr); grid-template-areas: "icon status" "title title" "sub sub" "date date";
+        grid-template-rows: auto auto 1fr auto; row-gap: 6px; align-items: start; min-height: 122px; padding: 12px;
+      }
+      .tile-status { justify-self: end; align-self: center; }
+      .tile-title { margin-top: 4px; }
+      .tile-sub { -webkit-line-clamp: 2; }
+      .card-list { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; }
+      .also-list { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 8px; }
+      .modal { align-items: center; padding: 24px; }
+      .sheet { max-width: 560px; }
+      .share-preview { max-width: 300px; }
+      #safeList, #safeNote, #screen-safe .stack-header { max-width: 560px; }
+    }
+    @media (min-width: 1024px) {
+      .pulse-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .tiles-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
   </style>
 </head>
 <body>
+  <!-- Значки i-*: Iconoteka, https://iconoteka.com
+       MIT License
+
+       Copyright (c) 2026 Oleg Turbaba
+
+       Permission is hereby granted, free of charge, to any person obtaining a copy
+       of this software and associated documentation files (the "Software"), to deal
+       in the Software without restriction, including without limitation the rights
+       to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+       copies of the Software, and to permit persons to whom the Software is
+       furnished to do so, subject to the following conditions:
+
+       The above copyright notice and this permission notice shall be included in all
+       copies or substantial portions of the Software.
+
+       THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+       IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+       FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+       AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+       LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+       OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+       SOFTWARE.
+
+       Знаки достоверности m-* нарисованы для RADAR. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-work" viewBox="0 0 24 24"><path d="M2.00049 21V6.325H7.67549V4.25C7.67549 3.275 8.45049 2.5 9.42549 2.5H14.5755C15.5505 2.5 16.3255 3.275 16.3255 4.25V6.325H22.0005V21H2.00049ZM4.37549 18.675H19.6255V13.425C19.4005 13.5 19.1005 13.55 18.8255 13.55H5.17549C4.90049 13.55 4.60049 13.5 4.37549 13.425V18.675ZM18.8005 11.25C19.2755 11.25 19.6255 10.9 19.6255 10.425V8.65H4.37549V10.425C4.37549 10.9 4.72549 11.25 5.20049 11.25H18.8005ZM14.0255 4.725H9.97549V6.325H14.0255V4.725Z" fill="currentColor"/></symbol>
+    <symbol id="i-money" viewBox="0 0 24 24"><path d="M6.42549 21C4.50049 21 3.00049 19.5 3.00049 17.575V6.425C3.00049 4.5 4.50049 3 6.42549 3H21.0005V21H6.42549ZM6.40049 18.6H18.6005V9.825H6.42549C6.07549 9.825 5.75049 9.775 5.45049 9.7V17.575C5.45049 18.15 5.85049 18.6 6.40049 18.6ZM15.3505 15.875C14.4005 15.875 13.6755 15.15 13.6755 14.225C13.6755 13.275 14.4005 12.55 15.3505 12.55C16.2755 12.55 17.0005 13.275 17.0005 14.225C17.0005 15.15 16.2755 15.875 15.3505 15.875ZM5.45049 6.425C5.45049 7 5.87549 7.45 6.42549 7.45H18.6005V5.4H6.42549C5.87549 5.4 5.45049 5.85 5.45049 6.425Z" fill="currentColor"/></symbol>
+    <symbol id="i-digital" viewBox="0 0 24 24"><path d="M7.77598 2H10.026V4H13.976V2H16.226V4H17.001C18.676 4 20.001 5.325 20.001 7V7.8H22.001V10.025H20.001V13.975H22.001V16.175H20.001V17C20.001 18.675 18.676 20 17.001 20H16.226V22H13.976V20H10.026V22H7.77598V20H7.00098C5.32598 20 4.00098 18.675 4.00098 17V16.175H2.00098V13.975H4.00098V10.025H2.00098V7.8H4.00098V7C4.00098 5.325 5.32598 4 7.00098 4H7.77598V2ZM17.001 17.75C17.401 17.75 17.701 17.425 17.701 17V7C17.701 6.575 17.401 6.25 17.001 6.25H7.00098C6.60098 6.25 6.30098 6.575 6.30098 7V17C6.30098 17.425 6.60098 17.75 7.00098 17.75H17.001ZM8.02598 8.05H15.976V15.95H8.02598V8.05ZM10.226 10.15V13.85H13.776V10.15H10.226Z" fill="currentColor"/></symbol>
+    <symbol id="i-travel" viewBox="0 0 24 24"><path d="M8.30049 22L9.50049 15.075H7.92549L7.15049 17H1.60049L2.95049 12L1.60049 7H7.15049L7.92549 8.925H9.50049L8.30049 2H13.6505L16.2005 8.925H19.2255C21.7755 8.925 23.0005 10.2 23.0005 12C23.0005 13.8 21.7755 15.075 19.2255 15.075H16.2005L13.6505 22H8.30049ZM10.9005 19.85H12.1505L14.7005 12.925H19.2255C20.3005 12.925 20.8255 12.625 20.8255 12C20.8255 11.375 20.3005 11.075 19.2255 11.075H14.7005L12.1505 4.15H10.9005L12.1755 11.075H6.45049L5.67549 9.15H4.30049L5.20049 12L4.30049 14.85H5.67549L6.45049 12.925H12.1755L10.9005 19.85Z" fill="currentColor"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M7 21C4.75 21 3 19.25 3 17V7C3 4.75 4.75 3 7 3H17C19.25 3 21 4.75 21 7V17C21 19.25 19.25 21 17 21H7ZM17 18.6C17.875 18.6 18.55 17.9 18.55 17V13.075H15.975L13.05 17.2L10.375 11.15L9 13.075H5.45V17C5.45 17.9 6.125 18.6 7 18.6H17ZM5.45 10.925H7.9L10.825 6.8L13.5 12.85L14.875 10.925H18.55V7C18.55 6.1 17.875 5.4 17 5.4H7C6.125 5.4 5.45 6.1 5.45 7V10.925Z" fill="currentColor"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M12.2005 4.4001L5.55049 10.7251H23.3255V13.2751H5.55049L12.2005 19.6001L10.4005 21.4001L1.00049 12.0001L10.4005 2.6001L12.2005 4.4001Z" fill="currentColor"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M8.17549 21.9001L6.37549 20.1001L14.5255 12.0001L6.37549 3.9001L8.17549 2.1001L18.0755 12.0001L8.17549 21.9001Z" fill="currentColor"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M9.50078 20.5999L0.925781 12.0249L3.55078 9.3999L9.50078 15.4249L20.4508 4.3999L23.0758 7.0249L9.50078 20.5999Z" fill="currentColor"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5.2252 20.5252L3.4502 18.7502L10.2752 12.0002L3.4502 5.22519L5.2252 3.4502L12.0002 10.2252L18.7752 3.4502L20.5502 5.22519L13.7252 12.0002L20.5502 18.7502L18.7502 20.5252L12.0002 13.7252L5.2252 20.5252Z" fill="currentColor"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M12 2.05L21 7.25L21 21L13.375 21L13.375 14.05L10.625 14.05L10.625 21L3 21L3 7.25L12 2.05ZM8.5 12L15.5 12L15.5 18.825L18.775 18.825L18.775 8.475L12 4.55L5.225 8.475L5.225 18.825L8.5 18.825L8.5 12Z" fill="currentColor"/></symbol>
+    <symbol id="i-health" viewBox="0 0 24 24"><path d="M12.0005 21.725C6.42549 18.525 1.37549 13.925 1.37549 9C1.37549 5.475 3.90049 3 7.07549 3C9.05049 3 10.9505 3.8 12.0005 5.5C13.0505 3.8 14.9505 3 16.9255 3C20.1005 3 22.6255 5.475 22.6255 9C22.6255 13.925 17.5755 18.525 12.0005 21.725ZM12.0005 18.9C15.0755 16.95 17.2755 15.05 18.6005 13.225H15.9005L13.1755 15.4L10.3755 12.05L8.90049 13.225H5.40049C6.72549 15.05 8.92549 16.95 12.0005 18.9ZM3.85049 9.025C3.85049 9.825 4.05049 10.675 4.40049 11.475H8.00049L10.7255 9.3L13.5255 12.65L14.9505 11.475H19.6005C19.9505 10.675 20.1505 9.825 20.1505 9.025C20.1505 6.875 18.7755 5.425 16.9005 5.425C15.4755 5.425 14.2755 6 13.6505 7.175L13.1755 8.1H10.8255L10.3505 7.175C9.72549 6 8.52549 5.425 7.10049 5.425C5.22549 5.425 3.85049 6.875 3.85049 9.025Z" fill="currentColor"/></symbol>
+    <symbol id="i-auto" viewBox="0 0 24 24"><path d="M8.25049 15.25C7.35049 15.25 6.67549 14.575 6.67549 13.7C6.67549 12.825 7.35049 12.175 8.25049 12.175C9.15049 12.175 9.80049 12.825 9.80049 13.7C9.80049 14.575 9.15049 15.25 8.25049 15.25ZM15.7505 15.25C14.8505 15.25 14.1755 14.575 14.1755 13.7C14.1755 12.825 14.8505 12.175 15.7505 12.175C16.6505 12.175 17.3255 12.825 17.3255 13.7C17.3255 14.575 16.6505 15.25 15.7505 15.25ZM3.00049 14C3.00049 12.95 3.02549 12 3.07549 11.075L1.00049 10.55V8.675H3.25049C3.37549 7.65 3.55049 6.725 3.80049 5.9C4.35049 4.05 5.75049 3 7.70049 3H16.3005C18.2505 3 19.6505 4.05 20.2005 5.9C20.4505 6.725 20.6255 7.65 20.7505 8.675H23.0005V10.55L20.9255 11.075C20.9755 12 21.0005 12.95 21.0005 14V21H18.6505V19.275H5.35049V21H3.00049V14ZM5.35049 17H18.6505V14C18.6505 12.875 18.6255 11.85 18.5755 10.95H5.42549C5.37549 11.85 5.35049 12.875 5.35049 14V17ZM5.65049 8.675H18.3505C18.2505 7.9 18.1005 7.125 17.9255 6.475C17.7255 5.725 17.1755 5.3 16.3005 5.3H7.70049C6.82549 5.3 6.27549 5.725 6.07549 6.475C5.90049 7.125 5.75049 7.9 5.65049 8.675Z" fill="currentColor"/></symbol>
+    <symbol id="i-documents" viewBox="0 0 24 24"><path d="M4 3.75C4 2.784 4.784 2 5.75 2L20 2L20 22L5.75 22C4.784 22 4 21.216 4 20.25ZM6.4 19.675L17.6 19.675L17.6 4.325L6.4 4.325ZM12 6.85C13.65 6.85 14.925 8.125 14.925 9.75C14.925 11.375 13.65 12.65 12 12.65C10.35 12.65 9.075 11.375 9.075 9.75C9.075 8.125 10.35 6.85 12 6.85ZM15.675 14.45L15.675 16.9L8.325 16.9L8.325 14.45ZM12 8.825C11.475 8.825 11.075 9.225 11.075 9.75C11.075 10.275 11.475 10.675 12 10.675C12.525 10.675 12.925 10.275 12.925 9.75C12.925 9.225 12.525 8.825 12 8.825Z" fill="currentColor"/></symbol>
+    <symbol id="i-education" viewBox="0 0 24 24"><path d="M0.000488281 9.00005L12.0005 2.05005L24.0005 9.00005V17H21.6255V10.375L19.0005 11.9V16.2C19.0005 17.275 18.3755 18.4 17.4255 18.95L12.0005 22.075L6.57549 18.95C5.62549 18.4 5.00049 17.275 5.00049 16.2V11.9L0.000488281 9.00005ZM12.0005 4.75005L4.70049 9.00005L12.0005 13.25L19.3005 9.00005L12.0005 4.75005ZM7.37549 16.125C7.37549 16.475 7.57549 16.825 7.87549 17L12.0005 19.375L16.1255 17C16.4255 16.825 16.6255 16.475 16.6255 16.125V13.275L12.0005 15.95L7.37549 13.275V16.125Z" fill="currentColor"/></symbol>
+    <symbol id="i-forecast" viewBox="0 0 24 24"><path d="M23.0005 12.4L21.0505 10.45L14.6005 16.9L8.70049 11.025L2.72549 17L1.00049 15.275L8.70049 7.575L14.6005 13.45L19.3005 8.725L17.3505 6.75H23.0005V12.4Z" fill="currentColor"/></symbol>
+    <symbol id="i-digest" viewBox="0 0 24 24"><path d="M7.00049 21C4.75049 21 3.00049 19.25 3.00049 17V7C3.00049 4.75 4.75049 3 7.00049 3H17.0005C19.2505 3 21.0005 4.75 21.0005 7V17C21.0005 19.25 19.2505 21 17.0005 21H7.00049ZM17.0005 18.6C17.8755 18.6 18.5505 17.9 18.5505 17V7C18.5505 6.1 17.8755 5.4 17.0005 5.4H7.00049C6.12549 5.4 5.45049 6.1 5.45049 7V17C5.45049 17.9 6.12549 18.6 7.00049 18.6H17.0005ZM8.07549 11.025V8.75H15.9255V11.025H8.07549ZM8.07549 15.075V12.825H13.9255V15.075H8.07549Z" fill="currentColor"/></symbol>
+    <symbol id="i-common" viewBox="0 0 24 24"><path d="M0.825195 8.45L12.0002 2L23.1752 8.45L17.0252 12L23.1752 15.55L12.0002 22L0.825195 15.55L6.9502 12L0.825195 8.45ZM5.2502 8.45L12.0002 12.325L18.7502 8.45L12.0002 4.575L5.2502 8.45ZM5.2502 15.55L12.0002 19.425L18.7502 15.55L14.8002 13.275L12.0002 14.9L9.1752 13.275L5.2502 15.55Z" fill="currentColor"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M21.0005 14V21H3.00049V14H5.30049V18.75H18.7005V14H21.0005ZM5.65049 8.85L12.0005 2.5L18.3505 8.85L16.7255 10.475L13.1505 6.725V15.325H10.8505V6.725L7.27549 10.475L5.65049 8.85Z" fill="currentColor"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M3.00049 18.525H21.0005V21H3.00049V18.525ZM6.12549 6.975L10.7505 12.025V2H13.2505V12.025L17.8755 6.975L19.6255 8.725L12.0005 16.325L4.37549 8.725L6.12549 6.975Z" fill="currentColor"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><path d="M10.25 5.375V13.8H18.575V5.375H10.25ZM7.825 3H21V16.175H7.825V3ZM5.4 18.65H16.175V21H3V7.825H5.4V18.65Z" fill="currentColor"/></symbol>
+    <symbol id="m-verified" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="currentColor"/></symbol>
+    <symbol id="m-early_warning" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 2.5a5.5 5.5 0 0 0 0 11z" fill="currentColor"/></symbol>
+    <symbol id="m-forecast" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.75" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3.6 2.42"/></symbol>
+    <symbol id="m-platform_update" viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="2" fill="currentColor"/></symbol>
+    <symbol id="m-media_signal" viewBox="0 0 16 16"><path d="M8 1.9 14.1 8 8 14.1 1.9 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  </svg>
   <div class="app-shell">
     <div class="prototype">ПРОТОТИП</div>
 
@@ -211,8 +464,8 @@
       <button class="brand" id="homeBtn" type="button" aria-label="На дашборд">
         <span class="logo"><span>R</span></span>
         <span>
-          <span class="brand-title">RADAR <span class="v1">v1.1</span></span>
-          <span class="brand-sub">4 темы + Пульс • личный тест</span>
+          <span class="brand-title">RADAR <span class="v1"><span>v1.1</span></span></span>
+          <span class="brand-sub"><span class="sub-full">Твой личный ассистент по&nbsp;событиям</span><span class="sub-short">Ассистент по&nbsp;событиям</span></span>
         </span>
       </button>
       <button class="pill" id="safeBtn" type="button">Сейф <span id="safeCount">0</span></button>
@@ -220,7 +473,12 @@
 
     <main class="screen active" id="screen-dashboard">
       <div class="last-check">Последняя проверка: <strong id="lastCheck">—</strong></div>
+      <div class="feed-alert" id="feedAlert" role="status" hidden></div>
+      <section class="pulse" id="pulse" aria-label="Пульс дня"></section>
+      <div class="section-label">Темы</div>
       <div class="tiles-grid" id="tiles"></div>
+      <div class="section-label">Прогнозы, дайджест и&nbsp;общее</div>
+      <div class="tiles-grid" id="extras"></div>
       <div class="shield">
         <span>Отсеяно шума: <strong id="noiseCount">—</strong></span>
         <span id="keptCount">—</span>
@@ -229,44 +487,83 @@
 
     <main class="screen" id="screen-topic">
       <div class="stack-header">
-        <button class="back" id="topicBack" type="button" aria-label="Назад">←</button>
+        <button class="back" id="topicBack" type="button" aria-label="Назад"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
         <h2 id="topicTitle"></h2>
         <span class="count" id="topicCount"></span>
       </div>
-      <div class="card-list" id="topicCards"></div>
+      <div id="topicCards"></div>
     </main>
 
     <main class="screen" id="screen-safe">
       <div class="stack-header">
-        <button class="back" id="safeBack" type="button" aria-label="Назад">←</button>
+        <button class="back" id="safeBack" type="button" aria-label="Назад"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
         <h2>Мой сейф</h2>
         <button class="text-btn" id="clearSafe" type="button">Очистить</button>
       </div>
+      <div class="save-note" id="safeNote" role="status" hidden>Сейф не&nbsp;сохраняется: записи пропадут после&nbsp;закрытия</div>
       <div id="safeList"></div>
     </main>
 
-    <div class="modal" id="modal" aria-hidden="true">
-      <div class="sheet" id="sheet"></div>
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
+      <div class="sheet" id="sheet" tabindex="-1"></div>
     </div>
 
-    <div class="toast" id="toast"></div>
+    <div class="modal" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareTitle" aria-hidden="true">
+      <div class="sheet" id="shareSheet" tabindex="-1">
+        <div class="sheet-head">
+          <h3 id="shareTitle">Переслать</h3>
+          <button class="close" type="button" data-close aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+        </div>
+        <img class="share-preview" id="sharePreview" alt="" width="1080" height="1350">
+        <div class="actions">
+          <a class="btn" id="shareDownload" download="radar-card.png" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Скачать картинку</span></a>
+          <button class="btn primary" id="shareCopy" type="button" data-copy><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Скопировать текст</span></button>
+        </div>
+        <div class="save-note" id="shareNote" role="status" hidden></div>
+        <textarea class="share-text" id="shareText" readonly hidden aria-label="Текст для пересылки"></textarea>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </div>
 
   <script src="./cards.js"></script>
   <script>
     (() => {
-      const DATA = window.RADAR_V1_DATA || {};
-      const RAW_EVENTS = Array.isArray(DATA.events)
-        ? DATA.events
-        : (Array.isArray(DATA.cards) ? DATA.cards : []);
+      let DATA = {};
       const SAFE_KEY = 'radar_v1_safe';
-      const TOPICS = {
-        work: { name: 'Работа', totem: '🦅' },
-        money: { name: 'Деньги', totem: '🐻' },
-        digital: { name: 'Цифра', totem: '🦝' },
-        travel: { name: 'Путешествия', totem: '🦢' },
-        pulse: { name: 'Пульс дня', totem: '🐜' }
-      };
+      /* Темы дашборда в порядке показа. active: false — тема ещё не включена в данные:
+         плитка-заглушка «Готовится». Если события по теме появятся, плитка оживёт сама. */
+      const TOPIC_LIST = [
+        { id: 'work', name: 'Работа', icon: 'work', active: true },
+        { id: 'money', name: 'Деньги', icon: 'money', active: true },
+        { id: 'digital', name: 'Цифра', icon: 'digital', active: true },
+        { id: 'home', name: 'Дом и семья', icon: 'home', active: false },
+        { id: 'health', name: 'Здоровье', icon: 'health', active: false },
+        { id: 'travel', name: 'Путешествия', icon: 'travel', active: true },
+        { id: 'auto', name: 'Авто и транспорт', icon: 'auto', active: false },
+        { id: 'documents', name: 'Гражданство и документы', icon: 'documents', active: false },
+        { id: 'education', name: 'Образование', icon: 'education', active: false }
+      ];
+      /* Пульс — полоса над темами, Прогнозы, Дайджест и Общее — под темами; это не темы сетки. */
+      const PULSE = { id: 'pulse', name: 'Пульс дня', icon: 'pulse' };
+      const FORECASTS = { id: 'forecasts', name: 'Прогнозы', icon: 'forecast' };
+      const DIGEST = { id: 'digest', name: 'Дайджест', icon: 'digest', active: false };
+      /* «Общее» — ВРЕМЕННЫЙ ТЕСТ владельца от 27.12.2026: официальные сигналы без своей темы,
+         которые не прошли в Пульс 2–5. Владелец решит позже, оставлять ли плитку. Чтобы убрать:
+         COMMON, commonEvents, плитка в renderDashboard, ветки common в topicMeta, openTopic и openEvent. */
+      const COMMON = { id: 'common', name: 'Общее', icon: 'common' };
+      const TOPICS = Object.fromEntries([...TOPIC_LIST, PULSE].map((topic) => [topic.id, topic]));
+      /* Пульс дня: 2–5 официальных сигналов, не больше одного на источник, не меньше двух источников.
+         Официальный — «Проверено» или «Раннее предупреждение». Прогнозы, сигналы СМИ и изменения
+         платформ в Пульс не попадают. Набралось меньше — «Тихий день». Официальные сигналы без темы,
+         не прошедшие отбор, видны в плитке «Общее»; остальное живёт в своих темах. */
+      const PULSE_MIN = 2;
+      const PULSE_MAX = 5;
+      const PULSE_MIN_SOURCES = 2;
+      const PULSE_SIGNALS = ['verified', 'early_warning'];
+      /* Прогнозные источники: что бы ни стояло в данных, это прогноз — только плитка «Прогнозы». */
+      const FORECAST_SOURCE = /^polymarket/i;
       const SOURCE_NAMES = {
         cbr_ru: 'Банк России',
         fns_ru: 'ФНС России',
@@ -306,19 +603,38 @@
         telegram_bot_changelog: 'Telegram Bot API',
         polymarket_politics: 'Polymarket (политика)',
         polymarket_geopolitics: 'Polymarket (геополитика)',
-        polymarket_economy: 'Polymarket (экономика)'
+        polymarket_economy: 'Polymarket (экономика)',
+        ozon_marketplace: 'Ozon',
+        wb_seller: 'Wildberries',
+        yandex_market_seller: 'Яндекс Маркет',
+        avito_b2b: 'Авито',
+        amazon_seller: 'Amazon',
+        etsy_community: 'Etsy',
+        ebay_community: 'eBay',
+        serbia_foreigners_legal: 'Службени гласник Сербии',
+        serbia_parliament_bills: 'Скупщина Сербии',
+        duma_news: 'Госдума',
+        eurostat_news: 'Евростат',
+        bulgaria_parliament_laws: 'Парламент Болгарии (законы)',
+        bulgaria_parliament_bills: 'Парламент Болгарии (законопроекты)'
       };
+      /* Слот 1 — достоверность: всегда ровно один бейдж. */
       const SIGNAL_LABELS = {
         verified: 'Проверено',
         early_warning: 'Раннее предупреждение',
         forecast: 'Прогноз',
-        platform_update: 'Изменение платформы'
+        platform_update: 'Изменение платформы',
+        media_signal: 'Сигнал СМИ'
       };
-      const SIGNAL_CLASSES = {
-        verified: 'verified',
-        early_warning: 'early',
-        forecast: 'forecast',
-        platform_update: 'platform'
+      /* Порядок внутри группы: сначала факты, прогнозы в конце. */
+      const SIGNAL_ORDER = ['verified', 'early_warning', 'platform_update', 'media_signal', 'forecast'];
+      /* Слот 2 — статус: не больше одного. */
+      const STATUS_LABELS = {
+        urgent: 'Срочно',
+        repeat: 'Повтор',
+        update: 'Обновление',
+        removal: 'Отмена',
+        operational: 'Операционно'
       };
       const CHANGE_LABELS = {
         new: 'Впервые',
@@ -348,20 +664,58 @@
         medium: 'Средняя',
         low: 'Низкая'
       };
-      const EVENTS = dedupeEvents(
-        RAW_EVENTS
-          .map(normalizeEvent)
-          .filter((event) => event.keep !== false && event.placements.length)
-      );
+      /* Прогон идёт раз в сутки. 30 часов без новой ленты — прогон пропущен, говорить «Тихо» нельзя. */
+      const STALE_AFTER_MS = 30 * 60 * 60 * 1000;
+      const REFRESH_AFTER_MS = 10 * 60 * 1000;
+      let EVENTS = [];
+      let loadedAt = 0;
       let currentTopic = null;
-      let safeItems = loadSafe();
+      let opener = null;
+      let currentEvent = null;
       const $ = (id) => document.getElementById(id);
+
+      function readFeed() {
+        const raw = window.RADAR_V1_DATA;
+        DATA = raw && typeof raw === 'object' ? raw : {};
+        const list = Array.isArray(DATA.events) ? DATA.events : (Array.isArray(DATA.cards) ? DATA.cards : []);
+        EVENTS = dedupeEvents(
+          list
+            .filter((item) => item && typeof item === 'object')
+            .map(normalizeEvent)
+            .filter((event) => event.keep !== false && event.placements.length)
+        );
+        EVENTS.forEach((event) => { event.primary = pickPrimary(event); });
+        loadedAt = Date.now();
+      }
+
+      /* ok — данным можно верить; missing — лента не загрузилась; stale — прогон пропущен;
+         silent — прогон был, но источники не дали ни одного сообщения. */
+      function feedState() {
+        if (!Array.isArray(DATA.events) && !Array.isArray(DATA.cards)) return 'missing';
+        const generated = Date.parse(DATA.generated_at);
+        if (Number.isNaN(generated) || Date.now() - generated > STALE_AFTER_MS) return 'stale';
+        if (Number(DATA.processed || 0) === 0) return 'silent';
+        return 'ok';
+      }
+
+      /* Заголовок и пояснение: полная фраза стоит один раз — в плашке над Пульсом и на пустом экране темы. */
+      const FEED_TEXT = {
+        missing: ['Лента не&nbsp;загрузилась', 'Это не&nbsp;значит, что событий нет. Проверь связь и&nbsp;открой приложение ещё раз.'],
+        stale: ['Лента устарела', 'Ежедневная проверка не&nbsp;прошла. Новых событий здесь может не&nbsp;быть.'],
+        silent: ['Источники не&nbsp;ответили', 'Проверка прошла, но&nbsp;не&nbsp;получила ни&nbsp;одного сообщения. Это похоже на&nbsp;сбой, а&nbsp;не&nbsp;на&nbsp;тихий день.']
+      };
+      /* Одна фраза и в полосе Пульса, и на его экране. */
+      const QUIET_DAY = ['Тихий день', 'Нет двух официальных сигналов из&nbsp;разных источников'];
+      /* Хранилище отказало: сейф живёт только до закрытия приложения. */
+      let safeVolatile = false;
+      let safeItems = loadSafe();
 
       function normalizeEvent(raw) {
         const event = { ...raw };
-        event.event_id = event.event_id || event.id || '';
+        event.event_id = String(event.event_id || event.id || '');
         event.keep = event.keep !== false;
-        event.signal_type = event.signal_type || 'verified';
+        event.signal_type = SIGNAL_LABELS[event.signal_type] ? event.signal_type : 'verified';
+        if (FORECAST_SOURCE.test(String(event.source_id || ''))) event.signal_type = 'forecast';
         event.change_type = event.change_type || 'new';
         if (!Array.isArray(event.placements)) {
           const legacyPlacements = [];
@@ -380,6 +734,10 @@
         event.placements = (event.placements || []).filter(
           (placement) => placement && placement.subtopic && TOPICS[placement.topic]
         );
+        /* Сигнал СМИ, прогноз, раннее предупреждение и изменение платформы не бывают «Срочно». */
+        if (event.signal_type !== 'verified') {
+          event.placements = event.placements.map((placement) => ({ ...placement, severity: 'yellow' }));
+        }
         return event;
       }
 
@@ -417,14 +775,48 @@
         return merged;
       }
 
+      /* Основное размещение: событие показывается одной карточкой в одной теме.
+         Срочное — первым, конкретная тема — раньше Пульса, дальше порядок из данных. */
+      function pickPrimary(event) {
+        const concrete = event.placements.filter((placement) => placement.topic !== PULSE.id);
+        const pool = concrete.length ? concrete : event.placements;
+        return pool.find((placement) => placement.severity === 'red') || pool[0] || null;
+      }
+
       function escapeHtml(value) {
         return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
           '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
         }[ch]));
       }
 
+      /* Неразрывный пробел: после слов в 1–2 буквы, между числом и словом или знаком %, перед тире. */
+      function typo(value) {
+        let result = String(value ?? '');
+        for (let pass = 0; pass < 2; pass += 1) {
+          result = result.replace(/(^|[\s(«"„])([A-Za-zА-Яа-яЁё]{1,2}) (?=\S)/g, '$1$2\u00A0');
+        }
+        return result
+          .replace(/(\d) (?=[A-Za-zА-Яа-яЁё%])/g, '$1\u00A0')
+          .replace(/№ (?=\d)/g, '№\u00A0')
+          .replace(/ (?=[—–] )/g, '\u00A0');
+      }
+
+      function text(value) {
+        return escapeHtml(typo(value));
+      }
+
+      /* Ссылка показывается, только если это обычный веб-адрес; иначе кнопки нет вовсе. */
       function safeUrl(value) {
-        return /^https?:\/\//i.test(String(value || '')) ? escapeHtml(value) : '#';
+        try {
+          const url = new URL(String(value || ''));
+          return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : '';
+        } catch {
+          return '';
+        }
+      }
+
+      function icon(name, prefix = 'i') {
+        return `<svg class="icon" aria-hidden="true"><use href="#${prefix}-${name}"/></svg>`;
       }
 
       function formatDate(value) {
@@ -433,7 +825,7 @@
         if (Number.isNaN(date.getTime())) return String(value);
         return date.toLocaleString('ru-RU', {
           day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
-        });
+        }).replace(/ /g, '\u00A0');
       }
 
       function shortDate(value) {
@@ -451,12 +843,13 @@
         return many;
       }
 
-      function severityLabel(severity) {
-        return severity === 'red' ? 'СРОЧНО' : 'ВАЖНО';
+      function countText(count) {
+        return `${count}\u00A0${plural(count, 'событие', 'события', 'событий')}`;
       }
 
-      function stageLabel(stage) {
-        return STAGE_LABELS[stage] || '';
+      /* В Пульсе везде одно слово — «сигналы». */
+      function signalsText(count) {
+        return `${count}\u00A0${plural(count, 'сигнал', 'сигнала', 'сигналов')}`;
       }
 
       function geoLabel(geo) {
@@ -467,22 +860,23 @@
         return geo || '';
       }
 
-      function sourceName(sourceId) {
-        return SOURCE_NAMES[sourceId] || sourceId || 'Источник';
+      /* Имя источника; у неизвестного — адрес его сайта, а не служебный код. */
+      function sourceLabel(event) {
+        if (Object.hasOwn(SOURCE_NAMES, event.source_id)) return SOURCE_NAMES[event.source_id];
+        const url = safeUrl(event.url);
+        return url ? new URL(url).hostname.replace(/^www\./, '') : 'Источник не указан';
       }
 
-      function chip(text, className) {
-        return `<span class="chip${className ? ' ' + className : ''}">${escapeHtml(text)}</span>`;
+      /* Название подтемы для показа: без служебной приставки «Пульс дня •» и без эмодзи. */
+      function subtopicLabel(subtopic) {
+        return String(subtopic || '')
+          .replace(/^Пульс дня\s*[•·]\s*/u, '')
+          .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '')
+          .trim();
       }
 
-      function signalChip(event) {
-        const label = SIGNAL_LABELS[event.signal_type];
-        return label ? chip(label, SIGNAL_CLASSES[event.signal_type]) : '';
-      }
-
-      function changeChip(event) {
-        const label = CHANGE_LABELS[event.change_type];
-        return label ? chip(label, 'change') : '';
+      function topicName(topicId) {
+        return typo(TOPICS[topicId] ? TOPICS[topicId].name : topicId);
       }
 
       function isRepeat(event) {
@@ -492,36 +886,89 @@
         return Number.isFinite(first) && Number.isFinite(detected) && first < detected;
       }
 
-      function repeatChip(event) {
-        return isRepeat(event) ? chip('Повтор', 'change') : '';
+      function severityOf(event) {
+        return event.primary && event.primary.severity === 'red' ? 'red' : 'yellow';
       }
 
-      function stageChip(event) {
-        const label = stageLabel(event.stage);
-        return label ? chip(label) : '';
+      /* Слот 2. «Срочно» вытесняет остальные; «Повтор» и «Обновление» вместе не бывают:
+         у повтора показываем «Повтор», «Обновление» — только у события, которого раньше не было в истории. */
+      function statusKey(event) {
+        if (severityOf(event) === 'red') return 'urgent';
+        if (event.change_type === 'removal') return 'removal';
+        if (event.change_type === 'operational') return 'operational';
+        if (isRepeat(event)) return 'repeat';
+        if (event.change_type === 'update') return 'update';
+        return '';
       }
 
+      function signalBadge(event) {
+        return `<span class="badge ${event.signal_type}">${icon(event.signal_type, 'm')}${escapeHtml(SIGNAL_LABELS[event.signal_type])}</span>`;
+      }
+
+      function statusBadge(event) {
+        const key = statusKey(event);
+        return key ? `<span class="badge ${key}">${escapeHtml(STATUS_LABELS[key])}</span>` : '';
+      }
+
+      function badges(event) {
+        return `<div class="badges">${signalBadge(event)}${statusBadge(event)}</div>`;
+      }
+
+      function sortEvents(list) {
+        return list.slice().sort((a, b) => {
+          const aRed = severityOf(a) === 'red' ? 0 : 1;
+          const bRed = severityOf(b) === 'red' ? 0 : 1;
+          if (aRed !== bRed) return aRed - bRed;
+          const aSignal = SIGNAL_ORDER.indexOf(a.signal_type);
+          const bSignal = SIGNAL_ORDER.indexOf(b.signal_type);
+          if (aSignal !== bSignal) return aSignal - bSignal;
+          return eventTimestamp(b) - eventTimestamp(a);
+        });
+      }
+
+      /* Событие живёт в одной теме — основной. Прогнозы — только в «Прогнозах»: в темах и в Пульсе
+         их нет ни карточкой, ни в счётчике и статусе плитки. */
       function eventsForTopic(topic) {
-        return EVENTS
-          .filter((event) => event.placements.some((placement) => placement.topic === topic))
-          .sort((a, b) => {
-            const aRed = a.placements.some((placement) => placement.topic === topic && placement.severity === 'red') ? 0 : 1;
-            const bRed = b.placements.some((placement) => placement.topic === topic && placement.severity === 'red') ? 0 : 1;
-            if (aRed !== bRed) return aRed - bRed;
-            return eventTimestamp(b) - eventTimestamp(a);
-          });
+        if (topic === FORECASTS.id) return sortEvents(EVENTS.filter((event) => event.signal_type === 'forecast'));
+        return sortEvents(EVENTS.filter((event) => event.signal_type !== 'forecast'
+          && event.primary && event.primary.topic === topic));
       }
 
-      function primaryPlacement(event, topic) {
-        const placements = event.placements.filter((placement) => placement.topic === topic);
-        if (!placements.length) return event.placements[0] || null;
-        return placements.find((placement) => placement.severity === 'red') || placements[0];
+      /* Пульс дня: официальные сигналы по правилу отбора или пусто — «Тихий день».
+         Группы «Другие сигналы» нет: что не прошло отбор, в Пульсе не показывается (см. commonEvents). */
+      function pulseDay() {
+        const picked = [];
+        const sources = new Set();
+        for (const event of eventsForTopic(PULSE.id)) {
+          if (picked.length === PULSE_MAX) break;
+          const source = String(event.source_id || '');
+          if (!PULSE_SIGNALS.includes(event.signal_type) || !source || sources.has(source)) continue;
+          sources.add(source);
+          picked.push(event);
+        }
+        return picked.length >= PULSE_MIN && sources.size >= PULSE_MIN_SOURCES ? picked : [];
+      }
+
+      /* «Общее» (временный тест от 27.12.2026): официальные сигналы без своей темы, которых нет в Пульсе, —
+         второй сигнал того же источника, шестой и следующие источники, официальные сигналы «тихого дня».
+         Сигналы СМИ и изменения платформ без темы сюда не идут; прогнозы — только в «Прогнозах».
+         Одно событие не показывается дважды: что в Пульсе — не в «Общем». */
+      function commonEvents() {
+        const inPulse = new Set(pulseDay());
+        return eventsForTopic(PULSE.id).filter((event) => PULSE_SIGNALS.includes(event.signal_type) && !inPulse.has(event));
+      }
+
+      /* События из других тем, которые задевают и эту: короткая строка, не вторая карточка. */
+      function alsoForTopic(topic) {
+        return sortEvents(EVENTS.filter((event) => event.signal_type !== 'forecast'
+          && event.primary && event.primary.topic !== topic
+          && event.placements.some((placement) => placement.topic === topic)));
       }
 
       function loadSafe() {
         try {
           const parsed = JSON.parse(localStorage.getItem(SAFE_KEY) || '[]');
-          return Array.isArray(parsed) ? parsed : [];
+          return Array.isArray(parsed) ? parsed.filter((item) => item && typeof item === 'object' && item.id) : [];
         } catch {
           return [];
         }
@@ -530,9 +977,11 @@
       function persistSafe() {
         try {
           localStorage.setItem(SAFE_KEY, JSON.stringify(safeItems));
+          safeVolatile = false;
         } catch {
-          /* localStorage may be unavailable */
+          safeVolatile = true; /* хранилище выключено или заполнено: запись не переживёт закрытие */
         }
+        return !safeVolatile;
       }
 
       function updateSafeCount() {
@@ -543,178 +992,660 @@
         document.querySelectorAll('.screen').forEach((screen) => screen.classList.remove('active'));
         const screen = $('screen-' + name);
         if (screen) screen.classList.add('active');
-        if (name === 'dashboard') renderTiles();
+        if (name === 'dashboard') renderDashboard();
         if (name === 'safe') renderSafe();
       }
 
-      function renderTiles() {
-        const container = $('tiles');
-        container.innerHTML = Object.entries(TOPICS).map(([topic, meta]) => {
-          const events = eventsForTopic(topic);
-          const status = events.some((event) => event.placements.some((placement) => placement.topic === topic && placement.severity === 'red')) ? 'red'
-            : events.some((event) => event.placements.some((placement) => placement.topic === topic && placement.severity === 'yellow')) ? 'yellow'
-              : 'green';
-          const latest = events[0];
-          const subtitle = latest
-            ? latest.title
-            : (topic === 'pulse' ? 'Суточная сводка пока не подключена' : 'Нет событий за 24 часа');
-          const count = events.length;
-          const countText = count === 0 ? '0 событий' : `${count} ${plural(count, 'событие', 'события', 'событий')}`;
-          const dateText = latest ? shortDate(latest.source_published_at) : '—';
-          const extra = topic === 'pulse' ? ' pulse' : '';
+      function renderPulse() {
+        /* В полосе видно всё, что прошло отбор (до 5): кнопки «Ещё» нет. */
+        const shown = pulseDay();
+        const feed = feedState();
+        const items = shown.map((event) => `
+          <button class="pulse-item ${severityOf(event)}" type="button" data-event="${escapeHtml(event.event_id)}">
+            <span class="pulse-title">${text(event.title || 'Без заголовка')}</span>
+            <span class="pulse-meta dots"><span class="dots-row">
+              <span class="keep"><span class="mark ${event.signal_type}">${icon(event.signal_type, 'm')}${escapeHtml(SIGNAL_LABELS[event.signal_type])}</span></span>
+              ${severityOf(event) === 'red' ? `<span class="keep"><span class="badge urgent">${STATUS_LABELS.urgent}</span></span>` : ''}
+              <span>${text(sourceLabel(event))}</span>
+            </span></span>
+          </button>`).join('');
+        const empty = feed === 'ok'
+          ? `<div class="pulse-empty"><strong>${QUIET_DAY[0]}</strong>${QUIET_DAY[1]}</div>`
+          : '<div class="pulse-empty"><strong>Нет данных</strong></div>';
+        $('pulse').innerHTML = `
+          <div class="pulse-head">
+            <h2>${icon(PULSE.icon)}${escapeHtml(PULSE.name)}</h2>
+            <span class="pulse-count">${shown.length ? signalsText(shown.length) : ''}</span>
+          </div>
+          ${shown.length ? `<div class="pulse-list">${items}</div>` : empty}`;
+      }
+
+      function tile(meta, events, options = {}) {
+        const live = events.length > 0;
+        const active = meta.active !== false || live;
+        if (!active) {
           return `
-            <button class="tile status-${status}${extra}" type="button" onclick="openTopic('${topic}')">
-              <span class="tile-top">
-                <span class="totem">${meta.totem}</span>
-                <span class="beacon ${status}">● ${countText}</span>
-              </span>
-              <span>
-                <span class="tile-title">${escapeHtml(meta.name)}</span>
-                <span class="tile-sub">${escapeHtml(subtitle)}</span>
-              </span>
-              <span class="tile-footer"><span>${countText}</span><span>${escapeHtml(dateText)}</span></span>
-            </button>`;
-        }).join('');
+            <div class="tile stub no-date" aria-disabled="true">
+              <span class="totem">${icon(meta.icon)}</span>
+              <span class="tile-title">${text(meta.name)}</span>
+              <span class="tile-status"><span class="lamp none"></span>Готовится</span>
+              <span class="tile-sub">${options.stubText || 'Источники проверяются'}</span>
+            </div>`;
+        }
+        const red = events.filter((event) => severityOf(event) === 'red').length;
+        const status = red ? 'red' : (live ? 'yellow' : 'green');
+        const feed = feedState();
+        const noData = feed !== 'ok' && !live;
+        /* neutralCount — плитка без лампы всегда («Прогнозы»); neutralEmpty — без лампы, пока пуста («Общее»):
+           с событиями она ведёт себя как тема — «Срочно» и «Важно» с лампой и рамкой. */
+        const neutral = Boolean(options.neutralCount) || (Boolean(options.neutralEmpty) && !live);
+        let statusText = 'Тихо';
+        if (noData) statusText = 'Нет данных';
+        else if (neutral) statusText = live ? `Сегодня: ${events.length}` : 'Нет';
+        else if (red) statusText = red === events.length ? `Срочно: ${red}` : `Срочно: ${red} из\u00A0${events.length}`;
+        else if (live) statusText = `Важно: ${events.length}`;
+        const subtitle = live ? text(events[0].title || 'Без заголовка')
+          : (noData ? '' : (options.emptyText || 'Нет&nbsp;событий за&nbsp;24&nbsp;часа'));
+        /* Лампа — только у тем с проверенным состоянием; у «Прогнозов», пустого «Общего» и при «Нет данных» её нет. */
+        const lamp = neutral || noData ? '' : `<span class="lamp ${status}"></span>`;
+        const frame = neutral || noData ? '' : ` status-${status}`;
+        const date = live ? `<span class="tile-date">${escapeHtml(shortDate(events[0].source_published_at))}</span>` : '';
+        return `
+          <button class="tile${frame}${live ? '' : ' no-date'}${subtitle ? '' : ' no-sub'}" type="button" data-topic-open="${meta.id}">
+            <span class="totem">${icon(meta.icon)}</span>
+            <span class="tile-title">${text(meta.name)}</span>
+            <span class="tile-status">${lamp}${statusText}</span>
+            ${subtitle ? `<span class="tile-sub">${subtitle}</span>` : ''}
+            ${date}
+          </button>`;
+      }
+
+      function renderDashboard() {
+        const feed = feedState();
+        const alert = $('feedAlert');
+        alert.hidden = feed === 'ok';
+        alert.innerHTML = feed === 'ok' ? '' : `<strong>${FEED_TEXT[feed][0]}</strong>${FEED_TEXT[feed][1]}`;
+        renderPulse();
+        $('tiles').innerHTML = TOPIC_LIST.map((meta) => tile(meta, eventsForTopic(meta.id))).join('');
+        $('extras').innerHTML = [
+          tile(FORECASTS, eventsForTopic(FORECASTS.id), { neutralCount: true, emptyText: 'Сегодня прогнозов нет' }),
+          tile(DIGEST, [], { stubText: 'Редкие материалы: наука, бизнес, медицина, ИТ' }),
+          /* Временный тест владельца от 27.12.2026 */
+          tile(COMMON, commonEvents(), { neutralEmpty: true, emptyText: 'Других официальных сигналов нет' })
+        ].join('');
         $('lastCheck').textContent = formatDate(DATA.generated_at);
         const processed = Number(DATA.processed || 0);
         const dropped = Number(DATA.dropped || 0);
-        $('noiseCount').textContent = processed > 0 ? `${dropped} из ${processed}` : '—';
+        $('noiseCount').textContent = processed > 0 ? `${dropped}\u00A0из\u00A0${processed}` : '—';
         $('keptCount').textContent = processed > 0 ? `Событий: ${EVENTS.length}` : 'Нет данных';
         updateSafeCount();
       }
 
+      function topicMeta(topic) {
+        if (topic === FORECASTS.id) return FORECASTS;
+        if (topic === COMMON.id) return COMMON;
+        return TOPICS[topic];
+      }
+
       function openTopic(topic) {
+        const meta = topicMeta(topic);
+        const pulse = topic === PULSE.id;
+        const common = topic === COMMON.id;
+        const events = pulse ? pulseDay() : (common ? commonEvents() : eventsForTopic(topic));
+        const also = topic === FORECASTS.id || common ? [] : alsoForTopic(topic);
+        const feed = feedState();
         currentTopic = topic;
-        const meta = TOPICS[topic];
-        const events = eventsForTopic(topic);
-        $('topicTitle').textContent = meta ? meta.name : topic;
-        $('topicCount').textContent = `${events.length} ${plural(events.length, 'событие', 'события', 'событий')}`;
+        $('topicTitle').textContent = typo(meta ? meta.name : topic);
+        $('topicCount').textContent = pulse ? signalsText(events.length) : countText(events.length);
         const container = $('topicCards');
+        const parts = [];
         if (!events.length) {
-          container.innerHTML = `
-            <div class="empty">
-              <strong>Событий пока нет</strong>
-              ${topic === 'pulse' ? 'Суточная агрегация Пульса ещё не подключена.' : 'За последние 24 часа по этой теме ничего значимого не найдено.'}
-            </div>`;
+          let empty = `<strong>${FEED_TEXT[feed] ? FEED_TEXT[feed][0] : ''}</strong>${FEED_TEXT[feed] ? FEED_TEXT[feed][1] : ''}`;
+          if (feed === 'ok') {
+            if (pulse) empty = `<strong>${QUIET_DAY[0]}</strong>${QUIET_DAY[1]}`;
+            else if (common) empty = '<strong>Событий пока нет</strong>Официальных сигналов вне&nbsp;Пульса и&nbsp;тем сейчас&nbsp;нет.';
+            else empty = '<strong>Событий пока нет</strong>За&nbsp;последние 24&nbsp;часа по&nbsp;этой теме ничего значимого не&nbsp;найдено.';
+          }
+          parts.push(`<div class="empty">${empty}</div>`);
+        } else if (topic === FORECASTS.id) {
+          parts.push(`<div class="card-list">${events.map((event) => cardItem(event, true)).join('')}</div>`);
         } else {
-          container.innerHTML = events.map((event) => cardItem(event, topic)).join('');
+          const red = events.filter((event) => severityOf(event) === 'red');
+          const yellow = events.filter((event) => severityOf(event) !== 'red');
+          if (red.length) {
+            parts.push(`<div class="group-head red">Срочно <span>${red.length}</span></div>`);
+            parts.push(`<div class="card-list">${red.map((event) => cardItem(event)).join('')}</div>`);
+          }
+          if (yellow.length) {
+            parts.push(`<div class="group-head yellow">Важно <span>${yellow.length}</span></div>`);
+            parts.push(`<div class="card-list">${yellow.map((event) => cardItem(event)).join('')}</div>`);
+          }
         }
+        if (also.length) {
+          parts.push(`<div class="group-head plain">Также влияет на&nbsp;эту тему <span>${also.length}</span></div>`);
+          parts.push(`<div class="also-list">${also.map((event) => `
+            <button class="also-item" type="button" data-event="${escapeHtml(event.event_id)}">
+              <span>
+                <span class="also-title">${text(event.title || 'Без заголовка')}</span><br>
+                <span class="also-meta">Основная тема: ${escapeHtml(topicName(event.primary.topic))}</span>
+              </span>
+              ${icon('next')}
+            </button>`).join('')}</div>`);
+        }
+        container.innerHTML = parts.join('');
         showScreen('topic');
         const screen = $('screen-topic');
         if (screen) screen.scrollTop = 0;
       }
 
-      function cardItem(event, topic) {
-        const placement = primaryPlacement(event, topic);
+      function cardItem(event, showTopic = false) {
+        const placement = event.primary;
         if (!placement) return '';
-        const severity = placement.severity === 'red' ? 'red' : 'yellow';
-        const topicPlacements = event.placements.filter((item) => item.topic === topic);
-        const extra = topicPlacements.length > 1 ? chip(`+${topicPlacements.length - 1}`, 'more') : '';
+        const foot = [
+          sourceLabel(event),
+          showTopic ? topicName(placement.topic) : '',
+          subtopicLabel(placement.subtopic)
+        ].filter(Boolean).map((item) => `<span>${text(item)}</span>`).join('')
+          + `<span class="keep">${escapeHtml(formatDate(event.source_published_at))}</span>`;
         return `
-          <article class="card-item ${severity}" onclick="openEvent('${escapeHtml(event.event_id)}','${escapeHtml(topic)}')">
-            <div class="card-meta">
-              <span class="chip ${severity}">${escapeHtml(severityLabel(placement.severity))}</span>
-              <span class="chip">${escapeHtml(placement.subtopic || '')}</span>
-              ${signalChip(event)}
-              ${changeChip(event)}
-              ${repeatChip(event)}
-              ${stageChip(event)}
-              ${extra}
-            </div>
-            <div class="card-title">${escapeHtml(event.title || '')}</div>
-            <div class="card-what">${escapeHtml(event.what_changed || '')}</div>
-            <div class="card-date">${escapeHtml(sourceName(event.source_id))} • ${escapeHtml(formatDate(event.source_published_at))}</div>
+          <article class="card-item ${showTopic ? 'plain' : severityOf(event)}" role="button" tabindex="0" data-event="${escapeHtml(event.event_id)}">
+            ${badges(event)}
+            <div class="card-title">${text(event.title || 'Без заголовка')}</div>
+            <div class="card-what">${text(event.what_changed || '')}</div>
+            <div class="card-date dots"><div class="dots-row">${foot}</div></div>
           </article>`;
       }
 
-      function openEvent(eventId, topic) {
+      function openEvent(eventId) {
         const event = EVENTS.find((item) => item.event_id === eventId);
-        if (!event) return;
-        const placement = primaryPlacement(event, topic);
-        if (!placement) return;
-        const severity = placement.severity === 'red' ? 'red' : 'yellow';
+        if (!event || !event.primary) return;
+        const placement = event.primary;
+        const topic = placement.topic;
         const blocks = [
           ['Что изменилось', event.what_changed],
           ['На кого влияет', placement.who_affected],
           ['Что сделать', placement.what_to_do]
         ].filter(([, value]) => value);
         const quote = event.source_quote
-          ? `<div class="block"><div class="block-label">Цитата из источника</div><div class="block-text quote">${escapeHtml(event.source_quote)}</div></div>`
+          ? `<div class="block"><div class="block-label">Цитата из источника</div><div class="block-text quote">${text(event.source_quote)}</div></div>`
           : '';
         const marker = placement.safe_marker
-          ? `<div class="block"><div class="block-label">Для «Моего сейфа»</div><div class="block-text">${escapeHtml(placement.safe_marker)}</div></div>`
+          ? `<div class="block"><div class="block-label">Для «Моего сейфа»</div><div class="block-text">${text(placement.safe_marker)}</div></div>`
           : '';
-        const firstSeen = event.first_seen
-          ? `<div class="block"><div class="block-label">Впервые в RADAR</div><div class="block-text">${escapeHtml(formatDate(event.first_seen))}</div></div>`
-          : '';
-        const currentKey = `${placement.topic}|${placement.subtopic}`;
-        const others = event.placements.filter((item) => `${item.topic}|${item.subtopic}` !== currentKey);
+        const others = event.placements.filter((item) => item !== placement);
         const also = others.length
-          ? `<div class="block"><div class="block-label">Также влияет на</div><div class="block-text">${others.map((item) => {
-              const topicName = TOPICS[item.topic] ? TOPICS[item.topic].name : item.topic;
-              return escapeHtml(`• ${topicName}: ${item.subtopic}`);
-            }).join('\n')}</div></div>`
+          ? `<div class="block"><div class="block-label">Также влияет на</div><div class="block-text">${others.map((item) => (
+              text(`${topicName(item.topic)}: ${subtopicLabel(item.subtopic)}`)
+            )).join('\n')}</div></div>`
           : '';
-        const sourceLink = event.url
-          ? `<a class="btn" href="${safeUrl(event.url)}" target="_blank" rel="noopener noreferrer">Открыть источник</a>`
+        /* Всё, что убрано с карточки: подтема, стадия, гео, релевантность, горизонт, уверенность, изменение. */
+        /* «Повтор» не стоит рядом с «Обновление» и «Впервые»: у события из истории остаётся только «Повтор». */
+        const repeatHidesChange = event.change_type === 'update' || event.change_type === 'new';
+        const change = isRepeat(event)
+          ? [repeatHidesChange ? '' : CHANGE_LABELS[event.change_type], 'Повтор'].filter(Boolean).join(', ')
+          : CHANGE_LABELS[event.change_type];
+        const rows = [
+          ['Срочность', severityOf(event) === 'red' ? 'Срочно' : 'Важно'],
+          ['Тема', commonEvents().includes(event) ? COMMON.name : topicName(topic)],
+          ['Подтема', subtopicLabel(placement.subtopic)],
+          ['Изменение', change],
+          ['Стадия', STAGE_LABELS[event.stage]],
+          ['География', geoLabel(event.geo)],
+          ['Влияние', RELEVANCE_LABELS[event.relevance]],
+          ['Горизонт', HORIZON_LABELS[event.horizon]],
+          ['Уверенность', CONFIDENCE_LABELS[event.confidence]],
+          ['Впервые в\u00A0RADAR', event.first_seen ? formatDate(event.first_seen) : ''],
+          ['Источник', sourceLabel(event)],
+          ['Опубликовано', formatDate(event.source_published_at)]
+        ].filter(([, value]) => value);
+        const details = `
+          <div class="block">
+            <div class="block-label">Подробности</div>
+            <dl class="details">${rows.map(([label, value]) => `<dt>${escapeHtml(label)}</dt><dd>${text(value)}</dd>`).join('')}</dl>
+          </div>`;
+        const sourceLink = safeUrl(event.url)
+          ? `<a class="btn" href="${escapeHtml(safeUrl(event.url))}" target="_blank" rel="noopener noreferrer"><span>Открыть источник</span></a>`
           : '';
-        const meta = [
-          `<span class="chip ${severity}">${escapeHtml(severityLabel(placement.severity))}</span>`,
-          chip(placement.subtopic),
-          signalChip(event),
-          changeChip(event),
-          repeatChip(event),
-          stageChip(event),
-          event.geo ? chip(geoLabel(event.geo)) : '',
-          RELEVANCE_LABELS[event.relevance] ? chip(RELEVANCE_LABELS[event.relevance], 'relevance') : '',
-          HORIZON_LABELS[event.horizon] ? chip(`Горизонт: ${HORIZON_LABELS[event.horizon]}`) : '',
-          CONFIDENCE_LABELS[event.confidence] ? chip(`Уверенность: ${CONFIDENCE_LABELS[event.confidence]}`) : ''
-        ].join('');
         const saved = isEventSaved(event);
+        currentEvent = event.event_id;
         $('sheet').innerHTML = `
           <div class="sheet-head">
-            <h3>${escapeHtml(event.title || '')}</h3>
-            <button class="close" type="button" onclick="closeModal()" aria-label="Закрыть">×</button>
+            <h3 id="sheetTitle">${text(event.title || 'Без заголовка')}</h3>
+            <button class="close" type="button" data-close aria-label="Закрыть">${icon('close')}</button>
           </div>
-          <div class="card-meta">${meta}</div>
+          ${badges(event)}
           ${blocks.map(([label, value]) => `
             <div class="block">
               <div class="block-label">${escapeHtml(label)}</div>
-              <div class="block-text">${escapeHtml(value)}</div>
+              <div class="block-text">${text(value)}</div>
             </div>`).join('')}
           ${quote}
           ${marker}
-          ${firstSeen}
           ${also}
-          <div class="card-date">${escapeHtml(sourceName(event.source_id))} • ${escapeHtml(formatDate(event.source_published_at))}</div>
+          ${details}
           <div class="actions">
             ${sourceLink}
-            <button class="btn primary" type="button" onclick="saveEvent('${escapeHtml(event.event_id)}','${escapeHtml(topic)}')">${saved ? 'В сейфе' : 'В сейф'}</button>
-          </div>`;
+            <button class="btn ${saved ? 'saved' : 'primary'}${sourceLink ? '' : ' wide'}" type="button" data-save="${escapeHtml(event.event_id)}">${saveLabel(saved)}</button>
+            <button class="btn wide" type="button" data-share="${escapeHtml(event.event_id)}">${icon('share')}<span>Переслать</span></button>
+          </div>
+          <div class="save-note" id="saveNote" role="status"${saved && safeVolatile ? '' : ' hidden'}>${SAVE_NOTE}</div>`;
         const modal = $('modal');
+        if (!modal.classList.contains('open')) opener = document.activeElement;
         modal.classList.add('open');
         modal.setAttribute('aria-hidden', 'false');
+        $('sheet').scrollTop = 0;
+        $('sheet').focus({ preventScroll: true });
+        /* Картинка для пересылки собирается заранее: системное окно «Поделиться» открывается только
+           сразу после нажатия, ждать сборку в этот момент нельзя. */
+        prepareShare(event);
       }
 
       function closeModal() {
         const modal = $('modal');
+        if (!modal.classList.contains('open')) return;
         modal.classList.remove('open');
         modal.setAttribute('aria-hidden', 'true');
+        currentEvent = null;
+        if (opener && opener.isConnected) opener.focus({ preventScroll: true });
+        opener = null;
+      }
+
+      const SAVE_NOTE = 'Устройство не&nbsp;дало сохранить: запись пропадёт после&nbsp;закрытия';
+
+      /* Подпись кнопки честная: если хранилище отказало, запись в сейфе только до закрытия. */
+      function saveLabel(saved) {
+        if (!saved) return '<span>В&nbsp;сейф</span>';
+        return `${icon('check')}<span>${safeVolatile ? 'В&nbsp;сейфе временно' : 'В&nbsp;сейфе'}</span>`;
+      }
+
+      /* Подтверждение под кнопками окна: ничего не перекрывает и остаётся до закрытия окна. */
+      function saveNote(message, ok) {
+        const note = $('saveNote');
+        if (!note) return;
+        note.innerHTML = message;
+        note.classList.toggle('ok', ok);
+        note.hidden = false;
+        note.scrollIntoView({ block: 'nearest' });
+      }
+
+      /* ---------- Переслать ----------
+         Карточка для пересылки — картинка 1080×1350, нарисованная здесь же на canvas: без сети и библиотек.
+         На ней только то, что есть в событии: бейджи, заголовок, «Что сделать», источник и дата.
+         Чужих логотипов, выдуманных чисел и реферальных меток нет; ссылка в тексте — только на первоисточник. */
+      const SHARE_W = 1080;
+      const SHARE_H = 1350;
+      const SHARE_FILE = 'radar-card.png';
+      /* Слоган владельца от 27.12.2026: тот же в шапке, манифесте, README и в тексте для пересылки. */
+      const SHARE_SLOGAN = 'Твой личный ассистент по\u00A0событиям';
+      const BADGE_VARS = {
+        verified: 'verified', early_warning: 'early', forecast: 'forecast', platform_update: 'platform', media_signal: 'media',
+        urgent: 'urgent', repeat: 'repeat', update: 'update', removal: 'removal', operational: 'operational'
+      };
+      let shareJob = null;
+      let shareOpener = null;
+      let sharedEvent = null;
+      let shareUrl = '';
+
+      function cssVar(name) {
+        return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      }
+
+      /* Ссылка на первоисточник без рекламных меток, если они пришли в ленте вместе с адресом. */
+      function withoutTracking(value) {
+        if (!value) return '';
+        const url = new URL(value);
+        [...url.searchParams.keys()]
+          .filter((key) => /^(utm_|fbclid$|gclid$|yclid$)/i.test(key))
+          .forEach((key) => url.searchParams.delete(key));
+        return url.href;
+      }
+
+      /* Что уходит на карточку и в текст. Нет «Что сделать» — берётся «Что изменилось»; нет и его — блока нет. */
+      function shareData(event) {
+        const placement = event.primary || {};
+        const todo = String(placement.what_to_do || '').trim();
+        const changed = String(event.what_changed || '').trim();
+        const url = withoutTracking(safeUrl(event.url));
+        const named = Object.hasOwn(SOURCE_NAMES, event.source_id) || Boolean(url);
+        const published = Date.parse(event.source_published_at);
+        return {
+          title: String(event.title || 'Без заголовка').trim(),
+          body: todo ? ['Что сделать', todo] : (changed ? ['Что изменилось', changed] : null),
+          source: named ? sourceLabel(event) : '',
+          date: Number.isNaN(published) ? '' : shortDate(event.source_published_at),
+          url
+        };
+      }
+
+      function shareText(event, withUrl = true) {
+        const data = shareData(event);
+        return [
+          data.title,
+          data.body ? `${data.body[0]}: ${data.body[1]}` : '',
+          data.source ? `Источник: ${[data.source, data.date].filter(Boolean).join(', ')}` : '',
+          withUrl ? data.url : '',
+          `RADAR — ${SHARE_SLOGAN[0].toLowerCase()}${SHARE_SLOGAN.slice(1)}`
+        ].filter(Boolean).join('\n');
+      }
+
+      /* Перенос по словам с ограничением строк. Неразрывные пробелы не рвутся; слово длиннее строки
+         режется по буквам; лишнее заменяется многоточием. */
+      function wrapLines(ctx, value, maxWidth, maxLines) {
+        const fits = (line) => ctx.measureText(line).width <= maxWidth;
+        const words = typo(value).split(/[ \t\r\n]+/).filter(Boolean);
+        const lines = [];
+        let line = '';
+        for (const word of words) {
+          if (lines.length > maxLines) break;
+          let rest = [...word];
+          const joined = line ? `${line} ${word}` : word;
+          if (fits(joined)) { line = joined; continue; }
+          if (line) { lines.push(line); line = ''; }
+          while (rest.length && !fits(rest.join(''))) {
+            let cut = rest.length - 1;
+            while (cut > 1 && !fits(rest.slice(0, cut).join(''))) cut -= 1;
+            lines.push(rest.slice(0, cut).join(''));
+            rest = rest.slice(cut);
+            if (lines.length > maxLines) break;
+          }
+          line = rest.join('');
+        }
+        if (line) lines.push(line);
+        if (lines.length > maxLines) {
+          let last = [...lines[maxLines - 1]];
+          while (last.length > 1 && !fits(`${last.join('').replace(/[\s.,;:!?—–-]+$/u, '')}…`)) last.pop();
+          lines.length = maxLines;
+          lines[maxLines - 1] = `${last.join('').replace(/[\s.,;:!?—–-]+$/u, '')}…`;
+        }
+        return lines;
+      }
+
+      function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      /* Знаки достоверности — те же формы, что у значков m-* (поле 16×16). */
+      function drawMark(ctx, type, x, y, size) {
+        const k = size / 16;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(k, k);
+        ctx.lineWidth = 2;
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        if (type === 'verified') { ctx.arc(8, 8, 6.5, 0, Math.PI * 2); ctx.fill(); }
+        else if (type === 'early_warning') {
+          ctx.arc(8, 8, 5.5, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.arc(8, 8, 5.5, Math.PI / 2, Math.PI * 1.5); ctx.closePath(); ctx.fill();
+        } else if (type === 'forecast') { ctx.setLineDash([3.6, 2.42]); ctx.arc(8, 8, 5.75, 0, Math.PI * 2); ctx.stroke(); }
+        else if (type === 'platform_update') { roundRect(ctx, 2, 2, 12, 12, 2); ctx.fill(); }
+        else { ctx.moveTo(8, 1.9); ctx.lineTo(14.1, 8); ctx.lineTo(8, 14.1); ctx.lineTo(1.9, 8); ctx.closePath(); ctx.stroke(); }
+        ctx.restore();
+      }
+
+      function drawLogo(ctx, x, y, size, mono) {
+        ctx.fillStyle = cssVar('--accent');
+        roundRect(ctx, x, y, size, size, size * 0.29);
+        ctx.fill();
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255, 255, 255, .45)';
+        ctx.lineWidth = Math.max(2, size / 38);
+        ctx.setLineDash([size / 12, size / 14]);
+        ctx.beginPath();
+        ctx.arc(x + size / 2, y + size / 2, size / 2 - size * 0.105, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = '#F4F7F9';
+        ctx.font = `700 ${Math.round(size * 0.47)}px ${mono}`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('R', x + size / 2, y + size / 2 + size * 0.02);
+        ctx.textAlign = 'left';
+      }
+
+      function drawShareCard(event) {
+        const data = shareData(event);
+        const canvas = document.createElement('canvas');
+        canvas.width = SHARE_W;
+        canvas.height = SHARE_H;
+        const ctx = canvas.getContext('2d');
+        const font = getComputedStyle(document.body).fontFamily || 'sans-serif';
+        const mono = cssVar('--mono') || 'monospace';
+        const pad = 72;
+        const width = SHARE_W - pad * 2;
+        const primary = cssVar('--text-primary');
+        const secondary = cssVar('--text-secondary');
+        const lines = (list, x, top, lineHeight) => list.forEach((line, i) => ctx.fillText(line, x, top + lineHeight * i + lineHeight / 2));
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = cssVar('--bg-app');
+        ctx.fillRect(0, 0, SHARE_W, SHARE_H);
+
+        /* Шапка: знак, название, подпись */
+        drawLogo(ctx, pad, pad, 104, mono);
+        ctx.fillStyle = primary;
+        ctx.font = `700 44px ${font}`;
+        if ('letterSpacing' in ctx) ctx.letterSpacing = '2px';
+        ctx.fillText('RADAR', pad + 104 + 28, pad + 30);
+        if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+        ctx.fillStyle = secondary;
+        ctx.font = `400 30px ${font}`;
+        ctx.fillText(SHARE_SLOGAN, pad + 104 + 28, pad + 78);
+
+        /* Подвал: источник и дата, над ними линия */
+        ctx.font = `400 32px ${font}`;
+        const footText = [data.source ? `Источник: ${data.source}` : '', data.date].filter(Boolean).join(' · ');
+        const foot = footText ? wrapLines(ctx, footText, width, 2) : [];
+        const footTop = SHARE_H - pad - foot.length * 44;
+        const ruleY = foot.length ? footTop - 28 : SHARE_H - pad;
+        if (foot.length) {
+          ctx.fillStyle = cssVar('--border-strong');
+          ctx.fillRect(pad, ruleY, width, 2);
+          ctx.fillStyle = secondary;
+          lines(foot, pad, footTop, 44);
+        }
+
+        /* Бейджи: достоверность и статус, как в окне события */
+        let y = pad + 104 + 56;
+        let x = pad;
+        ctx.font = `600 32px ${font}`;
+        [[event.signal_type, SIGNAL_LABELS[event.signal_type], true], [statusKey(event), STATUS_LABELS[statusKey(event)], false]]
+          .filter(([key]) => key).forEach(([key, label, mark]) => {
+            const w = ctx.measureText(label).width + 44 + (mark ? 44 : 0);
+            if (x + w > pad + width) { x = pad; y += 76; }
+            ctx.fillStyle = cssVar(`--b-${BADGE_VARS[key]}-bg`);
+            roundRect(ctx, x, y, w, 60, 20);
+            ctx.fill();
+            ctx.fillStyle = cssVar(`--b-${BADGE_VARS[key]}`);
+            ctx.strokeStyle = ctx.fillStyle;
+            if (mark) drawMark(ctx, key, x + 22, y + 14, 32);
+            ctx.fillText(label, x + 22 + (mark ? 44 : 0), y + 31);
+            x += w + 16;
+          });
+        y += 60 + 40;
+
+        /* Заголовок: до 5 строк */
+        ctx.fillStyle = primary;
+        ctx.font = `700 60px ${font}`;
+        const title = wrapLines(ctx, data.title, width, 5);
+        lines(title, pad, y, 76);
+        y += title.length * 76 + 40;
+
+        /* «Что сделать»: блок как в окне события; строк столько, сколько помещается до подвала */
+        if (data.body) {
+          const inner = 36;
+          const room = ruleY - 40 - y - inner * 2 - 56;
+          const maxLines = Math.max(1, Math.min(9, Math.floor(room / 56)));
+          ctx.font = `400 40px ${font}`;
+          const body = wrapLines(ctx, data.body[1], width - inner * 2, maxLines);
+          const height = inner * 2 + 56 + body.length * 56;
+          ctx.fillStyle = cssVar('--bg-card');
+          roundRect(ctx, pad, y, width, height, 28);
+          ctx.fill();
+          ctx.strokeStyle = cssVar('--border-subtle');
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.fillStyle = cssVar('--accent');
+          ctx.font = `700 28px ${mono}`;
+          if ('letterSpacing' in ctx) ctx.letterSpacing = '1.7px';
+          ctx.fillText(data.body[0].toUpperCase(), pad + inner, y + inner + 18);
+          if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+          ctx.fillStyle = primary;
+          ctx.font = `400 40px ${font}`;
+          lines(body, pad + inner, y + inner + 56, 56);
+        }
+        return canvas;
+      }
+
+      /* Картинка события: одна сборка на событие, результат — PNG или null, если устройство не дало собрать. */
+      function prepareShare(event) {
+        if (shareJob && shareJob.id === event.event_id) return shareJob.promise;
+        const fonts = document.fonts && document.fonts.ready ? document.fonts.ready.catch(() => {}) : Promise.resolve();
+        const promise = fonts.then(() => new Promise((resolve) => {
+          try {
+            drawShareCard(event).toBlob((blob) => resolve(blob), 'image/png');
+          } catch {
+            resolve(null);
+          }
+        }));
+        shareJob = { id: event.event_id, promise };
+        return promise;
+      }
+
+      /* «Переслать»: системное окно «Поделиться» с картинкой; не берёт файл — текст и ссылка;
+         нет системного окна — лист с картинкой, «Скачать картинку» и «Скопировать текст».
+         Отмена пользователем — не ошибка: ничего не показываем. */
+      async function shareEvent(eventId) {
+        const event = EVENTS.find((item) => item.event_id === eventId);
+        if (!event || !event.primary) return;
+        const data = shareData(event);
+        const blob = await prepareShare(event);
+        if (typeof navigator.share === 'function') {
+          let payload = null;
+          if (blob && typeof navigator.canShare === 'function' && typeof File === 'function') {
+            try {
+              const file = new File([blob], SHARE_FILE, { type: 'image/png' });
+              if (navigator.canShare({ files: [file] })) payload = { files: [file], title: data.title, text: shareText(event) };
+            } catch { /* файл не принимается — пойдёт текст */ }
+          }
+          if (!payload) {
+            payload = data.url
+              ? { title: data.title, text: shareText(event, false), url: data.url }
+              : { title: data.title, text: shareText(event) };
+          }
+          try {
+            await navigator.share(payload);
+            return;
+          } catch (error) {
+            if (error && error.name === 'AbortError') return;
+          }
+        }
+        if (currentEvent !== eventId || (history.state && history.state.share)) return;
+        go({ ...currentView(), event: eventId, share: true });
+      }
+
+      function shareNote(message, ok) {
+        const note = $('shareNote');
+        note.innerHTML = message;
+        note.classList.toggle('ok', ok);
+        note.hidden = !message;
+        if (message) note.scrollIntoView({ block: 'nearest' });
+      }
+
+      function openShare(eventId) {
+        const event = EVENTS.find((item) => item.event_id === eventId);
+        const modal = $('shareModal');
+        if (!event || (modal.classList.contains('open') && sharedEvent === eventId)) return;
+        /* Safari не ставит фокус на нажатую кнопку, поэтому возвращаем его на «Переслать» по имени. */
+        shareOpener = $('sheet').querySelector('[data-share]');
+        sharedEvent = eventId;
+        const preview = $('sharePreview');
+        const download = $('shareDownload');
+        preview.removeAttribute('src');
+        preview.alt = typo(`Карточка для пересылки: ${shareData(event).title}`);
+        download.removeAttribute('href');
+        download.setAttribute('aria-disabled', 'true');
+        $('shareText').value = shareText(event);
+        $('shareText').hidden = true;
+        shareNote('', false);
+        prepareShare(event).then((blob) => {
+          if (sharedEvent !== eventId) return;
+          if (!blob) {
+            shareNote('Картинку собрать не&nbsp;удалось. Текст можно скопировать', false);
+            return;
+          }
+          if (shareUrl) URL.revokeObjectURL(shareUrl);
+          shareUrl = URL.createObjectURL(blob);
+          preview.src = shareUrl;
+          download.href = shareUrl;
+          download.removeAttribute('aria-disabled');
+        });
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        $('shareSheet').scrollTop = 0;
+        $('shareSheet').focus({ preventScroll: true });
+      }
+
+      function closeShare() {
+        const modal = $('shareModal');
+        if (!modal.classList.contains('open')) return;
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        sharedEvent = null;
+        /* Адрес картинки живёт ещё немного: скачивание могло только начаться. */
+        const stale = shareUrl;
+        shareUrl = '';
+        if (stale) setTimeout(() => URL.revokeObjectURL(stale), 30000);
+        if (shareOpener && shareOpener.isConnected) shareOpener.focus({ preventScroll: true });
+        shareOpener = null;
+      }
+
+      /* Копирование: буфер обмена; не дал — старый способ через выделение; не вышло и так —
+         честно говорим и показываем текст выделенным, чтобы скопировать вручную. */
+      async function copyShare() {
+        const area = $('shareText');
+        let copied = false;
+        try {
+          await navigator.clipboard.writeText(area.value);
+          copied = true;
+        } catch {
+          const wasHidden = area.hidden;
+          area.hidden = false;
+          area.select();
+          try { copied = document.execCommand('copy'); } catch { copied = false; }
+          area.hidden = wasHidden;
+          if (copied) $('shareCopy').focus({ preventScroll: true });
+        }
+        if (copied) {
+          shareNote('Текст скопирован', true);
+          return;
+        }
+        area.hidden = false;
+        area.focus({ preventScroll: true });
+        area.select();
+        shareNote('Скопировать не&nbsp;удалось. Текст ниже выделен&nbsp;— скопируй его вручную', false);
       }
 
       function isEventSaved(event) {
         return safeItems.some((item) => item.id === event.event_id || item.id === event.id);
       }
 
-      function saveEvent(eventId, topic) {
+      function saveEvent(eventId) {
         const event = EVENTS.find((item) => item.event_id === eventId);
-        if (!event) return;
-        const placement = primaryPlacement(event, topic);
-        if (!placement) return;
+        if (!event || !event.primary) return;
+        const placement = event.primary;
         if (isEventSaved(event)) {
-          toast('Уже в сейфе');
+          saveNote(safeVolatile ? SAVE_NOTE : 'Уже в&nbsp;сейфе', !safeVolatile);
           return;
         }
+        /* Сначала перечитать хранилище: в другой вкладке могли сохранить что-то ещё. */
+        const stored = loadSafe();
+        safeItems = stored.concat(safeItems.filter((item) => !stored.some((saved) => saved.id === item.id)));
         safeItems.unshift({
           id: event.event_id,
           title: event.title || '',
@@ -722,31 +1653,39 @@
           url: event.url || '',
           saved_at: new Date().toISOString()
         });
-        persistSafe();
+        const kept = persistSafe();
         updateSafeCount();
-        toast('Добавлено в сейф');
-        openEvent(eventId, topic);
+        /* Окно не перерисовывается: прокрутка и фокус остаются на месте, меняется только кнопка. */
+        const button = $('sheet').querySelector('[data-save]');
+        if (button) {
+          button.classList.remove('primary');
+          button.classList.add('saved');
+          button.innerHTML = saveLabel(true);
+        }
+        saveNote(kept ? 'Добавлено в&nbsp;сейф' : SAVE_NOTE, kept);
       }
 
       function renderSafe() {
         const container = $('safeList');
         updateSafeCount();
+        $('safeNote').hidden = !(safeVolatile && safeItems.length);
         if (!safeItems.length) {
-          container.innerHTML = '<div class="empty"><strong>Сейф пуст</strong>Карточки, которые ты сохранишь, появятся здесь.</div>';
+          container.innerHTML = '<div class="empty"><strong>Сейф пуст</strong>Карточки, которые ты&nbsp;сохранишь, появятся здесь.</div>';
           return;
         }
         container.innerHTML = safeItems.map((item) => `
           <div class="safe-item">
             <div class="body">
-              <h4>${escapeHtml(item.title)}</h4>
-              <p>${escapeHtml(item.marker || '')}</p>
+              <h4>${text(item.title || 'Без заголовка')}</h4>
+              <p>${text(item.marker || '')}</p>
+              ${safeUrl(item.url) ? `<p><a href="${escapeHtml(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer">Открыть источник</a></p>` : ''}
             </div>
-            <button type="button" onclick="removeSafe('${escapeHtml(item.id)}')">Удалить</button>
+            <button type="button" data-remove="${escapeHtml(item.id)}">Удалить</button>
           </div>`).join('');
       }
 
       function removeSafe(id) {
-        safeItems = safeItems.filter((item) => item.id !== id);
+        safeItems = safeItems.filter((item) => String(item.id) !== id);
         persistSafe();
         renderSafe();
         updateSafeCount();
@@ -762,33 +1701,134 @@
       }
 
       let toastTimer = null;
-      function toast(text) {
+      function toast(message) {
         const el = $('toast');
-        el.textContent = text;
+        el.textContent = message;
         el.classList.add('show');
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
       }
 
-      window.openTopic = openTopic;
-      window.openEvent = openEvent;
-      window.closeModal = closeModal;
-      window.saveEvent = saveEvent;
-      window.removeSafe = removeSafe;
+      /* Экраны и окно события живут в истории браузера: системная «Назад» закрывает
+         окно или тему, а не всё приложение. */
+      function show(state) {
+        const view = state || { screen: 'dashboard' };
+        if (view.screen === 'topic' && topicMeta(view.topic)) {
+          if (currentTopic !== view.topic || !$('screen-topic').classList.contains('active')) openTopic(view.topic);
+        } else {
+          const name = view.screen === 'safe' ? 'safe' : 'dashboard';
+          currentTopic = null;
+          if (!$('screen-' + name).classList.contains('active')) showScreen(name);
+        }
+        /* Открытое окно того же события не перерисовывается: фокус и прокрутка остаются на месте. */
+        if (!view.event) closeModal();
+        else if (currentEvent !== view.event || !$('modal').classList.contains('open')) openEvent(view.event);
+        if (view.event && view.share && currentEvent === view.event) openShare(view.event); else closeShare();
+      }
 
-      $('homeBtn').addEventListener('click', () => showScreen('dashboard'));
-      $('safeBtn').addEventListener('click', () => { renderSafe(); showScreen('safe'); });
-      $('topicBack').addEventListener('click', () => showScreen('dashboard'));
-      $('safeBack').addEventListener('click', () => showScreen('dashboard'));
-      $('clearSafe').addEventListener('click', clearSafe);
-      $('modal').addEventListener('click', (event) => {
-        if (event.target === $('modal')) closeModal();
+      function go(state) {
+        history.pushState({ ...state, inApp: true }, '');
+        show(state);
+      }
+
+      function goBack() {
+        if (history.state && history.state.inApp) history.back();
+        else { history.replaceState(null, ''); show(null); }
+      }
+
+      function currentView() {
+        if ($('screen-topic').classList.contains('active') && currentTopic) return { screen: 'topic', topic: currentTopic };
+        return { screen: $('screen-safe').classList.contains('active') ? 'safe' : 'dashboard' };
+      }
+
+      window.addEventListener('popstate', (event) => show(event.state));
+
+      /* Одно делегирование на все нажатия: плитки, пункты Пульса, карточки, кнопки окна и сейфа. */
+      document.addEventListener('click', (event) => {
+        const target = event.target.closest('[data-close], [data-save], [data-share], [data-copy], [data-remove], [data-topic-open], [data-event]');
+        if (!target) return;
+        if (target.hasAttribute('data-close')) goBack();
+        else if (target.hasAttribute('data-save')) saveEvent(target.dataset.save);
+        else if (target.hasAttribute('data-share')) shareEvent(target.dataset.share);
+        else if (target.hasAttribute('data-copy')) copyShare();
+        else if (target.hasAttribute('data-remove')) removeSafe(target.dataset.remove);
+        else if (target.dataset.topicOpen) go({ screen: 'topic', topic: target.dataset.topicOpen });
+        else if (target.hasAttribute('data-event')) go({ ...currentView(), event: target.dataset.event });
       });
       document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') closeModal();
+        if (!$('modal').classList.contains('open')) {
+          if ((event.key === 'Enter' || event.key === ' ') && event.target.matches && event.target.matches('.card-item')) {
+            event.preventDefault();
+            go({ ...currentView(), event: event.target.dataset.event });
+          }
+          return;
+        }
+        if (event.key === 'Escape') goBack();
+        /* Пока окно открыто, Tab ходит только по нему; лист «Переслать» лежит поверх окна события. */
+        if (event.key === 'Tab') {
+          const dialog = $('shareModal').classList.contains('open') ? $('shareSheet') : $('sheet');
+          const stops = [...dialog.querySelectorAll('button, a[href], textarea:not([hidden])')];
+          const edge = event.shiftKey ? stops[0] : stops[stops.length - 1];
+          if (!stops.length || !dialog.contains(document.activeElement)
+            || document.activeElement === edge || document.activeElement === dialog) {
+            event.preventDefault();
+            if (stops.length) (event.shiftKey ? stops[stops.length - 1] : stops[0]).focus();
+          }
+        }
+      });
+      $('homeBtn').addEventListener('click', () => {
+        const state = history.state;
+        if (state && state.inApp && (state.screen !== 'dashboard' || state.event)) go({ screen: 'dashboard' });
+      });
+      $('safeBtn').addEventListener('click', () => { if (!$('screen-safe').classList.contains('active')) go({ screen: 'safe' }); });
+      $('topicBack').addEventListener('click', goBack);
+      $('safeBack').addEventListener('click', goBack);
+      $('clearSafe').addEventListener('click', clearSafe);
+      $('modal').addEventListener('click', (event) => {
+        if (event.target === $('modal')) goBack();
+      });
+      $('shareModal').addEventListener('click', (event) => {
+        if (event.target === $('shareModal')) goBack();
+      });
+      /* Приложение с домашнего экрана не перезагружается, а просыпается: без этого утром
+         видна вчерашняя лента. */
+      let refreshing = false;
+      function refreshFeed() {
+        if (refreshing || document.visibilityState !== 'visible') return;
+        if (feedState() === 'ok' && Date.now() - loadedAt < REFRESH_AFTER_MS) return;
+        refreshing = true;
+        const before = DATA.generated_at;
+        const script = document.createElement('script');
+        script.src = './cards.js';
+        const done = () => { refreshing = false; script.remove(); };
+        const redraw = () => {
+          if ($('screen-dashboard').classList.contains('active')) renderDashboard();
+          else if (currentTopic && !$('modal').classList.contains('open')) openTopic(currentTopic);
+        };
+        script.onload = () => {
+          done();
+          readFeed();
+          redraw();
+          if (DATA.generated_at !== before) toast('Лента обновлена');
+        };
+        script.onerror = () => { done(); redraw(); };
+        /* reload обновляет и кэш браузера: иначе скрипт вернулся бы прежним ещё 10 минут. */
+        fetch('./cards.js', { cache: 'reload' })
+          .then((response) => { if (response.ok) document.head.append(script); else script.onerror(); })
+          .catch(() => script.onerror());
+      }
+      document.addEventListener('visibilitychange', refreshFeed);
+      window.addEventListener('online', refreshFeed);
+      /* Сейф изменили в другой вкладке. */
+      window.addEventListener('storage', (event) => {
+        if (event.key !== SAFE_KEY) return;
+        safeItems = loadSafe();
+        renderSafe();
       });
 
-      renderTiles();
+      readFeed();
+      history.replaceState(null, '');
+      renderDashboard();
       renderSafe();
       updateSafeCount();
 
