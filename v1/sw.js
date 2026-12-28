@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'radar-v1-shell-17';
+const CACHE_VERSION = 'radar-v1-shell-18';
 const SHELL = ['./index.html', './manifest.json', './cards.js'];
 const ICONS = ['./icon-192.png', './icon-512.png'];
 const NETWORK_TIMEOUT_MS = 4000;

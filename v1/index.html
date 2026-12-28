@@ -616,7 +616,8 @@
         duma_news: 'Госдума',
         eurostat_news: 'Евростат',
         bulgaria_parliament_laws: 'Парламент Болгарии (законы)',
-        bulgaria_parliament_bills: 'Парламент Болгарии (законопроекты)'
+        bulgaria_parliament_bills: 'Парламент Болгарии (законопроекты)',
+        bginfo_bg: 'BGINFO'
       };
       /* Слот 1 — достоверность: всегда ровно один бейдж. */
       const SIGNAL_LABELS = {
@@ -714,7 +715,8 @@
         const event = { ...raw };
         event.event_id = String(event.event_id || event.id || '');
         event.keep = event.keep !== false;
-        event.signal_type = SIGNAL_LABELS[event.signal_type] ? event.signal_type : 'verified';
+        /* Неизвестный или пустой тип сигнала — без бейджа достоверности: молча «Проверено» он не становится. */
+        event.signal_type = SIGNAL_LABELS[event.signal_type] ? event.signal_type : '';
         if (FORECAST_SOURCE.test(String(event.source_id || ''))) event.signal_type = 'forecast';
         event.change_type = event.change_type || 'new';
         if (!Array.isArray(event.placements)) {
@@ -902,6 +904,7 @@
       }
 
       function signalBadge(event) {
+        if (!SIGNAL_LABELS[event.signal_type]) return '';
         return `<span class="badge ${event.signal_type}">${icon(event.signal_type, 'm')}${escapeHtml(SIGNAL_LABELS[event.signal_type])}</span>`;
       }
 
@@ -914,13 +917,19 @@
         return `<div class="badges">${signalBadge(event)}${statusBadge(event)}</div>`;
       }
 
+      /* Событие без типа сигнала — в конце группы, после прогнозов. */
+      function signalRank(event) {
+        const index = SIGNAL_ORDER.indexOf(event.signal_type);
+        return index === -1 ? SIGNAL_ORDER.length : index;
+      }
+
       function sortEvents(list) {
         return list.slice().sort((a, b) => {
           const aRed = severityOf(a) === 'red' ? 0 : 1;
           const bRed = severityOf(b) === 'red' ? 0 : 1;
           if (aRed !== bRed) return aRed - bRed;
-          const aSignal = SIGNAL_ORDER.indexOf(a.signal_type);
-          const bSignal = SIGNAL_ORDER.indexOf(b.signal_type);
+          const aSignal = signalRank(a);
+          const bSignal = signalRank(b);
           if (aSignal !== bSignal) return aSignal - bSignal;
           return eventTimestamp(b) - eventTimestamp(a);
         });
@@ -1196,6 +1205,8 @@
           ['Уверенность', CONFIDENCE_LABELS[event.confidence]],
           ['Впервые в\u00A0RADAR', event.first_seen ? formatDate(event.first_seen) : ''],
           ['Источник', sourceLabel(event)],
+          /* Сигнал СМИ — не первоисточник: говорим об этом прямо в подробностях. */
+          ['Статус источника', event.signal_type === 'media_signal' ? 'Независимая редакция. Проверьте в\u00A0первоисточнике' : ''],
           ['Опубликовано', formatDate(event.source_published_at)]
         ].filter(([, value]) => value);
         const details = `
