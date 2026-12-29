@@ -33,6 +33,8 @@
       --red-text: #8F1D14;
       /* «Важно»: янтарный заголовок группы и полоса, не бейдж */
       --yellow: #8A5300;
+      /* Янтарный текст на фоне карточки: 4,9 : 1 (у --yellow там меньше 4) */
+      --yellow-text: #6F4200;
       --yellow-bg: rgba(138, 83, 0, .14);
       --yellow-border: rgba(138, 83, 0, .45);
       --green: #146C43;
@@ -46,7 +48,7 @@
       --b-media-bg: #E2E8F0; --b-media: #475569;
       /* Слот 2 — статус: фон / текст */
       --b-urgent-bg: #FEE4E2; --b-urgent: #B42318;
-      --b-repeat-bg: #E5E7EB; --b-repeat: #1F2937;
+      --b-new-bg: #E5E7EB; --b-new: #1F2937;
       --b-update-bg: #DBEAFE; --b-update: #1D4ED8;
       --b-removal-bg: #FDE8E8; --b-removal: #9B1C1C;
       --b-operational-bg: #F1F5F9; --b-operational: #475569;
@@ -92,7 +94,7 @@
       border-radius: 5px; color: var(--accent); background: var(--accent-bg);
     }
     .v1 > span { display: block; text-box: trim-both cap alphabetic; }
-    /* Слоган: на телефоне уже 360 px — короткий вариант, полный рядом с кнопкой «Сейф» не помещается */
+    /* Слоган: на телефоне уже 390 px — короткий вариант, полный рядом с кнопками не помещается */
     .brand-sub { font-size: 11px; color: var(--text-secondary); white-space: nowrap; }
     .brand-sub .sub-short { display: none; }
     .pill {
@@ -100,6 +102,25 @@
       border-radius: 10px; padding: 8px 10px; font-size: 11px; font-weight: 700; cursor: pointer; flex-shrink: 0;
     }
     .pill:hover { border-color: var(--accent); background: var(--bg-card-hover); }
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    /* Зона нажатия 40 px, видимая кнопка 34 px — как у «Назад» */
+    .gear {
+      position: relative; min-width: 40px; height: 40px; margin: -3px; border: none; background: none; border-radius: 12px; color: var(--text-primary);
+      font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .gear::before { content: ""; position: absolute; inset: 3px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--bg-card); }
+    .gear:hover::before { border-color: var(--accent); background: var(--bg-card-hover); }
+    .gear .icon, .gear span { position: relative; }
+    .gear span { display: none; font-size: 11px; font-weight: 700; }
+    /* RU (EN): работает только RU. Видимая высота 22 px, зона нажатия 40 px */
+    .lang { display: inline-flex; margin-block: -4px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--bg-card); }
+    .lang button {
+      position: relative; height: 20px; padding: 0 6px; border: none; border-radius: 7px; background: none; color: var(--text-secondary);
+      font-size: 11px; line-height: 20px; font-weight: 700; cursor: pointer;
+    }
+    .lang button::before { content: ""; position: absolute; inset: -10px 0; }
+    .lang button[aria-pressed="true"] { background: var(--accent); color: #F4F7F9; }
+    .last-check .lang { margin-left: auto; }
     .screen {
       position: relative; z-index: 1; flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden;
       padding: 12px 14px calc(24px + env(safe-area-inset-bottom)); display: none; flex-direction: column;
@@ -115,6 +136,8 @@
       margin-bottom: 16px; font-size: 13px; line-height: 18px;
     }
     .feed-alert[hidden] { display: none; }
+    /* Проверка прошла, нового нет: спокойный тон, это не сбой */
+    .feed-alert.calm { background: var(--bg-card); border-color: var(--border-subtle); }
     .feed-alert strong { display: block; margin-bottom: 2px; }
     button:focus-visible, a:focus-visible, [role="button"]:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
     .sheet:focus { outline: none; }
@@ -132,7 +155,7 @@
     .badge.platform_update { background: var(--b-platform-bg); color: var(--b-platform); }
     .badge.media_signal { background: var(--b-media-bg); color: var(--b-media); }
     .badge.urgent { background: var(--b-urgent-bg); color: var(--b-urgent); }
-    .badge.repeat { background: var(--b-repeat-bg); color: var(--b-repeat); }
+    .badge.new { background: var(--b-new-bg); color: var(--b-new); }
     .badge.update { background: var(--b-update-bg); color: var(--b-update); }
     .badge.removal { background: var(--b-removal-bg); color: var(--b-removal); }
     .badge.operational { background: var(--b-operational-bg); color: var(--b-operational); }
@@ -177,13 +200,13 @@
     .pulse-empty { font-size: 12px; line-height: 16px; color: var(--text-secondary); }
     .pulse-empty strong { display: block; font-size: 13px; line-height: 18px; color: var(--text-primary); margin-bottom: 2px; }
 
-    /* Темы: на телефоне список, с 768 — 2 колонки, с 1024 — 3×3.
-       Нижний ряд (#extras: «Прогнозы», «Дайджест», «Общее») стоит по той же сетке: 1, 2 и 3 колонки. */
+    /* Темы — 3×3 на любой ширине. На телефоне плитка квадратная: значок, короткое название, статус;
+       подпись и дата появляются с 768 px. Нижний ряд (#extras) стоит по той же сетке. */
     .section-label { font-size: 16px; line-height: 20px; font-weight: 700; color: var(--text-primary); margin: 0 0 8px; }
-    .tiles-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-bottom: 16px; }
+    .tiles-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
     .tile {
-      display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; grid-template-areas: "icon title status" "icon sub date";
-      column-gap: 10px; row-gap: 2px; align-items: center; width: 100%; min-height: 56px; padding: 10px 11px; text-align: left;
+      display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "icon" "title" "status"; grid-template-rows: 1fr auto auto;
+      row-gap: 2px; align-items: start; width: 100%; min-width: 0; aspect-ratio: 1; padding: 10px; text-align: left;
       background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius); color: var(--text-primary);
       cursor: pointer; transition: .15s; box-shadow: 0 2px 8px rgba(24, 32, 38, .06);
     }
@@ -201,13 +224,32 @@
       font-size: 18px; color: var(--accent);
     }
     @media (max-width: 767px) {
-      .tile.no-date .tile-sub { grid-column: 2 / -1; }
-      .tile.no-sub { grid-template-areas: "icon title status"; }
-      .tile.no-sub .tile-status { align-self: center; }
+      .brand { gap: 8px; }
+      .pill { padding-inline: 8px; }
+      .tile .tile-sub, .tile .tile-date, .tile-status .of { display: none; }
+      /* Плотнее над темами: в тихий день все девять плиток видны без прокрутки */
+      #screen-dashboard { padding-top: 10px; }
+      #screen-dashboard .last-check { margin-bottom: 8px; }
+      #screen-dashboard .feed-alert { padding-block: 8px; margin-bottom: 12px; }
+      #screen-dashboard .pulse { padding-block: 10px; margin-bottom: 12px; }
+      /* Пульс на телефоне — две колонки (решение владельца от 29.12.2026): все 5 сигналов на месте, полоса
+         вдвое ниже. Слово достоверности остаётся для диктора, на экране — её знак; нечётный последний — во всю ширину. */
+      .pulse-head { margin-bottom: 6px; }
+      .pulse-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+      .pulse-item { gap: 2px; padding: 6px 8px; }
+      .pulse-item.red { padding-left: 5px; }
+      .pulse-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+      .pulse-title { -webkit-line-clamp: 4; line-height: 17px; }
+      /* Знак достоверности стоит вплотную к следующему пункту, без «·» между ними. */
+      .pulse-meta .dots-row > span:nth-child(2) { padding-left: 6px; }
+      .pulse-meta .dots-row > span:nth-child(2)::before { content: none; }
+      .pulse-meta .mark-label {
+        position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+      }
     }
     .tile.stub .tile-sub { -webkit-line-clamp: 2; }
     .tile.stub .totem { background: transparent; border-style: dashed; border-color: var(--border-strong); color: var(--text-secondary); }
-    .tile-title { grid-area: title; font-size: 14px; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
+    .tile-title { grid-area: title; font-size: 14px; font-weight: 700; line-height: 18px; }
     .tile-sub {
       grid-area: sub; font-size: 11px; color: var(--text-secondary); line-height: 1.3; display: -webkit-box;
       -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere;
@@ -223,7 +265,7 @@
     .lamp.green { background: var(--green); }
     .lamp.none { background: transparent; border-color: var(--text-secondary); }
     .shield {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid var(--border-subtle);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 12px; border-top: 1px solid var(--border-subtle);
       padding-top: 8px; font-family: var(--mono); font-size: 11px; color: var(--text-secondary);
     }
     .shield strong { color: var(--green); }
@@ -253,17 +295,102 @@
     .group-head.plain { color: var(--text-secondary); }
     .group-head span { color: var(--text-secondary); font-weight: 600; }
     .card-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-bottom: 14px; }
-    .card-item {
-      background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 12px;
-      cursor: pointer; transition: .15s; min-width: 0;
+    /* Карточка: снизу подложка с подписью решения, сверху — лицо, которое едет за пальцем.
+       pan-y: вертикальную прокрутку ведёт браузер, скрипту достаётся только движение вбок. */
+    .card-box { position: relative; min-width: 0; border-radius: 14px; overflow: hidden; }
+    .card-box[data-swipe] { touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; }
+    .card-face {
+      position: relative; height: 100%; display: flex; flex-direction: column; background: var(--bg-card);
+      border: 1px solid var(--border-subtle); border-radius: 14px; transition: background .15s, border-color .15s;
     }
-    .card-item:hover { background: var(--bg-card-hover); border-color: var(--border-strong); }
-    .card-item.red { border-left: 4px solid var(--red); padding-left: 9px; }
-    .card-item.yellow { border-left: 4px solid var(--yellow); padding-left: 9px; }
-    .card-item.plain { border-left: 1px solid var(--border-subtle); padding-left: 12px; }
+    .card-face:hover { background: var(--bg-card-hover); border-color: var(--border-strong); }
+    .card-face.red { border-left: 4px solid var(--red); }
+    .card-face.yellow { border-left: 4px solid var(--yellow); }
+    .card-face.red .card-item, .card-face.yellow .card-item { padding-left: 9px; }
+    .card-face.red .card-actions, .card-face.yellow .card-actions { padding-left: 9px; }
+    .card-item { flex: 1; min-width: 0; padding: 12px; cursor: pointer; border-radius: 13px; }
+    .card-item:focus-visible { outline-offset: -3px; }
+    .card-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0 12px 12px; }
+    .card-actions .wide { grid-column: 1 / -1; }
+    .btn .icon.good { color: var(--green); }
+    .swipe-side {
+      position: absolute; inset: 0; display: flex; align-items: center; gap: 6px; padding: 0 16px; border-radius: 14px;
+      font-size: 14px; font-weight: 700; visibility: hidden;
+    }
+    .swipe-side .icon { width: 18px; height: 18px; }
+    .swipe-side.accepted { background: var(--b-verified-bg); color: var(--b-verified); }
+    .swipe-side.noise { justify-content: flex-end; background: var(--b-new-bg); color: var(--b-new); }
+    .card-box.to-accepted .swipe-side.accepted, .card-box.to-noise .swipe-side.noise { visibility: visible; }
+    /* Дальше порога подпись становится крупнее: отпустишь — решение принято */
+    .swipe-side span { transition: transform .12s ease-out; }
+    .card-box.ready .swipe-side span { transform: scale(1.12); }
+    .card-box.settle .card-face { transition: transform .2s ease-out; }
+    .card-box.leave { transition: height .16s ease-out; }
+    .decide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+    .decide .wide { grid-column: 1 / -1; }
+    .decide + .actions { margin-top: 8px; }
+    .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+    .day-label { font-size: 13px; line-height: 18px; font-weight: 700; color: var(--text-secondary); margin: 4px 0 6px; }
+    .screen-note { font-size: 12px; line-height: 16px; color: var(--text-secondary); margin-bottom: 10px; }
+    .journal-link { margin-bottom: 14px; }
+    /* Настройки: группы строк; «Скоро» — честная пометка, строка не нажимается */
+    .set-title { font-size: 16px; line-height: 20px; font-weight: 700; margin: 6px 0 8px; }
+    .set-group { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 14px; margin-bottom: 14px; overflow: hidden; }
+    .set-row {
+      display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 8px 12px;
+      text-align: left; background: none; border: none; border-radius: 0; color: var(--text-primary);
+    }
+    .set-row + .set-row { border-top: 1px solid var(--border-subtle); }
+    button.set-row, a.set-row { cursor: pointer; }
+    a.set-row { text-decoration: none; }
+    button.set-row:hover, a.set-row:hover { background: var(--bg-card-hover); }
+    .set-row:focus-visible { outline-offset: -3px; border-radius: 14px; }
+    .set-row > .icon { width: 20px; height: 20px; color: var(--accent); }
+    .set-row > .icon:last-child { width: 14px; height: 14px; }
+    .set-name { display: block; font-size: 14px; line-height: 18px; font-weight: 700; overflow-wrap: anywhere; }
+    .set-note { display: block; font-size: 12px; line-height: 16px; color: var(--text-secondary); overflow-wrap: anywhere; }
+    .soon { padding: 2px 8px; border-radius: 8px; border: 1px dashed var(--border-strong); font-size: 11px; line-height: 16px; font-weight: 700; color: var(--text-secondary); white-space: nowrap; }
+    .switch { width: 44px; height: 26px; padding: 2px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg-app); }
+    .switch::before { content: ""; display: block; width: 20px; height: 20px; border-radius: 50%; background: var(--border-strong); transition: transform .15s ease-out; }
+    [aria-checked="true"] .switch { background: var(--accent); border-color: var(--accent); }
+    [aria-checked="true"] .switch::before { background: #F4F7F9; transform: translateX(18px); }
+    .form { display: grid; gap: 10px; padding: 12px; }
+    .form label { display: grid; gap: 4px; font-size: 12px; line-height: 16px; font-weight: 700; color: var(--text-secondary); }
+    /* 16 px: с мельчайшим кеглем Safari увеличивает страницу при вводе */
+    .form input, .form select {
+      width: 100%; min-width: 0; height: 44px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--bg-app);
+      color: var(--text-primary); font-family: var(--font); font-size: 16px;
+    }
+    .form input:focus-visible, .form select:focus-visible { outline: 3px solid var(--accent); outline-offset: 0; }
+    .form .save-note { margin: 0; }
+    .due { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 56px; padding: 8px 4px 8px 12px; }
+    .due + .due { border-top: 1px solid var(--border-subtle); }
+    .due .late { color: var(--red-text); font-weight: 700; }
+    .due .near { color: var(--yellow-text); font-weight: 700; }
+    .due button { min-height: 40px; padding: 0 8px; border: none; background: none; border-radius: 8px; color: var(--red-text); font-size: 11px; font-weight: 700; cursor: pointer; }
+    .plain-text { padding: 10px 12px; font-size: 13px; line-height: 18px; overflow-wrap: anywhere; }
+    .plain-text + .plain-text, .plain-text + .set-row { border-top: 1px solid var(--border-subtle); }
+    .plain-text ul { list-style: none; display: grid; gap: 2px; margin-top: 4px; color: var(--text-secondary); }
+    .plain-text .head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .screen-set .empty { margin-bottom: 14px; }
+    .screen-set .btn.danger { width: 100%; margin-bottom: 8px; }
+    .btn.danger { color: var(--red-text); border-color: var(--red-border); }
+    .btn.danger .icon { color: var(--red); }
     .card-title { font-size: 14px; font-weight: 700; line-height: 1.28; margin-bottom: 4px; overflow-wrap: anywhere; }
+    .status-line { margin-top: 6px; font-size: 12px; line-height: 16px; color: var(--text-secondary); }
+    .sheet .status-line { margin: -2px 0 10px; }
     .card-what { font-size: 12px; color: var(--text-secondary); line-height: 1.38; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
-    .card-date { font-size: 11px; color: var(--text-secondary); margin-top: 6px; line-height: 1.35; overflow-wrap: anywhere; }
+    /* «Было → Стало»: только когда в данных есть оба значения */
+    .card-change { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; margin-bottom: 4px; font-size: 13px; line-height: 18px; color: var(--text-secondary); }
+    .card-change strong { color: var(--text-primary); }
+    .card-change .icon { width: 10px; height: 10px; }
+    .sheet-text { font-size: 13px; line-height: 18px; }
+    .past-note { margin-bottom: 8px; font-size: 12px; line-height: 16px; color: var(--text-secondary); }
+    .change { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-bottom: 7px; }
+    .change.long { grid-template-columns: minmax(0, 1fr); }
+    .change .block { margin-bottom: 0; }
+    .change .now { font-weight: 700; }
+    .change.long .now { font-weight: 400; }
     .also-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin-bottom: 14px; }
     .also-item {
       display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 44px; padding: 8px 10px;
@@ -279,6 +406,7 @@
       text-align: center; color: var(--text-secondary); font-size: 13px;
     }
     .empty strong { display: block; color: var(--text-primary); margin-bottom: 5px; font-size: 13px; }
+    .empty .btn { display: inline-flex; margin-top: 12px; padding-inline: 14px; }
     .empty + .group-head { margin-top: 14px; }
     .text-btn {
       background: none; border: none; color: var(--accent); font-size: 11px; font-weight: 700; cursor: pointer;
@@ -307,10 +435,6 @@
     .block-label { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); font-weight: 700; margin-bottom: 2px; }
     .block-text { font-size: 13px; line-height: 1.38; white-space: pre-line; overflow-wrap: anywhere; }
     .quote { border-left: 3px solid var(--accent); padding-left: 9px; font-size: 12px; color: var(--text-secondary); font-style: italic; }
-    /* Подвал окна события: всё, что убрано с карточки */
-    .details { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3px 12px; font-size: 12px; line-height: 1.38; }
-    .details dt { color: var(--text-secondary); }
-    .details dd { overflow-wrap: anywhere; }
     /* Действия окна: «Открыть источник» и «В сейф» рядом, «Переслать» — отдельной строкой на всю ширину.
        На узком телефоне (до 374 px) кнопки стоят столбиком: две в ряд там переносят подпись. */
     .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
@@ -333,14 +457,15 @@
     .btn[aria-disabled="true"] { opacity: .55; pointer-events: none; }
     /* Лист «Переслать»: поверх окна события */
     #shareModal { z-index: 95; }
+    #shareSheet .btn { padding-inline: 6px; }
     .share-preview {
       display: block; width: 100%; max-width: 240px; height: auto; aspect-ratio: 4 / 5; margin: 0 auto; border-radius: 12px;
       border: 1px solid var(--border-strong); background: var(--bg-card);
     }
     .share-text {
-      display: block; width: 100%; min-height: 112px; margin-top: 8px; padding: 9px 10px; border-radius: 10px;
+      display: block; width: 100%; min-height: 64px; margin-top: 8px; padding: 9px 10px; border-radius: 10px;
       border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text-primary);
-      font-family: var(--font); font-size: 12px; line-height: 1.38; resize: vertical;
+      font-family: var(--font); font-size: 12px; line-height: 1.38; resize: vertical; overflow-wrap: anywhere;
     }
     .share-text[hidden] { display: none; }
     .safe-item { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 10px; display: flex; gap: 8px; align-items: flex-start; margin-bottom: 8px; }
@@ -369,23 +494,42 @@
       opacity: 0; pointer-events: none; transition: .2s; z-index: 120; width: max-content; max-width: calc(100% - 28px); text-align: center;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    /* С кнопкой «Отменить» подсказка нажимается и живёт дольше */
+    .toast.action { display: flex; align-items: center; gap: 4px; padding: 0 4px 0 14px; text-align: left; }
+    .toast.action.show { pointer-events: auto; }
+    .toast button { min-height: 44px; padding: 0 10px; border: none; background: none; color: inherit; font-size: 12px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; border-radius: 8px; }
+    .toast button:focus-visible { outline-color: var(--bg-app); outline-offset: -4px; }
+    @media (prefers-reduced-motion: reduce) {
+      .card-box.settle .card-face, .card-box.leave, .swipe-side span, .switch::before, .toast { transition: none; }
+    }
     @media (max-width: 374px) {
       .actions { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 380px) {
+      .tile { padding: 8px; }
       .tile-title { font-size: 13px; }
     }
-    @media (max-width: 359px) {
+    /* Полный слоган рядом с «Сейфом» и «Настройками» помещается с 390 px */
+    @media (max-width: 389px) {
       .brand-sub .sub-full { display: none; }
       .brand-sub .sub-short { display: inline; }
+    }
+    @media (max-width: 359px) {
+      .tiles-grid { gap: 6px; }
+      .tile { padding: 7px 6px; }
+      .tile-title { font-size: 12px; letter-spacing: -.01em; }
+      .tile-status { gap: 4px; }
     }
     @media (min-width: 768px) {
       .app-shell { max-width: 1200px; }
       .topbar { padding-inline: 24px; }
+      .gear { padding: 0 14px; }
+      .gear span { display: block; }
       .screen { padding: 16px 24px calc(24px + env(safe-area-inset-bottom)); }
       .pulse-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-      .tiles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .tiles-grid { gap: 12px; }
       .tile {
+        aspect-ratio: auto; column-gap: 10px;
         grid-template-columns: 32px minmax(0, 1fr); grid-template-areas: "icon status" "title title" "sub sub" "date date";
         grid-template-rows: auto auto 1fr auto; row-gap: 6px; align-items: start; min-height: 122px; padding: 12px;
       }
@@ -397,11 +541,11 @@
       .modal { align-items: center; padding: 24px; }
       .sheet { max-width: 560px; }
       .share-preview { max-width: 300px; }
-      #safeList, #safeNote, #screen-safe .stack-header { max-width: 560px; }
+      #safeList, #safeNote, #screen-safe .stack-header, #screen-journal > *, .screen-set > * { width: 100%; max-width: 560px; }
+      #journalList .card-list { grid-template-columns: minmax(0, 1fr); }
     }
     @media (min-width: 1024px) {
       .pulse-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .tiles-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
   </style>
 </head>
@@ -451,6 +595,20 @@
     <symbol id="i-share" viewBox="0 0 24 24"><path d="M21.0005 14V21H3.00049V14H5.30049V18.75H18.7005V14H21.0005ZM5.65049 8.85L12.0005 2.5L18.3505 8.85L16.7255 10.475L13.1505 6.725V15.325H10.8505V6.725L7.27549 10.475L5.65049 8.85Z" fill="currentColor"/></symbol>
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M3.00049 18.525H21.0005V21H3.00049V18.525ZM6.12549 6.975L10.7505 12.025V2H13.2505V12.025L17.8755 6.975L19.6255 8.725L12.0005 16.325L4.37549 8.725L6.12549 6.975Z" fill="currentColor"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><path d="M10.25 5.375V13.8H18.575V5.375H10.25ZM7.825 3H21V16.175H7.825V3ZM5.4 18.65H16.175V21H3V7.825H5.4V18.65Z" fill="currentColor"/></symbol>
+    <symbol id="i-journal" viewBox="0 0 24 24"><path d="M8.725 3.325L10.425 5L5.35 10.075L1.75 6.5L3.45 4.825L5.325 6.825ZM8.725 13.3L10.425 14.975L5.35 20.05L1.75 16.475L3.45 14.8L5.325 16.8ZM22 18.267L12.333 18.267L12.333 15.867L22 15.867ZM12.333 8.133L12.333 5.733L22 5.733L22 8.133Z" fill="currentColor"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8.12529 1.5249L9.92529 3.3249L6.10029 6.6999H14.3753C18.3753 6.6999 21.5003 9.8749 21.5003 13.9249C21.5003 17.8999 18.3753 20.9999 14.3753 20.9999H12.0003V18.4499H14.3753C16.9503 18.4499 18.9503 16.4749 18.9503 13.9249C18.9503 11.2999 16.9503 9.2499 14.3753 9.2499H6.10029L9.92529 12.6249L8.12529 14.4249L1.67529 7.9749L8.12529 1.5249Z" fill="currentColor"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M8.60059 19.75C8.52559 18.925 7.77559 18.45 7.00059 18.8L4.47559 19.925L1.35059 14.575L3.60059 12.95C4.32559 12.425 4.32559 11.575 3.60059 11.05L1.35059 9.425L4.47559 4.075L7.00059 5.2C7.77559 5.55 8.52559 5.075 8.60059 4.25L8.90059 1.5H15.1006L15.4006 4.25C15.4756 5.075 16.2256 5.55 17.0006 5.2L19.5256 4.075L22.6506 9.425L20.4006 11.05C19.6756 11.575 19.6756 12.425 20.4006 12.95L22.6506 14.575L19.5256 19.925L17.0006 18.8C16.2256 18.45 15.4756 18.925 15.4006 19.75L15.1006 22.5H8.90059L8.60059 19.75ZM11.0506 20.15H12.9506L13.0256 19.375C13.3756 16.95 15.5756 15.675 17.8756 16.6L18.5256 16.9L19.5006 15.225L18.8756 14.775C16.9006 13.275 16.9006 10.725 18.8756 9.225L19.5006 8.775L18.5256 7.1L17.8756 7.4C15.5756 8.325 13.3756 7.05 13.0256 4.625L12.9506 3.85H11.0506L10.9756 4.625C10.6256 7.05 8.42559 8.325 6.12559 7.4L5.47559 7.1L4.50059 8.775L5.12559 9.225C7.10059 10.725 7.10059 13.275 5.12559 14.775L4.50059 15.225L5.47559 16.9L6.12559 16.6C8.42559 15.675 10.6256 16.95 10.9756 19.375L11.0506 20.15ZM12.0006 15.475C10.0256 15.475 8.50059 13.95 8.50059 12C8.50059 10.05 10.0256 8.525 12.0006 8.525C13.9756 8.525 15.5006 10.05 15.5006 12C15.5006 13.95 13.9756 15.475 12.0006 15.475ZM12.0006 13.475C12.8256 13.475 13.4756 12.8 13.4756 12C13.4756 11.175 12.8256 10.525 12.0006 10.525C11.2006 10.525 10.5256 11.175 10.5256 12C10.5256 12.8 11.2006 13.475 12.0006 13.475Z" fill="currentColor"/></symbol>
+    <symbol id="i-passport" viewBox="0 0 24 24"><path d="M4 3.75C4 2.784 4.784 2 5.75 2L20 2L20 22L5.75 22C4.784 22 4 21.216 4 20.25ZM6.4 19.675L17.6 19.675L17.6 4.325L6.4 4.325ZM12 6.85C13.65 6.85 14.925 8.125 14.925 9.75C14.925 11.375 13.65 12.65 12 12.65C10.35 12.65 9.075 11.375 9.075 9.75C9.075 8.125 10.35 6.85 12 6.85ZM15.675 14.45L15.675 16.9L8.325 16.9L8.325 14.45ZM12 8.825C11.475 8.825 11.075 9.225 11.075 9.75C11.075 10.275 11.475 10.675 12 10.675C12.525 10.675 12.925 10.275 12.925 9.75C12.925 9.225 12.525 8.825 12 8.825Z" fill="currentColor"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><path d="M3.92549 5.375V7.125H20.0755V5.375H3.92549ZM5.45049 9.5V18.6H18.5505V9.5H5.45049ZM22.5005 3V9.5H21.0005V21H3.00049V9.5H1.50049V3H22.5005ZM9.87549 13.575C9.25049 13.575 8.75049 13.075 8.75049 12.45C8.75049 11.825 9.25049 11.325 9.87549 11.325H14.1255C14.7505 11.325 15.2505 11.825 15.2505 12.45C15.2505 13.075 14.7505 13.575 14.1255 13.575H9.87549Z" fill="currentColor"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M20.0005 22.5H17.0005L10.3755 17.825H6.47549C4.80049 17.825 3.50049 16.525 3.50049 14.85V9.175C3.50049 7.5 4.80049 6.175 6.50049 6.175H10.3755L17.0005 1.5H20.0005V22.5ZM6.75049 8.65C6.35049 8.65 6.02549 9 6.02549 9.4V14.6C6.02549 15 6.35049 15.35 6.75049 15.35H11.1505L17.4755 19.8V4.2L11.1505 8.65H6.75049Z" fill="currentColor"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M3.00049 14.875C4.67549 12.55 5.00049 10.6 5.00049 8.5C5.00049 4.4 7.90049 1.5 12.0005 1.5C16.1005 1.5 19.0005 4.4 19.0005 8.5C19.0005 10.6 19.3255 12.55 21.0005 14.875V19H15.7005C15.5755 20.875 14.0505 22.25 12.0255 22.25C10.0005 22.25 8.47549 20.9 8.35049 19H3.00049V14.875ZM5.30049 16.725H18.7005V15.575C17.0755 13.075 16.6755 10.85 16.6755 8.5C16.6755 5.725 14.7505 3.775 12.0005 3.775C9.25049 3.775 7.32549 5.725 7.32549 8.5C7.32549 10.85 6.92549 13.075 5.30049 15.575V16.725ZM10.4005 19C10.5005 19.725 11.1255 20.25 12.0255 20.25C12.8755 20.25 13.5005 19.725 13.6005 19H10.4005Z" fill="currentColor"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><path d="M12.001 22C6.40098 22 2.00098 17.6 2.00098 12C2.00098 6.4 6.40098 2 12.001 2C17.601 2 22.001 6.4 22.001 12C22.001 17.6 17.601 22 12.001 22ZM12.001 19.625C16.251 19.625 19.576 16.3 19.576 12C19.576 7.7 16.251 4.375 12.001 4.375C7.75098 4.375 4.42598 7.7 4.42598 12C4.42598 16.3 7.75098 19.625 12.001 19.625ZM10.751 16.925V11H13.251V16.925H10.751ZM12.001 9.75C11.126 9.75 10.476 9.1 10.476 8.2C10.476 7.35 11.126 6.725 12.001 6.725C12.876 6.725 13.526 7.35 13.526 8.2C13.526 9.1 12.876 9.75 12.001 9.75Z" fill="currentColor"/></symbol>
+    <symbol id="i-topics" viewBox="0 0 24 24"><path d="M3.00049 18.525H21.0005V21H3.00049V18.525ZM3.00049 10.775H21.0005V13.225H3.00049V10.775ZM3.00049 3H21.0005V5.475H3.00049V3Z" fill="currentColor"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path d="M2.27549 20L1.00049 5H4.27549C5.25049 7.45 6.02549 8.925 7.32549 8.925C8.97549 8.925 9.57549 6.8 10.4255 3H13.5755C14.4255 6.8 15.0255 8.925 16.6755 8.925C17.9755 8.925 18.7505 7.45 19.7255 5H23.0005L21.7255 20H2.27549ZM4.55049 17.575H19.4505L20.1755 9.075C19.1755 10.575 17.9505 11.325 16.5755 11.325C13.9755 11.325 12.7255 9.15 12.0005 6.325C11.2755 9.15 10.0255 11.325 7.42549 11.325C6.05049 11.325 4.82549 10.575 3.82549 9.075L4.55049 17.575Z" fill="currentColor"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><path d="M12.0005 22C6.40049 22 2.00049 17.6 2.00049 12C2.00049 6.4 6.40049 2 12.0005 2C17.6005 2 22.0005 6.4 22.0005 12C22.0005 17.6 17.6005 22 12.0005 22ZM12.0005 19.925C13.0755 19.925 13.8005 18.375 14.1255 15.85H9.87549C10.2005 18.375 10.9255 19.925 12.0005 19.925ZM4.32549 13.8H7.57549L7.52549 12L7.57549 10.225H4.32549C4.20049 10.8 4.12549 11.4 4.12549 12C4.12549 12.625 4.20049 13.225 4.32549 13.8ZM5.07549 15.85C5.90049 17.375 7.20049 18.575 8.80049 19.275C8.32549 18.35 8.00049 17.175 7.80049 15.85H5.07549ZM5.07549 8.175H7.80049C8.00049 6.825 8.35049 5.625 8.82549 4.725C7.20049 5.425 5.90049 6.625 5.07549 8.175ZM9.72549 13.8H14.2755L14.3255 12L14.2755 10.225H9.72549L9.67549 12L9.72549 13.8ZM9.87549 8.175H14.1255C13.8005 5.65 13.0755 4.075 12.0005 4.075C10.9255 4.075 10.2005 5.65 9.87549 8.175ZM15.2005 19.275C16.8005 18.575 18.1005 17.375 18.9255 15.85H16.2005C16.0005 17.175 15.6755 18.35 15.2005 19.275ZM16.4255 13.8H19.6755C19.8005 13.225 19.8755 12.625 19.8755 12C19.8755 11.4 19.8005 10.8 19.6755 10.225H16.4255L16.4755 12L16.4255 13.8ZM15.1755 4.725C15.6505 5.65 16.0005 6.825 16.2005 8.175H18.9255C18.1005 6.625 16.8005 5.425 15.1755 4.725Z" fill="currentColor"/></symbol>
+    <symbol id="i-textsize" viewBox="0 0 24 24"><path d="M5.50049 15.175L10.3505 2.5H13.6505L18.5005 15.175H15.8255L14.7755 12.425H9.15049L8.15049 15.175H5.50049ZM2.00049 18.575H22.0005V21H2.00049V18.575ZM9.95049 10.125H14.0005L11.9755 4.625L9.95049 10.125Z" fill="currentColor"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M2.00049 7C2.00049 5.325 3.32549 4 5.00049 4H19.0005C20.6755 4 22.0005 5.325 22.0005 7V17C22.0005 18.675 20.6755 20 19.0005 20H6.80049L2.00049 24V7ZM4.32549 19.125L6.02549 17.725H19.0005C19.3755 17.725 19.6755 17.4 19.6755 17V7C19.6755 6.6 19.3755 6.275 19.0005 6.275H5.00049C4.62549 6.275 4.32549 6.6 4.32549 7V19.125Z" fill="currentColor"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M2.00049 6.725V4.5H8.00049V2.5C8.00049 1.65 8.65049 1 9.50049 1H14.5005C15.3505 1 16.0005 1.65 16.0005 2.5V4.5H22.0005V6.725H20.0505L18.9505 19.325C18.8005 20.975 17.6505 22 15.9755 22H8.02549C6.35049 22 5.20049 20.975 5.05049 19.325L3.95049 6.725H2.00049ZM7.32549 19.125C7.37549 19.525 7.62549 19.725 8.02549 19.725H15.9755C16.3755 19.725 16.6255 19.525 16.6755 19.125L17.7755 6.725H6.22549L7.32549 19.125ZM9.97549 4.5H14.0255V2.925H9.97549V4.5Z" fill="currentColor"/></symbol>
     <symbol id="m-verified" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="currentColor"/></symbol>
     <symbol id="m-early_warning" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 2.5a5.5 5.5 0 0 0 0 11z" fill="currentColor"/></symbol>
     <symbol id="m-forecast" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.75" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3.6 2.42"/></symbol>
@@ -468,19 +626,25 @@
           <span class="brand-sub"><span class="sub-full">Твой личный ассистент по&nbsp;событиям</span><span class="sub-short">Ассистент по&nbsp;событиям</span></span>
         </span>
       </button>
-      <button class="pill" id="safeBtn" type="button">Сейф <span id="safeCount">0</span></button>
+      <div class="top-actions">
+        <button class="pill" id="safeBtn" type="button">Сейф <span id="safeCount">0</span></button>
+        <button class="gear" id="settingsBtn" type="button" aria-label="Настройки"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg><span aria-hidden="true">Настройки</span></button>
+      </div>
     </header>
 
     <main class="screen active" id="screen-dashboard">
-      <div class="last-check">Последняя проверка: <strong id="lastCheck">—</strong></div>
+      <div class="last-check"><span>Последняя проверка: <strong id="lastCheck">—</strong></span><span data-lang-slot></span></div>
       <div class="feed-alert" id="feedAlert" role="status" hidden></div>
+      <div class="feed-alert calm" id="feedCalm" role="status" hidden></div>
       <section class="pulse" id="pulse" aria-label="Пульс дня"></section>
       <div class="section-label">Темы</div>
       <div class="tiles-grid" id="tiles"></div>
       <div class="section-label">Прогнозы, дайджест и&nbsp;общее</div>
       <div class="tiles-grid" id="extras"></div>
+      <button class="also-item journal-link" id="journalLink" type="button" data-go="journal"></button>
       <div class="shield">
         <span>Отсеяно шума: <strong id="noiseCount">—</strong></span>
+        <span id="sameCount" hidden></span>
         <span id="keptCount">—</span>
       </div>
     </main>
@@ -504,6 +668,57 @@
       <div id="safeList"></div>
     </main>
 
+    <main class="screen" id="screen-journal">
+      <div class="stack-header">
+        <button class="back" type="button" data-back aria-label="Назад"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
+        <h2>Лента решений</h2>
+        <span class="count" id="journalCount"></span>
+      </div>
+      <div class="save-note" id="journalNote" role="status" hidden>Решения не&nbsp;сохраняются: они пропадут после&nbsp;закрытия</div>
+      <div class="tabs" id="journalTabs"></div>
+      <div id="journalList"></div>
+    </main>
+
+    <main class="screen screen-set" id="screen-settings">
+      <div class="stack-header">
+        <button class="back" type="button" data-back aria-label="Назад"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
+        <h2>Настройки</h2>
+      </div>
+      <div id="settingsBody"></div>
+    </main>
+
+    <main class="screen screen-set" id="screen-passport">
+      <div class="stack-header">
+        <button class="back" type="button" data-back aria-label="Назад"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
+        <h2>Паспорт</h2>
+      </div>
+      <div id="passportBody"></div>
+    </main>
+
+    <main class="screen screen-set" id="screen-archive">
+      <div class="stack-header">
+        <button class="back" type="button" data-back aria-label="Назад"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
+        <h2>Архив</h2>
+      </div>
+      <div id="archiveBody"></div>
+    </main>
+
+    <main class="screen screen-set" id="screen-topics">
+      <div class="stack-header">
+        <button class="back" type="button" data-back aria-label="Назад"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
+        <h2>Темы и&nbsp;подтемы</h2>
+      </div>
+      <div id="topicsBody"></div>
+    </main>
+
+    <main class="screen screen-set" id="screen-about">
+      <div class="stack-header">
+        <button class="back" type="button" data-back aria-label="Назад"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
+        <h2>О&nbsp;приложении</h2>
+      </div>
+      <div id="aboutBody"></div>
+    </main>
+
     <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
       <div class="sheet" id="sheet" tabindex="-1"></div>
     </div>
@@ -517,14 +732,14 @@
         <img class="share-preview" id="sharePreview" alt="" width="1080" height="1350">
         <div class="actions">
           <a class="btn" id="shareDownload" download="radar-card.png" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Скачать картинку</span></a>
-          <button class="btn primary" id="shareCopy" type="button" data-copy><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Скопировать текст</span></button>
+          <button class="btn primary" id="shareCopy" type="button" data-copy><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Копировать ссылку</span></button>
         </div>
         <div class="save-note" id="shareNote" role="status" hidden></div>
-        <textarea class="share-text" id="shareText" readonly hidden aria-label="Текст для пересылки"></textarea>
+        <textarea class="share-text" id="shareText" readonly hidden aria-label="Ссылка на событие в RADAR"></textarea>
       </div>
     </div>
 
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastText"></span><button id="toastUndo" type="button" hidden>Отменить</button></div>
   </div>
 
   <script src="./cards.js"></script>
@@ -532,26 +747,45 @@
     (() => {
       let DATA = {};
       const SAFE_KEY = 'radar_v1_safe';
-      /* Темы дашборда в порядке показа. active: false — тема ещё не включена в данные:
+      /* «Лента решений» — отдельный журнал, с сейфом не смешивается. Хранит карточку целиком:
+         лента каждый день новая, а вернуться к решению нужно и через месяц. */
+      const JOURNAL_KEY = 'radar_v1_journal';
+      const JOURNAL_DAYS = 30;
+      const JOURNAL_MAX = 1000;
+      /* Все ключи приложения начинаются с radar_v1_: кнопка «Удалить» стирает их целиком. */
+      const KEY_PREFIX = 'radar_v1_';
+      const PASSPORT_KEY = 'radar_v1_passport';
+      const SETTINGS_KEY = 'radar_v1_settings';
+      /* Паспорт: тип документа, подпись и дата. Номеров нет: поля для них нет, а подпись с номером не сохраняется. */
+      const DOCUMENTS = ['Загранпаспорт', 'Паспорт', 'ВНЖ или ПМЖ', 'Виза', 'Водительские права', 'Страховка', 'Патент или разрешение', 'Другая дата'];
+      const PASSPORT_MAX = 50;
+      /* Сборка: совпадает с CACHE_VERSION в sw.js, проверяет сценарий settings. */
+      const BUILD = 'shell-27';
+      const DECISIONS = { accepted: 'Принято', noise: 'Шум' };
+      /* Темы дашборда. Порядок показа — сначала рабочие, ниже «Готовится» (см. orderedTopics). active: false — тема ещё не включена в данные:
          плитка-заглушка «Готовится». Если события по теме появятся, плитка оживёт сама. */
       const TOPIC_LIST = [
         { id: 'work', name: 'Работа', icon: 'work', active: true },
         { id: 'money', name: 'Деньги', icon: 'money', active: true },
         { id: 'digital', name: 'Цифра', icon: 'digital', active: true },
         { id: 'home', name: 'Дом и семья', icon: 'home', active: false },
-        { id: 'health', name: 'Здоровье', icon: 'health', active: false },
+        { id: 'health', name: 'Здоровье', icon: 'health', active: true },
         { id: 'travel', name: 'Путешествия', icon: 'travel', active: true },
-        { id: 'auto', name: 'Авто и транспорт', icon: 'auto', active: false },
+        { id: 'auto', name: 'Авто и транспорт', icon: 'auto', active: true },
         { id: 'documents', name: 'Гражданство и документы', icon: 'documents', active: false },
-        { id: 'education', name: 'Образование', icon: 'education', active: false }
+        { id: 'education', name: 'Образование', icon: 'education', active: true }
       ];
+      /* Короткие названия — только на плитках; полные стоят на экране темы и в списке тем. */
+      const TOPIC_SHORT = {
+        home: 'Семья', travel: 'Поездки', auto: 'Авто', documents: 'Документы'
+      };
       /* Пульс — полоса над темами, Прогнозы, Дайджест и Общее — под темами; это не темы сетки. */
       const PULSE = { id: 'pulse', name: 'Пульс дня', icon: 'pulse' };
       const FORECASTS = { id: 'forecasts', name: 'Прогнозы', icon: 'forecast' };
       const DIGEST = { id: 'digest', name: 'Дайджест', icon: 'digest', active: false };
       /* «Общее» — ВРЕМЕННЫЙ ТЕСТ владельца от 27.12.2026: официальные сигналы без своей темы,
          которые не прошли в Пульс 2–5. Владелец решит позже, оставлять ли плитку. Чтобы убрать:
-         COMMON, commonEvents, плитка в renderDashboard, ветки common в topicMeta, openTopic и openEvent. */
+         COMMON, commonEvents, плитка в renderDashboard, ветки common в topicMeta и openTopic. */
       const COMMON = { id: 'common', name: 'Общее', icon: 'common' };
       const TOPICS = Object.fromEntries([...TOPIC_LIST, PULSE].map((topic) => [topic.id, topic]));
       /* Пульс дня: 2–5 официальных сигналов, не больше одного на источник, не меньше двух источников.
@@ -617,7 +851,82 @@
         eurostat_news: 'Евростат',
         bulgaria_parliament_laws: 'Парламент Болгарии (законы)',
         bulgaria_parliament_bills: 'Парламент Болгарии (законопроекты)',
-        bginfo_bg: 'BGINFO'
+        bginfo_bg: 'BGINFO',
+        bulgaria_gazette: 'Държавен вестник',
+        bulgaria_mlsp: 'Минтруда Болгарии',
+        bulgaria_nssi: 'НОИ Болгарии',
+        bulgaria_government: 'Правительство Болгарии',
+        bginfo_site: 'BGINFO',
+        serbia_mfin: 'Минфин Сербии',
+        serbia_pio: 'Фонд ПИО Сербии',
+        serbia_labour_ministry: 'Минтруда Сербии',
+        serbia_government: 'Правительство Сербии',
+        minpros_ru: 'Минпросвещения России',
+        minobr_ru: 'Минобрнауки России',
+        serbia_prosveta: 'Минпросвещения Сербии',
+        serbia_bg_univ: 'Университет Белграда',
+        serbia_fon: 'ФОН, Белград',
+        serbia_tempus: 'Фонд «Темпус»',
+        serbia_nitra: 'Миннауки Сербии',
+        bulgaria_su: 'Софийский университет',
+        bulgaria_hrdc: 'ЦРЧР Болгарии',
+        eacea_news: 'EACEA',
+        erasmus_eu: 'Erasmus+',
+        eu_education: 'Еврокомиссия: образование',
+        kremlin_acts_ru: 'Президент России',
+        minfin_ru: 'Минфин России',
+        fas_ru: 'ФАС России',
+        minpromtorg_ru: 'Минпромторг России',
+        mintrans_ru: 'Минтранс России',
+        fts_ru: 'ФТС России',
+        mos_transport_ru: 'Дептранс Москвы',
+        mos_ru: 'Правительство Москвы',
+        pochta_ru: 'Почта России',
+        rzd_ru: 'РЖД',
+        rosavtodor_ru: 'Росавтодор',
+        minenergo_ru: 'Минэнерго России',
+        gosuslugi_ru: 'Госуслуги',
+        who_int: 'ВОЗ',
+        ecdc_eu: 'ECDC',
+        cdc_travel_us: 'CDC',
+        ema_eu: 'EMA',
+        ema_shortages: 'EMA: нехватка лекарств',
+        minzdrav_ru: 'Минздрав России',
+        roszdravnadzor_ru: 'Росздравнадзор',
+        rospotrebnadzor_ru: 'Роспотребнадзор',
+        bulgaria_nhif: 'НЗОК Болгарии',
+        serbia_rfzo: 'РФЗО Сербии',
+        serbia_batut: 'Институт «Батут»',
+        serbia_health_ministry: 'Минздрав Сербии',
+        bulgaria_mh: 'Минздрав Болгарии',
+        gibdd_ru: 'Госавтоинспекция',
+        mvd_ru: 'МВД России',
+        ec_transport: 'Еврокомиссия: транспорт',
+        serbia_trade_fuel: 'Минторговли Сербии',
+        bulgaria_rta: 'Автоадминистрация Болгарии',
+        bulgaria_fsc: 'Финнадзор Болгарии',
+        bulgaria_gf: 'Гарантийный фонд Болгарии',
+        bulgaria_toll: 'BG Toll',
+        rsa_ru: 'РСА',
+        minstroy_ru: 'Минстрой России',
+        frt_ru: 'Фонд развития территорий',
+        rosreestr_ru: 'Росреестр',
+        sfr_ru: 'Социальный фонд России',
+        ec_energy: 'Еврокомиссия: энергетика',
+        bulgaria_asp: 'Соцподдержка Болгарии',
+        bulgaria_dker: 'КЕВР Болгарии',
+        bulgaria_kzp: 'КЗП Болгарии',
+        bulgaria_registry: 'Регистр Болгарии',
+        serbia_rgz: 'Кадастр Сербии',
+        serbia_aers: 'АЕРС Сербии',
+        ec_housing: 'Еврокомиссия: жильё',
+        uk_recalls: 'Отзывы товаров, Великобритания',
+        kdmid_tg: 'КД МИД РФ',
+        minjust_ru: 'Минюст России',
+        ec_home: 'Еврокомиссия: миграция',
+        serbia_mfa: 'МИД Сербии',
+        serbia_mduls: 'Госуправление Сербии',
+        bulgaria_mvr: 'МВД Болгарии'
       };
       /* Слот 1 — достоверность: всегда ровно один бейдж. */
       const SIGNAL_LABELS = {
@@ -629,20 +938,16 @@
       };
       /* Порядок внутри группы: сначала факты, прогнозы в конце. */
       const SIGNAL_ORDER = ['verified', 'early_warning', 'platform_update', 'media_signal', 'forecast'];
-      /* Слот 2 — статус: не больше одного. */
+      /* Слот 2 — статус: не больше одного. Неизменённые события пайплайн в ленту не выдаёт,
+         поэтому событие здесь либо новое, либо изменилось. */
       const STATUS_LABELS = {
         urgent: 'Срочно',
-        repeat: 'Повтор',
-        update: 'Обновление',
-        removal: 'Отмена',
-        operational: 'Операционно'
-      };
-      const CHANGE_LABELS = {
         new: 'Впервые',
         update: 'Обновление',
         removal: 'Отмена',
         operational: 'Операционно'
       };
+      /* Стадия видна только в «Было → Стало», когда она изменилась. */
       const STAGE_LABELS = {
         proposal: 'Предложено',
         announced: 'Объявлено',
@@ -650,43 +955,77 @@
         adopted: 'Принято',
         in_force: 'Действует'
       };
-      const RELEVANCE_LABELS = {
-        personal: 'Личное',
-        systemic: 'Системное',
-        both: 'Личное и системное'
-      };
-      const HORIZON_LABELS = {
-        hours_days: 'Часы–дни',
-        weeks_1_4: '1–4 недели',
-        months_1_12: '1–12 месяцев'
-      };
-      const CONFIDENCE_LABELS = {
-        high: 'Высокая',
-        medium: 'Средняя',
-        low: 'Низкая'
+      /* Строка статуса на карточке и в окне — вместо блока «Подробности» (решение владельца от 29.12.2026). */
+      const STATUS_WORDS = {
+        proposal: 'Проект',
+        announced: 'Объявлено',
+        scheduled: 'Вступает в\u00A0силу',
+        adopted: 'Принято',
+        in_force: 'Действует'
       };
       /* Прогон идёт раз в сутки. 30 часов без новой ленты — прогон пропущен, говорить «Тихо» нельзя. */
       const STALE_AFTER_MS = 30 * 60 * 60 * 1000;
       const REFRESH_AFTER_MS = 10 * 60 * 1000;
       let EVENTS = [];
+      /* События последних дней, которых уже нет в ленте: по ним открываются пересланные ссылки. */
+      let RECENT = [];
       let loadedAt = 0;
       let currentTopic = null;
       let opener = null;
       let currentEvent = null;
+      let currentRevision;
+      /* Вместо номера события в истории браузера: окно «Этой карточки уже нет». */
+      const MISSING = ' missing';
       const $ = (id) => document.getElementById(id);
 
       function readFeed() {
         const raw = window.RADAR_V1_DATA;
         DATA = raw && typeof raw === 'object' ? raw : {};
-        const list = Array.isArray(DATA.events) ? DATA.events : (Array.isArray(DATA.cards) ? DATA.cards : []);
-        EVENTS = dedupeEvents(
-          list
+        EVENTS = readEvents(Array.isArray(DATA.events) ? DATA.events : DATA.cards);
+        RECENT = readEvents(DATA.recent);
+        loadedAt = Date.now();
+      }
+
+      function readEvents(list) {
+        const events = dedupeEvents(
+          (Array.isArray(list) ? list : [])
             .filter((item) => item && typeof item === 'object')
             .map(normalizeEvent)
             .filter((event) => event.keep !== false && event.placements.length)
         );
-        EVENTS.forEach((event) => { event.primary = pickPrimary(event); });
-        loadedAt = Date.now();
+        events.forEach((event) => { event.primary = pickPrimary(event); });
+        return events;
+      }
+
+      /* Событие по номеру: сегодняшняя лента, затем последние дни, затем журнал решений.
+         С указанной редакцией — именно та карточка, по которой принято решение. */
+      function findEvent(eventId, revision) {
+        const saved = journal.filter((item) => item.id === eventId);
+        if (revision !== undefined) {
+          const exact = saved.find((item) => item.rev === revision);
+          if (exact) return exact.event;
+        }
+        return EVENTS.find((item) => item.event_id === eventId) || RECENT.find((item) => item.event_id === eventId)
+          || (saved[0] ? saved[0].event : null);
+      }
+
+      /* Редакция события — выпуск, в котором это состояние показали впервые. Событие обновилось —
+         редакция новая, и прежнее решение его не прячет. */
+      function revisionOf(event) {
+        return String(event.shown_at || event.source_updated_at || '');
+      }
+
+      function decisionOf(event) {
+        return journal.find((item) => item.id === event.event_id && item.rev === revisionOf(event)) || null;
+      }
+
+      /* То, по чему решения ещё нет: только это видно в ленте и в счётчиках плиток. */
+      function pending(events) {
+        return events.filter((event) => !decisionOf(event));
+      }
+
+      function inFeed(event) {
+        return EVENTS.some((item) => item.event_id === event.event_id && revisionOf(item) === revisionOf(event));
       }
 
       /* ok — данным можно верить; missing — лента не загрузилась; stale — прогон пропущен;
@@ -710,6 +1049,13 @@
       /* Хранилище отказало: сейф живёт только до закрытия приложения. */
       let safeVolatile = false;
       let safeItems = loadSafe();
+      let journalVolatile = false;
+      let journal = loadJournal();
+      let journalTab = 'accepted';
+      let settings = loadSettings();
+      let passport = loadPassport();
+      /* Решение принято в окне события: экран под ним перерисуется, когда окно закроется. */
+      let screenStale = false;
 
       function normalizeEvent(raw) {
         const event = { ...raw };
@@ -854,14 +1200,6 @@
         return `${count}\u00A0${plural(count, 'сигнал', 'сигнала', 'сигналов')}`;
       }
 
-      function geoLabel(geo) {
-        if (geo === 'RU') return 'РФ';
-        if (geo === 'GLOBAL') return 'Мир';
-        if (geo === 'EU') return 'ЕС';
-        if (geo === 'US') return 'США';
-        return geo || '';
-      }
-
       /* Имя источника; у неизвестного — адрес его сайта, а не служебный код. */
       function sourceLabel(event) {
         if (Object.hasOwn(SOURCE_NAMES, event.source_id)) return SOURCE_NAMES[event.source_id];
@@ -881,26 +1219,59 @@
         return typo(TOPICS[topicId] ? TOPICS[topicId].name : topicId);
       }
 
-      function isRepeat(event) {
-        if (!event.first_seen || !event.detected_at) return false;
-        const first = Date.parse(event.first_seen);
-        const detected = Date.parse(event.detected_at);
-        return Number.isFinite(first) && Number.isFinite(detected) && first < detected;
-      }
-
       function severityOf(event) {
         return event.primary && event.primary.severity === 'red' ? 'red' : 'yellow';
       }
 
-      /* Слот 2. «Срочно» вытесняет остальные; «Повтор» и «Обновление» вместе не бывают:
-         у повтора показываем «Повтор», «Обновление» — только у события, которого раньше не было в истории. */
+      /* Слот 2. «Срочно» вытесняет остальные; что именно изменилось, тогда видно в окне события. */
       function statusKey(event) {
         if (severityOf(event) === 'red') return 'urgent';
-        if (event.change_type === 'removal') return 'removal';
-        if (event.change_type === 'operational') return 'operational';
-        if (isRepeat(event)) return 'repeat';
-        if (event.change_type === 'update') return 'update';
-        return '';
+        return event.change_type !== 'urgent' && Object.hasOwn(STATUS_LABELS, event.change_type) ? event.change_type : '';
+      }
+
+      /* «Было» и «Стало» приходят из пайплайна: вероятность, стадия или строка источника.
+         Нет одного из значений — блока нет, показывается обычное «Что изменилось». */
+      function changeOf(event) {
+        const change = event.change;
+        if (!change || typeof change !== 'object') return null;
+        const show = {
+          probability: (value) => (Number.isFinite(value) ? `${value.toLocaleString('ru-RU', { maximumFractionDigits: 1 })}%` : ''),
+          stage: (value) => (Object.hasOwn(STAGE_LABELS, value) ? STAGE_LABELS[value] : ''),
+          text: (value) => String(value ?? '').trim()
+        }[change.kind];
+        const before = show ? show(change.before) : '';
+        const after = show ? show(change.after) : '';
+        if (!before || !after || before === after) return null;
+        return { before, after, long: change.kind === 'text', date: shortDate(change.before_at) };
+      }
+
+      function changeBlock(event) {
+        const change = changeOf(event);
+        if (!change) return '';
+        return `
+          <div class="change${change.long ? ' long' : ''}">
+            <div class="block"><div class="block-label">Было${change.date ? ` ${escapeHtml(change.date)}` : ''}</div><div class="block-text">${text(change.before)}</div></div>
+            <div class="block"><div class="block-label">Стало</div><div class="block-text now">${text(change.after)}</div></div>
+          </div>`;
+      }
+
+      /* «Действует · 24.12.2026 · Банк России»: стадия, дата источника, источник. Чего нет в данных — того нет в строке. */
+      function statusLine(event) {
+        const date = event.signal_type === 'forecast'
+          ? event.detected_at
+          : event.source_updated_at || event.source_published_at;
+        const parts = [
+          Object.hasOwn(STATUS_WORDS, event.stage) ? `<span class="keep">${STATUS_WORDS[event.stage]}</span>` : '',
+          shortDate(date) ? `<span class="keep">${escapeHtml(shortDate(date))}</span>` : '',
+          `<span>${text(sourceLabel(event))}</span>`
+        ].filter(Boolean);
+        return `<div class="status-line dots"><span class="dots-row">${parts.join('')}</span></div>`;
+      }
+
+      function changeLine(event) {
+        const change = changeOf(event);
+        if (!change || change.long) return '';
+        return `<div class="card-change"><span>Было: ${text(change.before)}</span>${icon('next')}<strong>Стало: ${text(change.after)}</strong></div>`;
       }
 
       function signalBadge(event) {
@@ -993,6 +1364,49 @@
         return !safeVolatile;
       }
 
+      function loadJournal() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(JOURNAL_KEY) || '[]');
+          return (Array.isArray(parsed) ? parsed : [])
+            .filter((item) => item && typeof item === 'object' && item.id && Object.hasOwn(DECISIONS, item.kind) && item.event && typeof item.event === 'object')
+            .map((item) => {
+              const event = normalizeEvent(item.event);
+              event.primary = pickPrimary(event);
+              return { id: String(item.id), rev: String(item.rev || ''), kind: item.kind, decided_at: item.decided_at, event };
+            })
+            .filter((item) => item.event.primary);
+        } catch {
+          return [];
+        }
+      }
+
+      function persistJournal() {
+        try {
+          localStorage.setItem(JOURNAL_KEY, JSON.stringify(journal.map((item) => ({ ...item, event: { ...item.event, primary: undefined } }))));
+          journalVolatile = false;
+        } catch {
+          journalVolatile = true;
+        }
+      }
+
+      /* kind — «Принято» или «Шум»; пусто — решение снято, карточка снова в ленте. */
+      function setDecision(event, kind) {
+        const rev = revisionOf(event);
+        /* Сначала перечитать хранилище: решение могли принять в другой вкладке. */
+        if (!journalVolatile) journal = loadJournal();
+        journal = journal.filter((item) => !(item.id === event.event_id && item.rev === rev));
+        if (kind) journal.unshift({ id: event.event_id, rev, kind, decided_at: new Date().toISOString(), event });
+        journal.length = Math.min(journal.length, JOURNAL_MAX);
+        persistJournal();
+      }
+
+      /* Решения за последние JOURNAL_DAYS дней, свежие сверху. */
+      function recentDecisions(kind) {
+        const since = Date.now() - JOURNAL_DAYS * 24 * 60 * 60 * 1000;
+        return journal.filter((item) => item.kind === kind && Date.parse(item.decided_at) >= since)
+          .sort((a, b) => Date.parse(b.decided_at) - Date.parse(a.decided_at));
+      }
+
       function updateSafeCount() {
         $('safeCount').textContent = String(safeItems.length);
       }
@@ -1001,24 +1415,35 @@
         document.querySelectorAll('.screen').forEach((screen) => screen.classList.remove('active'));
         const screen = $('screen-' + name);
         if (screen) screen.classList.add('active');
-        if (name === 'dashboard') renderDashboard();
-        if (name === 'safe') renderSafe();
+        if (RENDER[name]) RENDER[name]();
+        if (name !== 'topic' && screen) screen.scrollTop = 0;
+      }
+
+      /* Перерисовать открытый экран на месте: прокрутка не сбивается. */
+      function redrawScreen() {
+        screenStale = false;
+        if ($('screen-topic').classList.contains('active') && currentTopic) openTopic(currentTopic, true);
+        else RENDER[currentView().screen]();
       }
 
       function renderPulse() {
         /* В полосе видно всё, что прошло отбор (до 5): кнопки «Ещё» нет. */
-        const shown = pulseDay();
+        const day = pulseDay();
+        const shown = pending(day);
         const feed = feedState();
         const items = shown.map((event) => `
           <button class="pulse-item ${severityOf(event)}" type="button" data-event="${escapeHtml(event.event_id)}">
             <span class="pulse-title">${text(event.title || 'Без заголовка')}</span>
             <span class="pulse-meta dots"><span class="dots-row">
-              <span class="keep"><span class="mark ${event.signal_type}">${icon(event.signal_type, 'm')}${escapeHtml(SIGNAL_LABELS[event.signal_type])}</span></span>
+              <span class="keep"><span class="mark ${event.signal_type}">${icon(event.signal_type, 'm')}<span class="mark-label">${escapeHtml(SIGNAL_LABELS[event.signal_type])}</span></span></span>
               ${severityOf(event) === 'red' ? `<span class="keep"><span class="badge urgent">${STATUS_LABELS.urgent}</span></span>` : ''}
               <span>${text(sourceLabel(event))}</span>
             </span></span>
           </button>`).join('');
-        const empty = feed === 'ok'
+        /* Отбор Пульса от решений не зависит: разобранные сигналы — это не «Тихий день». */
+        const empty = day.length
+          ? '<div class="pulse-empty"><strong>Сигналы разобраны</strong>Решённые карточки&nbsp;— в&nbsp;ленте решений</div>'
+          : feed === 'ok'
           ? `<div class="pulse-empty"><strong>${QUIET_DAY[0]}</strong>${QUIET_DAY[1]}</div>`
           : '<div class="pulse-empty"><strong>Нет данных</strong></div>';
         $('pulse').innerHTML = `
@@ -1029,14 +1454,19 @@
           ${shown.length ? `<div class="pulse-list">${items}</div>` : empty}`;
       }
 
-      function tile(meta, events, options = {}) {
+      function tile(meta, all, options = {}) {
+        const events = pending(all);
         const live = events.length > 0;
-        const active = meta.active !== false || live;
+        /* Все события плитки разобраны: это не «Тихо» — события были. */
+        const done = all.length > 0 && !live;
+        const active = meta.active !== false || all.length > 0;
+        const name = TOPIC_SHORT[meta.id] || meta.name;
+        const fullName = name === meta.name ? '' : `, ${meta.name}`;
         if (!active) {
           return `
             <div class="tile stub no-date" aria-disabled="true">
               <span class="totem">${icon(meta.icon)}</span>
-              <span class="tile-title">${text(meta.name)}</span>
+              <span class="tile-title">${text(name)}</span>
               <span class="tile-status"><span class="lamp none"></span>Готовится</span>
               <span class="tile-sub">${options.stubText || 'Источники проверяются'}</span>
             </div>`;
@@ -1044,29 +1474,42 @@
         const red = events.filter((event) => severityOf(event) === 'red').length;
         const status = red ? 'red' : (live ? 'yellow' : 'green');
         const feed = feedState();
-        const noData = feed !== 'ok' && !live;
+        const noData = feed !== 'ok' && !live && !done;
         /* neutralCount — плитка без лампы всегда («Прогнозы»); neutralEmpty — без лампы, пока пуста («Общее»):
            с событиями она ведёт себя как тема — «Срочно» и «Важно» с лампой и рамкой. */
         const neutral = Boolean(options.neutralCount) || (Boolean(options.neutralEmpty) && !live);
         let statusText = 'Тихо';
         if (noData) statusText = 'Нет данных';
+        else if (done) statusText = 'Разобрано';
         else if (neutral) statusText = live ? `Сегодня: ${events.length}` : 'Нет';
-        else if (red) statusText = red === events.length ? `Срочно: ${red}` : `Срочно: ${red} из\u00A0${events.length}`;
+        else if (red) statusText = red === events.length ? `Срочно: ${red}` : `Срочно: ${red}<span class="of"> из\u00A0${events.length}</span>`;
         else if (live) statusText = `Важно: ${events.length}`;
         const subtitle = live ? text(events[0].title || 'Без заголовка')
-          : (noData ? '' : (options.emptyText || 'Нет&nbsp;событий за&nbsp;24&nbsp;часа'));
+          : done ? `Решено: ${all.length}`
+          : (noData ? '' : (options.emptyText || 'Ничего нового за&nbsp;24&nbsp;часа'));
         /* Лампа — только у тем с проверенным состоянием; у «Прогнозов», пустого «Общего» и при «Нет данных» её нет. */
         const lamp = neutral || noData ? '' : `<span class="lamp ${status}"></span>`;
         const frame = neutral || noData ? '' : ` status-${status}`;
         const date = live ? `<span class="tile-date">${escapeHtml(shortDate(events[0].source_published_at))}</span>` : '';
         return `
-          <button class="tile${frame}${live ? '' : ' no-date'}${subtitle ? '' : ' no-sub'}" type="button" data-topic-open="${meta.id}">
+          <button class="tile${frame}${live ? '' : ' no-date'}${subtitle ? '' : ' no-sub'}" type="button" data-topic-open="${meta.id}" aria-label="${escapeHtml(`${name}${fullName}. ${statusText.replace(/<[^>]*>/g, '')}`)}">
             <span class="totem">${icon(meta.icon)}</span>
-            <span class="tile-title">${text(meta.name)}</span>
+            <span class="tile-title">${text(name)}</span>
             <span class="tile-status">${lamp}${statusText}</span>
             ${subtitle ? `<span class="tile-sub">${subtitle}</span>` : ''}
             ${date}
           </button>`;
+      }
+
+      /* Прогнозы, которые источник прислал с той же вероятностью: в ленте их нет. */
+      function sameForecasts() {
+        return Number(DATA.unchanged_forecasts || 0);
+      }
+
+      /* Рабочая тема — включённая или та, по которой уже пришли события. Внутри групп порядок TOPIC_LIST. */
+      function orderedTopics() {
+        const works = (meta) => meta.active !== false || eventsForTopic(meta.id).length > 0;
+        return [...TOPIC_LIST.filter(works), ...TOPIC_LIST.filter((meta) => !works(meta))];
       }
 
       function renderDashboard() {
@@ -1075,9 +1518,12 @@
         alert.hidden = feed === 'ok';
         alert.innerHTML = feed === 'ok' ? '' : `<strong>${FEED_TEXT[feed][0]}</strong>${FEED_TEXT[feed][1]}`;
         renderPulse();
-        $('tiles').innerHTML = TOPIC_LIST.map((meta) => tile(meta, eventsForTopic(meta.id))).join('');
+        $('tiles').innerHTML = orderedTopics().map((meta) => tile(meta, eventsForTopic(meta.id))).join('');
         $('extras').innerHTML = [
-          tile(FORECASTS, eventsForTopic(FORECASTS.id), { neutralCount: true, emptyText: 'Сегодня прогнозов нет' }),
+          tile(FORECASTS, eventsForTopic(FORECASTS.id), {
+            neutralCount: true,
+            emptyText: sameForecasts() ? `Без&nbsp;изменений: ${sameForecasts()}` : 'Сегодня прогнозов нет'
+          }),
           tile(DIGEST, [], { stubText: 'Редкие материалы: наука, бизнес, медицина, ИТ' }),
           /* Временный тест владельца от 27.12.2026 */
           tile(COMMON, commonEvents(), { neutralEmpty: true, emptyText: 'Других официальных сигналов нет' })
@@ -1085,8 +1531,17 @@
         $('lastCheck').textContent = formatDate(DATA.generated_at);
         const processed = Number(DATA.processed || 0);
         const dropped = Number(DATA.dropped || 0);
+        const same = Number(DATA.unchanged || 0);
+        /* Лента пуста, хотя проверка прошла: говорим, что именно проверено, чтобы это не выглядело сбоем. */
+        const calm = $('feedCalm');
+        calm.hidden = !(feed === 'ok' && !EVENTS.length);
+        calm.innerHTML = calm.hidden ? '' : `<strong>Ничего нового</strong>Проверка прошла: сообщений&nbsp;— ${processed}${same ? `, известных событий без&nbsp;изменений&nbsp;— ${same}` : ''}.`;
+        $('sameCount').hidden = !same;
+        $('sameCount').textContent = same ? `Без\u00A0изменений: ${same}` : '';
         $('noiseCount').textContent = processed > 0 ? `${dropped}\u00A0из\u00A0${processed}` : '—';
-        $('keptCount').textContent = processed > 0 ? `Событий: ${EVENTS.length}` : 'Нет данных';
+        const decided = EVENTS.length - pending(EVENTS).length;
+        $('keptCount').textContent = processed > 0 ? `Событий: ${EVENTS.length}${decided ? `, решено: ${decided}` : ''}` : 'Нет данных';
+        $('journalLink').innerHTML = `<span><span class="also-title">Лента решений</span><br><span class="also-meta">Принято: ${recentDecisions('accepted').length}, шум: ${recentDecisions('noise').length}</span></span>${icon('next')}`;
         updateSafeCount();
       }
 
@@ -1096,12 +1551,13 @@
         return TOPICS[topic];
       }
 
-      function openTopic(topic) {
+      function openTopic(topic, keepScroll = false) {
         const meta = topicMeta(topic);
         const pulse = topic === PULSE.id;
         const common = topic === COMMON.id;
-        const events = pulse ? pulseDay() : (common ? commonEvents() : eventsForTopic(topic));
-        const also = topic === FORECASTS.id || common ? [] : alsoForTopic(topic);
+        const all = pulse ? pulseDay() : (common ? commonEvents() : eventsForTopic(topic));
+        const events = pending(all);
+        const also = topic === FORECASTS.id || common ? [] : pending(alsoForTopic(topic));
         const feed = feedState();
         currentTopic = topic;
         $('topicTitle').textContent = typo(meta ? meta.name : topic);
@@ -1110,10 +1566,13 @@
         const parts = [];
         if (!events.length) {
           let empty = `<strong>${FEED_TEXT[feed] ? FEED_TEXT[feed][0] : ''}</strong>${FEED_TEXT[feed] ? FEED_TEXT[feed][1] : ''}`;
-          if (feed === 'ok') {
+          if (all.length) {
+            empty = '<strong>Всё разобрано</strong>Решённые карточки&nbsp;— в&nbsp;ленте решений.<br><button class="btn" type="button" data-go="journal"><span>Лента решений</span></button>';
+          } else if (feed === 'ok') {
             if (pulse) empty = `<strong>${QUIET_DAY[0]}</strong>${QUIET_DAY[1]}`;
             else if (common) empty = '<strong>Событий пока нет</strong>Официальных сигналов вне&nbsp;Пульса и&nbsp;тем сейчас&nbsp;нет.';
-            else empty = '<strong>Событий пока нет</strong>За&nbsp;последние 24&nbsp;часа по&nbsp;этой теме ничего значимого не&nbsp;найдено.';
+            else if (topic === FORECASTS.id && sameForecasts()) empty = `<strong>Вероятности не&nbsp;изменились</strong>Прогнозов без&nbsp;изменений: ${sameForecasts()}. Прогноз появится здесь, когда сдвинется вероятность.`;
+            else empty = '<strong>Событий пока нет</strong>За&nbsp;последние 24&nbsp;часа по&nbsp;этой теме нет ни&nbsp;новых событий, ни&nbsp;изменений в&nbsp;известных.';
           }
           parts.push(`<div class="empty">${empty}</div>`);
         } else if (topic === FORECASTS.id) {
@@ -1143,35 +1602,481 @@
         }
         container.innerHTML = parts.join('');
         showScreen('topic');
-        const screen = $('screen-topic');
-        if (screen) screen.scrollTop = 0;
+        if (!keepScroll) $('screen-topic').scrollTop = 0;
       }
 
-      function cardItem(event, showTopic = false) {
-        const placement = event.primary;
-        if (!placement) return '';
-        const foot = [
-          sourceLabel(event),
-          showTopic ? topicName(placement.topic) : '',
-          subtopicLabel(placement.subtopic)
-        ].filter(Boolean).map((item) => `<span>${text(item)}</span>`).join('')
-          + `<span class="keep">${escapeHtml(formatDate(event.source_published_at))}</span>`;
+      /* На карточке только суть: служебных полей (тема, подтема, источник, даты) нет — решение владельца
+         от 28.12.2026. plain — без янтарной полосы: прогноз сам по себе не «Важно». */
+      function cardItem(event, plain = false) {
+        if (!event.primary) return '';
         return `
-          <article class="card-item ${showTopic ? 'plain' : severityOf(event)}" role="button" tabindex="0" data-event="${escapeHtml(event.event_id)}">
-            ${badges(event)}
-            <div class="card-title">${text(event.title || 'Без заголовка')}</div>
-            <div class="card-what">${text(event.what_changed || '')}</div>
-            <div class="card-date dots"><div class="dots-row">${foot}</div></div>
+          <article class="card-box" data-swipe="${escapeHtml(event.event_id)}">
+            <div class="swipe-side accepted" aria-hidden="true">${icon('check')}<span>${DECISIONS.accepted}</span></div>
+            <div class="swipe-side noise" aria-hidden="true"><span>${DECISIONS.noise}</span>${icon('close')}</div>
+            <div class="card-face ${plain ? 'plain' : severityOf(event)}">
+              ${cardFace(event)}
+              <div class="card-actions">${decideButtons(event)}</div>
+            </div>
           </article>`;
       }
 
-      function openEvent(eventId) {
-        const event = EVENTS.find((item) => item.event_id === eventId);
-        if (!event || !event.primary) return;
+      function cardFace(event, revision) {
+        return `
+          <div class="card-item" role="button" tabindex="0" data-event="${escapeHtml(event.event_id)}"${revision === undefined ? '' : ` data-rev="${escapeHtml(revision)}"`}>
+            ${badges(event)}
+            <div class="card-title">${text(event.title || 'Без заголовка')}</div>
+            ${changeLine(event)}
+            <div class="card-what">${text(event.what_changed || '')}</div>
+            ${statusLine(event)}
+          </div>`;
+      }
+
+      /* Те же решения, что и свайпом: влево — «Шум», вправо — «Принято». */
+      function decideButtons(event) {
+        const made = decisionOf(event);
+        return Object.keys(DECISIONS).reverse().map((kind) => {
+          const on = Boolean(made && made.kind === kind);
+          return `<button class="btn${on ? ' saved' : ''}" type="button" data-decide="${kind}" data-id="${escapeHtml(event.event_id)}" data-rev="${escapeHtml(revisionOf(event))}"${made ? ` aria-pressed="${on}"` : ''}>
+            ${kind === 'noise' ? icon('close') : icon('check').replace('class="icon"', 'class="icon good"')}<span>${DECISIONS[kind]}</span></button>`;
+        }).join('');
+      }
+
+      function undecideButton(item) {
+        const back = inFeed(item.event);
+        return `<button class="btn wide" type="button" data-undecide data-id="${escapeHtml(item.id)}" data-rev="${escapeHtml(item.rev)}">${icon('undo')}<span>${back ? 'Вернуть в&nbsp;ленту' : 'Убрать из&nbsp;решений'}</span></button>`;
+      }
+
+      function renderJournal() {
+        const lists = { accepted: recentDecisions('accepted'), noise: recentDecisions('noise') };
+        const items = lists[journalTab];
+        $('journalCount').textContent = `За\u00A0${JOURNAL_DAYS}\u00A0дней`;
+        $('journalNote').hidden = !(journalVolatile && journal.length);
+        $('journalTabs').innerHTML = Object.keys(DECISIONS).map((kind) => `
+          <button class="btn${kind === journalTab ? ' primary' : ''}" type="button" data-tab="${kind}" aria-pressed="${kind === journalTab}"><span>${DECISIONS[kind]}: ${lists[kind].length}</span></button>`).join('');
+        if (!items.length) {
+          $('journalList').innerHTML = journalTab === 'accepted'
+            ? '<div class="empty"><strong>Решений пока нет</strong>Смахни карточку вправо или нажми «Принято»&nbsp;— она появится здесь.</div>'
+            : '<div class="empty"><strong>Шума пока нет</strong>Карточки, которые ты&nbsp;смахнёшь влево, будут здесь: их&nbsp;можно вернуть.</div>';
+          return;
+        }
+        let day = '';
+        const parts = [];
+        items.forEach((item) => {
+          const label = new Date(item.decided_at).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }).replace(' ', '\u00A0');
+          if (label !== day) {
+            if (day) parts.push('</div>');
+            parts.push(`<div class="day-label">${escapeHtml(label)}</div><div class="card-list">`);
+            day = label;
+          }
+          parts.push(`
+            <article class="card-box"><div class="card-face plain">
+              ${cardFace(item.event, item.rev)}
+              <div class="card-actions">${undecideButton(item)}</div>
+            </div></article>`);
+        });
+        parts.push('</div>');
+        $('journalList').innerHTML = parts.join('');
+      }
+
+      /* ---------- Настройки ----------
+         Всё, что здесь работает, живёт только на устройстве. Чего ещё нет — строка с пометкой «Скоро». */
+      function loadSettings() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
+          return { sound: Boolean(saved && saved.sound === true) };
+        } catch {
+          return { sound: false };
+        }
+      }
+
+      function validDate(value) {
+        const match = /^(20\d\d)-(\d\d)-(\d\d)$/.exec(String(value || ''));
+        if (!match) return false;
+        const date = new Date(Date.UTC(match[1], match[2] - 1, match[3]));
+        return date.getUTCMonth() === match[2] - 1 && date.getUTCDate() === Number(match[3]);
+      }
+
+      function looksLikeNumber(value) {
+        return (String(value).match(/\d/g) || []).length >= 4;
+      }
+
+      function loadPassport() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(PASSPORT_KEY) || '[]');
+          return (Array.isArray(saved) ? saved : [])
+            .filter((item) => item && typeof item === 'object' && item.id && DOCUMENTS.includes(item.type) && validDate(item.date))
+            .map((item) => ({ id: String(item.id), type: item.type, label: looksLikeNumber(item.label || '') ? '' : String(item.label || '').slice(0, 40), date: item.date }));
+        } catch {
+          return [];
+        }
+      }
+
+      /* true — записано; false — хранилище отказало, запись живёт до закрытия. */
+      function persist(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      function setRow({ icon: name, title, note, go: target, soon, href, side = '', attrs = '' }) {
+        const body = `${icon(name)}<span><span class="set-name">${title}</span>${note ? `<span class="set-note">${note}</span>` : ''}</span>`;
+        if (soon) return `<div class="set-row">${body}<span class="soon">Скоро</span></div>`;
+        if (href) return `<a class="set-row" href="${escapeHtml(href)}" ${attrs}>${body}${icon('next')}</a>`;
+        if (target) return `<button class="set-row" type="button" data-go="${target}">${body}${icon('next')}</button>`;
+        return attrs ? `<button class="set-row" type="button" ${attrs}>${body}${side}</button>` : `<div class="set-row">${body}${side}</div>`;
+      }
+
+      /* «Отзывы» — письмо автору приложения (решение владельца от 29.12.2026). Без сервера: открывается почта,
+         в письме только версия и платформа, ничего из сейфа, решений и паспорта. */
+      const FEEDBACK_EMAIL = 'polyansky.evgeniy.s@gmail.com';
+
+      function platformName() {
+        const ua = navigator.userAgent || '';
+        const os = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'iOS'
+          : /Android/.test(ua) ? 'Android' : /Macintosh/.test(ua) ? 'macOS' : /Windows/.test(ua) ? 'Windows' : /Linux/.test(ua) ? 'Linux' : 'Другая';
+        const installed = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+        return `${os}, ${installed ? 'приложение на\u00A0экране «Домой»' : 'браузер'}`;
+      }
+
+      function feedbackHref() {
+        const body = `\n\n\n—\nRADAR v1.1, сборка ${BUILD}\nПлатформа: ${platformName()}`;
+        return `mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent('RADAR — отзыв')}&body=${encodeURIComponent(body)}`;
+      }
+
+      function langToggle() {
+        return `<span class="lang" role="group" aria-label="Язык"><button type="button" data-lang="ru" aria-pressed="true">RU</button><button type="button" data-lang="en" aria-pressed="false" aria-label="EN, скоро">(EN)</button></span>`;
+      }
+
+      function workingTopics() {
+        return orderedTopics().filter((meta) => meta.active !== false || eventsForTopic(meta.id).length > 0);
+      }
+
+      function renderSettings() {
+        const nearest = passport.slice().sort((a, b) => a.date.localeCompare(b.date))[0];
+        $('settingsBody').innerHTML = `
+          <h3 class="set-title">Моё</h3>
+          <div class="set-group">
+            ${setRow({ icon: 'passport', title: 'Паспорт', note: nearest ? `Сроков: ${passport.length}, ближайший ${escapeHtml(shortDate(nearest.date))}` : 'Сроки документов, только на&nbsp;устройстве', go: 'passport' })}
+            ${setRow({ icon: 'journal', title: 'Лента решений', note: `За&nbsp;${JOURNAL_DAYS}&nbsp;дней: принято&nbsp;${recentDecisions('accepted').length}, шум&nbsp;${recentDecisions('noise').length}`, go: 'journal' })}
+            ${setRow({ icon: 'archive', title: 'Архив', note: `Все решения: ${journal.length}`, go: 'archive' })}
+          </div>
+          <h3 class="set-title">Приложение</h3>
+          <div class="set-group">
+            ${setRow({ icon: 'sound', title: 'Звук нажатия на&nbsp;кнопки', note: settings.sound ? 'Включён' : 'Выключен', side: '<span class="switch" aria-hidden="true"></span>', attrs: `role="switch" aria-checked="${settings.sound}" data-sound` })}
+            ${setRow({ icon: 'globe', title: 'Язык', note: 'Пока только русский', side: langToggle() })}
+            ${setRow({ icon: 'topics', title: 'Темы и&nbsp;подтемы', note: `Рабочих тем: ${workingTopics().length} из&nbsp;${TOPIC_LIST.length}`, go: 'topics' })}
+            ${setRow({ icon: 'info', title: 'О&nbsp;приложении', note: 'Версия, установка, данные и&nbsp;удаление', go: 'about' })}
+            ${setRow({ icon: 'message', title: 'Отзывы', note: 'Письмо автору приложения', href: feedbackHref(), attrs: 'data-feedback' })}
+          </div>
+          <h3 class="set-title">Ещё не&nbsp;работает</h3>
+          <div class="set-group">
+            ${setRow({ icon: 'crown', title: 'Режим Фри/Про', note: 'Сейчас всё открыто, оплаты нет', soon: true })}
+            ${setRow({ icon: 'bell', title: 'Уведомления и&nbsp;тихие часы', note: 'RADAR пока сам ни&nbsp;о&nbsp;чём не&nbsp;напоминает', soon: true })}
+            ${setRow({ icon: 'textsize', title: 'Размер текста и&nbsp;тёмная тема', note: 'Пока один размер и&nbsp;светлый вид', soon: true })}
+            ${setRow({ icon: 'download', title: 'Копия данных', note: 'Перенести на&nbsp;другое устройство пока нельзя', soon: true })}
+          </div>`;
+      }
+
+      /* Дни считаются по календарю устройства, а не по часам: «сегодня» — весь день. */
+      function daysLeft(date) {
+        const [year, month, day] = date.split('-').map(Number);
+        const now = new Date();
+        return Math.round((Date.UTC(year, month - 1, day) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+      }
+
+      function dueText(date) {
+        const left = daysLeft(date);
+        const days = (n) => `${n}\u00A0${plural(n, 'день', 'дня', 'дней')}`;
+        if (left < 0) return ['late', `Срок вышел ${days(-left)} назад`];
+        if (left === 0) return ['late', 'Сегодня последний день'];
+        return [left <= 30 ? 'near' : '', `${plural(left, 'Остался', 'Осталось', 'Осталось')} ${days(left)}`];
+      }
+
+      function renderPassport() {
+        const items = passport.slice().sort((a, b) => a.date.localeCompare(b.date));
+        const list = items.map((item) => {
+          const [state, words] = dueText(item.date);
+          return `
+            <div class="due">
+              <span><span class="set-name">${text(item.type)}${item.label ? `: ${text(item.label)}` : ''}</span>
+              <span class="set-note">До&nbsp;${escapeHtml(shortDate(item.date))}. <span class="${state}">${escapeHtml(words)}</span></span></span>
+              <button type="button" data-forget="${escapeHtml(item.id)}" aria-label="${text(`Удалить: ${item.type}${item.label ? `, ${item.label}` : ''}`)}">Удалить</button>
+            </div>`;
+        }).join('');
+        $('passportBody').innerHTML = `
+          <p class="screen-note">Сроки хранятся только на&nbsp;этом устройстве. Номера документов сюда не&nbsp;пиши: RADAR их не&nbsp;хранит. Напоминаний пока нет&nbsp;— срок виден здесь.</p>
+          ${items.length ? `<div class="set-group">${list}</div>` : '<div class="empty"><strong>Сроков пока нет</strong>Добавь документ и&nbsp;дату&nbsp;— здесь будет видно, сколько осталось.</div>'}
+          <h3 class="set-title">Добавить срок</h3>
+          <form class="set-group form" id="passportForm" novalidate>
+            <label>Документ<select name="type">${DOCUMENTS.map((name) => `<option>${name}</option>`).join('')}</select></label>
+            <label>Подпись, если нужна<input name="label" type="text" maxlength="40" autocomplete="off" placeholder="Например, мой или&nbsp;Анны"></label>
+            <label>Действует до<input name="date" type="date" min="2000-01-01" max="2099-12-31"></label>
+            <div class="save-note" id="passportNote" role="status" hidden></div>
+            <button class="btn primary" type="submit"><span>Добавить</span></button>
+          </form>`;
+      }
+
+      function addDocument(form) {
+        const note = (message) => { $('passportNote').innerHTML = message; $('passportNote').hidden = false; };
+        const label = form.elements.label.value.trim();
+        const date = form.elements.date.value;
+        if (looksLikeNumber(label)) { note('Похоже на&nbsp;номер документа. Его RADAR не&nbsp;хранит: оставь подпись без&nbsp;цифр.'); form.elements.label.focus(); return; }
+        if (!validDate(date)) { note('Укажи дату: день, месяц и&nbsp;год.'); form.elements.date.focus(); return; }
+        if (passport.length >= PASSPORT_MAX) { note(`Больше ${PASSPORT_MAX}&nbsp;сроков не&nbsp;помещается: удали лишние.`); return; }
+        const item = { id: `${Date.now()}-${passport.length}`, type: form.elements.type.value, label, date };
+        /* В другой вкладке могли добавить ещё один срок. */
+        const stored = loadPassport();
+        passport = stored.concat(passport.filter((old) => !stored.some((saved) => saved.id === old.id)), item);
+        const kept = persist(PASSPORT_KEY, passport);
+        renderPassport();
+        if (!kept) note('Устройство не&nbsp;дало сохранить: срок пропадёт после&nbsp;закрытия');
+        else toast('Срок добавлен');
+      }
+
+      function forgetDocument(id) {
+        if (!window.confirm('Удалить этот срок?')) return;
+        passport = loadPassport().concat(passport).filter((item, index, all) => item.id !== id && all.findIndex((other) => other.id === item.id) === index);
+        persist(PASSPORT_KEY, passport);
+        renderPassport();
+      }
+
+      function renderArchive() {
+        const items = journal.slice().sort((a, b) => Date.parse(b.decided_at) - Date.parse(a.decided_at));
+        const months = new Map();
+        items.forEach((item) => {
+          const date = new Date(item.decided_at);
+          const label = Number.isNaN(date.getTime()) ? 'Без даты' : date.toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' }).replace(/\s*г\.$/, '');
+          const name = label[0].toUpperCase() + label.slice(1);
+          if (!months.has(name)) months.set(name, []);
+          months.get(name).push(item);
+        });
+        const list = [...months].map(([name, group]) => `
+          <div class="day-label">${escapeHtml(name)}: принято&nbsp;${group.filter((item) => item.kind === 'accepted').length}, шум&nbsp;${group.filter((item) => item.kind === 'noise').length}</div>
+          <div class="also-list">${group.map((item) => `
+            <button class="also-item" type="button" data-event="${escapeHtml(item.id)}" data-rev="${escapeHtml(item.rev)}">
+              <span><span class="also-title">${text(item.event.title || 'Без заголовка')}</span><br><span class="also-meta">${DECISIONS[item.kind]}, ${escapeHtml(shortDate(item.decided_at))}</span></span>
+              ${icon('next')}
+            </button>`).join('')}</div>`).join('');
+        $('archiveBody').innerHTML = `
+          <h3 class="set-title">Мои решения</h3>
+          ${list || '<div class="empty"><strong>Архив пуст</strong>Здесь останутся все решения, и&nbsp;старше месяца тоже.</div>'}`;
+      }
+
+      function renderTopics() {
+        const working = workingTopics();
+        const known = DATA.topics && typeof DATA.topics === 'object' ? DATA.topics : null;
+        $('topicsBody').innerHTML = `
+          <p class="screen-note">${known ? 'Подтемы приходят вместе с&nbsp;лентой.' : 'Список подтем придёт со&nbsp;следующей проверкой.'} Тема «Готовится» ещё собирает источники.</p>
+          <div class="set-group">${orderedTopics().map((meta) => {
+            const subtopics = known && Array.isArray(known[meta.id]) ? known[meta.id] : [];
+            return `<div class="plain-text">
+              <div class="head"><span class="set-name">${text(meta.name)}</span>${working.includes(meta) ? '<span class="set-note">Работает</span>' : '<span class="soon">Готовится</span>'}</div>
+              ${subtopics.length ? `<ul>${subtopics.map((name) => `<li>${text(subtopicLabel(name))}</li>`).join('')}</ul>` : ''}
+            </div>`;
+          }).join('')}</div>`;
+      }
+
+      function renderAbout() {
+        $('aboutBody').innerHTML = `
+          <div class="set-group">
+            <div class="plain-text"><span class="set-name">RADAR v1.1</span><span class="set-note">Сборка ${BUILD}. Лента от&nbsp;${escapeHtml(formatDate(DATA.generated_at))}</span></div>
+          </div>
+          <h3 class="set-title">Как установить</h3>
+          <div class="set-group">
+            <div class="plain-text"><span class="set-name">iPhone</span>Открой в&nbsp;Safari, нажми «Поделиться», затем «На&nbsp;экран „Домой“».</div>
+            <div class="plain-text"><span class="set-name">Android</span>Открой в&nbsp;Chrome, нажми меню в&nbsp;углу, затем «Установить приложение» или&nbsp;«Добавить на&nbsp;главный экран».</div>
+          </div>
+          <h3 class="set-title">Документы</h3>
+          <div class="set-group">
+            <div class="plain-text"><span class="set-name">Значки</span>Iconoteka, лицензия MIT, © 2026 Oleg Turbaba.</div>
+            ${setRow({ icon: 'info', title: 'Правила и&nbsp;политика', note: 'Документов для&nbsp;пользователей ещё нет', soon: true })}
+          </div>
+          <h3 class="set-title">Данные на&nbsp;этом устройстве</h3>
+          <div class="set-group">
+            <div class="plain-text">Сейф, решения, сроки и&nbsp;настройки не&nbsp;покидают устройство.
+              <ul><li>Записей в&nbsp;сейфе: ${safeItems.length}</li><li>Решений: ${journal.length}</li><li>Сроков в&nbsp;паспорте: ${passport.length}</li><li>Звук нажатий: ${settings.sound ? 'включён' : 'выключен'}</li></ul></div>
+          </div>
+          <button class="btn danger" type="button" data-erase>${icon('trash')}<span>Удалить</span></button>
+          <p class="screen-note">Сотрёт сейф, решения, паспорт и&nbsp;настройки. Вернуть их будет нельзя.</p>`;
+      }
+
+      /* «Удалить»: всё, что приложение хранит на устройстве, — по приставке ключа, чтобы ничего не забыть. */
+      function eraseAll() {
+        if (!window.confirm('Удалить всё, что RADAR хранит на\u00A0этом устройстве: сейф, решения, паспорт и\u00A0настройки? Вернуть их будет нельзя.')) return;
+        let erased = true;
+        try {
+          Object.keys(localStorage).filter((key) => key.startsWith(KEY_PREFIX)).forEach((key) => localStorage.removeItem(key));
+          erased = !Object.keys(localStorage).some((key) => key.startsWith(KEY_PREFIX));
+        } catch {
+          erased = false;
+        }
+        safeItems = [];
+        journal = [];
+        passport = [];
+        settings = { sound: false };
+        safeVolatile = false;
+        journalVolatile = false;
+        updateSafeCount();
+        renderAbout();
+        toast(erased ? 'Данные удалены' : 'Устройство не\u00A0дало стереть данные');
+      }
+
+      /* Звук нажатия: короткий щелчок, синтезируется на месте (Web Audio), файлов нет. */
+      let audio = null;
+      function clickSound() {
+        if (!settings.sound) return;
+        try {
+          audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+          if (audio.state === 'suspended') audio.resume();
+          const start = audio.currentTime;
+          const tone = audio.createOscillator();
+          const volume = audio.createGain();
+          tone.type = 'triangle';
+          tone.frequency.setValueAtTime(1400, start);
+          tone.frequency.exponentialRampToValueAtTime(500, start + 0.03);
+          volume.gain.setValueAtTime(0.12, start);
+          volume.gain.exponentialRampToValueAtTime(0.0001, start + 0.05);
+          tone.connect(volume);
+          volume.connect(audio.destination);
+          tone.start(start);
+          tone.stop(start + 0.06);
+        } catch { /* звука нет — приложение работает дальше */ }
+      }
+
+      function toggleSound() {
+        settings = { ...settings, sound: !settings.sound };
+        const kept = persist(SETTINGS_KEY, settings);
+        renderSettings();
+        $('settingsBody').querySelector('[data-sound]').focus({ preventScroll: true });
+        clickSound();
+        if (!kept) toast('Выбор не\u00A0сохранится после\u00A0закрытия');
+      }
+
+      const RENDER = {
+        dashboard: renderDashboard, safe: renderSafe, journal: renderJournal, settings: renderSettings,
+        passport: renderPassport, archive: renderArchive, topics: renderTopics, about: renderAbout
+      };
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      /* Решение по карточке: запись в журнал сразу, карточка уезжает в сторону решения, под ней смыкается место. */
+      function decide(event, kind, box) {
+        setDecision(event, kind);
+        const done = () => {
+          const focused = box && box.contains(document.activeElement);
+          const index = box ? [...document.querySelectorAll('.card-box')].indexOf(box) : -1;
+          redrawScreen();
+          if (focused) {
+            const left = [...document.querySelectorAll('.screen.active .card-item')];
+            (left[Math.min(index, left.length - 1)] || document.querySelector('.screen.active .back')).focus({ preventScroll: true });
+          }
+        };
+        if (box && !reducedMotion.matches) {
+          const face = box.querySelector('.card-face');
+          const height = box.offsetHeight;
+          box.classList.add('settle', kind === 'accepted' ? 'to-accepted' : 'to-noise');
+          requestAnimationFrame(() => { face.style.transform = `translateX(${kind === 'accepted' ? '' : '-'}105%)`; });
+          setTimeout(() => {
+            box.style.height = `${height}px`;
+            box.classList.add('leave');
+            requestAnimationFrame(() => { box.style.height = '0px'; });
+          }, 190);
+          setTimeout(done, 370);
+        } else if (box) done();
+        toast(kind === 'accepted' ? 'Принято: карточка в\u00A0ленте решений' : 'Шум: карточка убрана из\u00A0ленты', () => {
+          setDecision(event, null);
+          redrawScreen();
+        });
+      }
+
+      function undecide(event) {
+        const back = inFeed(event);
+        setDecision(event, null);
+        toast(back ? 'Карточка снова в\u00A0ленте' : 'Решение убрано');
+      }
+
+      /* ---------- Свайп ----------
+         Влево — «Шум», вправо — «Принято». Движение вбок узнаётся после 10 px и только если оно заметно
+         горизонтальнее; у краёв экрана (24 px) свайп не начинается: там системный жест «Назад». */
+      const SWIPE_EDGE = 24;
+      const SWIPE_LOCK = 10;
+      let swipe = null;
+      let swipeEndedAt = 0;
+
+      function swipeLimit(box) {
+        return Math.min(120, box.offsetWidth * 0.35);
+      }
+
+      function swipeReset(animate) {
+        if (!swipe) return;
+        const { box, face } = swipe;
+        box.classList.remove('ready');
+        if (animate) box.classList.add('settle');
+        face.style.transform = '';
+        setTimeout(() => box.classList.remove('settle', 'to-accepted', 'to-noise'), animate ? 210 : 0);
+        swipe = null;
+      }
+
+      document.addEventListener('pointerdown', (event) => {
+        const box = event.target.closest && event.target.closest('[data-swipe]');
+        if (swipe) swipeReset(true);
+        if (!box || !event.isPrimary || event.button !== 0 || box.classList.contains('settle')) return;
+        if (event.clientX < SWIPE_EDGE || event.clientX > window.innerWidth - SWIPE_EDGE) return;
+        swipe = { box, face: box.querySelector('.card-face'), pointer: event.pointerId, x: event.clientX, y: event.clientY, dx: 0, locked: false, trail: [] };
+      });
+      document.addEventListener('pointermove', (event) => {
+        if (!swipe || event.pointerId !== swipe.pointer) return;
+        const dx = event.clientX - swipe.x;
+        const dy = event.clientY - swipe.y;
+        if (!swipe.locked) {
+          if (Math.abs(dy) > SWIPE_LOCK && Math.abs(dy) >= Math.abs(dx)) { swipe = null; return; }
+          if (Math.abs(dx) < SWIPE_LOCK || Math.abs(dx) < Math.abs(dy) * 1.3) return;
+          swipe.locked = true;
+          swipe.start = dx;
+          try { swipe.box.setPointerCapture(event.pointerId); } catch { /* указатель уже отпущен */ }
+        }
+        /* Отсчёт от точки узнавания: карточка не прыгает на первые 10 px. */
+        swipe.dx = dx - swipe.start;
+        swipe.trail.push([event.timeStamp, swipe.dx]);
+        if (swipe.trail.length > 6) swipe.trail.shift();
+        swipe.face.style.transform = `translateX(${swipe.dx}px)`;
+        swipe.box.classList.toggle('to-accepted', swipe.dx > 0);
+        swipe.box.classList.toggle('to-noise', swipe.dx < 0);
+        swipe.box.classList.toggle('ready', Math.abs(swipe.dx) >= swipeLimit(swipe.box));
+      });
+      document.addEventListener('pointerup', (event) => {
+        if (!swipe || event.pointerId !== swipe.pointer) return;
+        if (!swipe.locked) { swipe = null; return; }
+        swipeEndedAt = Date.now();
+        const { box, dx, trail } = swipe;
+        const [firstTime, firstX] = trail[0];
+        const speed = (dx - firstX) / Math.max(1, event.timeStamp - firstTime);
+        const flick = Math.abs(dx) > 40 && Math.abs(speed) > 0.5 && Math.sign(speed) === Math.sign(dx);
+        const item = findEvent(box.dataset.swipe);
+        if (item && (Math.abs(dx) >= swipeLimit(box) || flick)) {
+          box.classList.remove('ready');
+          swipe = null;
+          decide(item, dx > 0 ? 'accepted' : 'noise', box);
+        } else swipeReset(true);
+      });
+      /* Браузер забрал движение себе (прокрутка, системный жест) — карточка возвращается на место. */
+      document.addEventListener('pointercancel', (event) => { if (swipe && event.pointerId === swipe.pointer) swipeReset(true); });
+      /* Нажатие, которым закончился свайп, карточку не открывает. */
+      document.addEventListener('click', (event) => {
+        if (Date.now() - swipeEndedAt < 350 && event.target.closest('.card-box')) { event.preventDefault(); event.stopPropagation(); }
+      }, true);
+
+      function openEvent(eventId, revision) {
+        const event = findEvent(eventId, revision);
+        if (!event) return;
         const placement = event.primary;
-        const topic = placement.topic;
+        const made = decisionOf(event);
         const blocks = [
-          ['Что изменилось', event.what_changed],
+          /* У срочного события статус «Обновление» вытеснен бейджем «Срочно» — называем его здесь. */
+          [statusKey(event) === 'urgent' && event.change_type === 'update' ? 'Обновление: что изменилось' : 'Что изменилось', event.what_changed],
           ['На кого влияет', placement.who_affected],
           ['Что сделать', placement.what_to_do]
         ].filter(([, value]) => value);
@@ -1187,44 +2092,21 @@
               text(`${topicName(item.topic)}: ${subtopicLabel(item.subtopic)}`)
             )).join('\n')}</div></div>`
           : '';
-        /* Всё, что убрано с карточки: подтема, стадия, гео, релевантность, горизонт, уверенность, изменение. */
-        /* «Повтор» не стоит рядом с «Обновление» и «Впервые»: у события из истории остаётся только «Повтор». */
-        const repeatHidesChange = event.change_type === 'update' || event.change_type === 'new';
-        const change = isRepeat(event)
-          ? [repeatHidesChange ? '' : CHANGE_LABELS[event.change_type], 'Повтор'].filter(Boolean).join(', ')
-          : CHANGE_LABELS[event.change_type];
-        const rows = [
-          ['Срочность', severityOf(event) === 'red' ? 'Срочно' : 'Важно'],
-          ['Тема', commonEvents().includes(event) ? COMMON.name : topicName(topic)],
-          ['Подтема', subtopicLabel(placement.subtopic)],
-          ['Изменение', change],
-          ['Стадия', STAGE_LABELS[event.stage]],
-          ['География', geoLabel(event.geo)],
-          ['Влияние', RELEVANCE_LABELS[event.relevance]],
-          ['Горизонт', HORIZON_LABELS[event.horizon]],
-          ['Уверенность', CONFIDENCE_LABELS[event.confidence]],
-          ['Впервые в\u00A0RADAR', event.first_seen ? formatDate(event.first_seen) : ''],
-          ['Источник', sourceLabel(event)],
-          /* Сигнал СМИ — не первоисточник: говорим об этом прямо в подробностях. */
-          ['Статус источника', event.signal_type === 'media_signal' ? 'Независимая редакция. Проверьте в\u00A0первоисточнике' : ''],
-          ['Опубликовано', formatDate(event.source_published_at)]
-        ].filter(([, value]) => value);
-        const details = `
-          <div class="block">
-            <div class="block-label">Подробности</div>
-            <dl class="details">${rows.map(([label, value]) => `<dt>${escapeHtml(label)}</dt><dd>${text(value)}</dd>`).join('')}</dl>
-          </div>`;
         const sourceLink = safeUrl(event.url)
-          ? `<a class="btn" href="${escapeHtml(safeUrl(event.url))}" target="_blank" rel="noopener noreferrer"><span>Открыть источник</span></a>`
+          ? `<a class="btn" href="${escapeHtml(safeUrl(event.url))}" target="_blank" rel="noopener noreferrer" aria-label="${text(`Открыть источник: ${sourceLabel(event)}`)}"><span>Открыть источник</span></a>`
           : '';
         const saved = isEventSaved(event);
         currentEvent = event.event_id;
+        currentRevision = revision;
         $('sheet').innerHTML = `
           <div class="sheet-head">
             <h3 id="sheetTitle">${text(event.title || 'Без заголовка')}</h3>
             <button class="close" type="button" data-close aria-label="Закрыть">${icon('close')}</button>
           </div>
           ${badges(event)}
+          ${statusLine(event)}
+          ${inFeed(event) ? '' : `<p class="past-note">Карточка из&nbsp;ленты за&nbsp;${escapeHtml(shortDate(event.shown_at || event.detected_at))}</p>`}
+          ${changeBlock(event)}
           ${blocks.map(([label, value]) => `
             <div class="block">
               <div class="block-label">${escapeHtml(label)}</div>
@@ -1233,7 +2115,10 @@
           ${quote}
           ${marker}
           ${also}
-          ${details}
+          <div class="decide">
+            ${decideButtons(event)}
+            ${made ? undecideButton(made) : ''}
+          </div>
           <div class="actions">
             ${sourceLink}
             <button class="btn ${saved ? 'saved' : 'primary'}${sourceLink ? '' : ' wide'}" type="button" data-save="${escapeHtml(event.event_id)}">${saveLabel(saved)}</button>
@@ -1249,6 +2134,24 @@
         /* Картинка для пересылки собирается заранее: системное окно «Поделиться» открывается только
            сразу после нажатия, ждать сборку в этот момент нельзя. */
         prepareShare(event);
+      }
+
+      /* Ссылка на событие, которого нет ни в ленте, ни в последних днях: честно говорим об этом. */
+      function openMissing() {
+        const feed = feedState();
+        const [title, note] = feed === 'missing' ? FEED_TEXT.missing
+          : ['Этой карточки уже нет', 'Пересланная карточка открывается неделю. Свежие события&nbsp;— на&nbsp;дашборде.'];
+        currentEvent = MISSING;
+        $('sheet').innerHTML = `
+          <div class="sheet-head">
+            <h3 id="sheetTitle">${title}</h3>
+            <button class="close" type="button" data-close aria-label="Закрыть">${icon('close')}</button>
+          </div>
+          <p class="sheet-text">${note}</p>
+          <div class="actions"><button class="btn primary wide" type="button" data-close><span>Открыть дашборд</span></button></div>`;
+        $('modal').classList.add('open');
+        $('modal').setAttribute('aria-hidden', 'false');
+        $('sheet').focus({ preventScroll: true });
       }
 
       function closeModal() {
@@ -1282,15 +2185,15 @@
       /* ---------- Переслать ----------
          Карточка для пересылки — картинка 1080×1350, нарисованная здесь же на canvas: без сети и библиотек.
          На ней только то, что есть в событии: бейджи, заголовок, «Что сделать», источник и дата.
-         Чужих логотипов, выдуманных чисел и реферальных меток нет; ссылка в тексте — только на первоисточник. */
+         Вместе с картинкой уходит одна ссылка — на это же событие в RADAR. Первоисточник — уже внутри RADAR. */
       const SHARE_W = 1080;
       const SHARE_H = 1350;
       const SHARE_FILE = 'radar-card.png';
-      /* Слоган владельца от 27.12.2026: тот же в шапке, манифесте, README и в тексте для пересылки. */
+      /* Слоган владельца от 27.12.2026: тот же в шапке, манифесте, README и на карточке для пересылки. */
       const SHARE_SLOGAN = 'Твой личный ассистент по\u00A0событиям';
       const BADGE_VARS = {
         verified: 'verified', early_warning: 'early', forecast: 'forecast', platform_update: 'platform', media_signal: 'media',
-        urgent: 'urgent', repeat: 'repeat', update: 'update', removal: 'removal', operational: 'operational'
+        urgent: 'urgent', new: 'new', update: 'update', removal: 'removal', operational: 'operational'
       };
       let shareJob = null;
       let shareOpener = null;
@@ -1301,42 +2204,26 @@
         return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
       }
 
-      /* Ссылка на первоисточник без рекламных меток, если они пришли в ленте вместе с адресом. */
-      function withoutTracking(value) {
-        if (!value) return '';
-        const url = new URL(value);
-        [...url.searchParams.keys()]
-          .filter((key) => /^(utm_|fbclid$|gclid$|yclid$)/i.test(key))
-          .forEach((key) => url.searchParams.delete(key));
-        return url.href;
-      }
-
-      /* Что уходит на карточку и в текст. Нет «Что сделать» — берётся «Что изменилось»; нет и его — блока нет. */
+      /* Что рисуется на карточке. Нет «Что сделать» — берётся «Что изменилось»; нет и его — блока нет. */
       function shareData(event) {
         const placement = event.primary || {};
         const todo = String(placement.what_to_do || '').trim();
         const changed = String(event.what_changed || '').trim();
-        const url = withoutTracking(safeUrl(event.url));
-        const named = Object.hasOwn(SOURCE_NAMES, event.source_id) || Boolean(url);
+        const named = Object.hasOwn(SOURCE_NAMES, event.source_id) || Boolean(safeUrl(event.url));
         const published = Date.parse(event.source_published_at);
         return {
           title: String(event.title || 'Без заголовка').trim(),
           body: todo ? ['Что сделать', todo] : (changed ? ['Что изменилось', changed] : null),
           source: named ? sourceLabel(event) : '',
-          date: Number.isNaN(published) ? '' : shortDate(event.source_published_at),
-          url
+          date: Number.isNaN(published) ? '' : shortDate(event.source_published_at)
         };
       }
 
-      function shareText(event, withUrl = true) {
-        const data = shareData(event);
-        return [
-          data.title,
-          data.body ? `${data.body[0]}: ${data.body[1]}` : '',
-          data.source ? `Источник: ${[data.source, data.date].filter(Boolean).join(', ')}` : '',
-          withUrl ? data.url : '',
-          `RADAR — ${SHARE_SLOGAN[0].toLowerCase()}${SHARE_SLOGAN.slice(1)}`
-        ].filter(Boolean).join('\n');
+      /* Весь текст пересылки — одна ссылка: адрес самого приложения и номер события. */
+      function shareLink(event) {
+        const url = new URL('./', window.location.href);
+        url.searchParams.set('event', event.event_id);
+        return url.href;
       }
 
       /* Перенос по словам с ограничением строк. Неразрывные пробелы не рвутся; слово длиннее строки
@@ -1528,36 +2415,32 @@
         return promise;
       }
 
-      /* «Переслать»: системное окно «Поделиться» с картинкой; не берёт файл — текст и ссылка;
-         нет системного окна — лист с картинкой, «Скачать картинку» и «Скопировать текст».
+      /* «Переслать»: системное окно «Поделиться» с картинкой и ссылкой; не берёт файл — только ссылка;
+         нет системного окна — лист с картинкой, «Скачать картинку» и «Копировать ссылку».
+         Поля title нет намеренно: часть приложений дописывает его к сообщению второй строкой.
          Отмена пользователем — не ошибка: ничего не показываем. */
       async function shareEvent(eventId) {
-        const event = EVENTS.find((item) => item.event_id === eventId);
-        if (!event || !event.primary) return;
-        const data = shareData(event);
+        const event = findEvent(eventId, currentRevision);
+        if (!event) return;
+        const link = shareLink(event);
         const blob = await prepareShare(event);
         if (typeof navigator.share === 'function') {
           let payload = null;
           if (blob && typeof navigator.canShare === 'function' && typeof File === 'function') {
             try {
               const file = new File([blob], SHARE_FILE, { type: 'image/png' });
-              if (navigator.canShare({ files: [file] })) payload = { files: [file], title: data.title, text: shareText(event) };
-            } catch { /* файл не принимается — пойдёт текст */ }
-          }
-          if (!payload) {
-            payload = data.url
-              ? { title: data.title, text: shareText(event, false), url: data.url }
-              : { title: data.title, text: shareText(event) };
+              if (navigator.canShare({ files: [file] })) payload = { files: [file], text: link };
+            } catch { /* файл не принимается — пойдёт ссылка */ }
           }
           try {
-            await navigator.share(payload);
+            await navigator.share(payload || { url: link });
             return;
           } catch (error) {
             if (error && error.name === 'AbortError') return;
           }
         }
         if (currentEvent !== eventId || (history.state && history.state.share)) return;
-        go({ ...currentView(), event: eventId, share: true });
+        go({ ...currentView(), event: eventId, rev: currentRevision, share: true });
       }
 
       function shareNote(message, ok) {
@@ -1569,7 +2452,7 @@
       }
 
       function openShare(eventId) {
-        const event = EVENTS.find((item) => item.event_id === eventId);
+        const event = findEvent(eventId, currentRevision);
         const modal = $('shareModal');
         if (!event || (modal.classList.contains('open') && sharedEvent === eventId)) return;
         /* Safari не ставит фокус на нажатую кнопку, поэтому возвращаем его на «Переслать» по имени. */
@@ -1581,13 +2464,13 @@
         preview.alt = typo(`Карточка для пересылки: ${shareData(event).title}`);
         download.removeAttribute('href');
         download.setAttribute('aria-disabled', 'true');
-        $('shareText').value = shareText(event);
+        $('shareText').value = shareLink(event);
         $('shareText').hidden = true;
         shareNote('', false);
         prepareShare(event).then((blob) => {
           if (sharedEvent !== eventId) return;
           if (!blob) {
-            shareNote('Картинку собрать не&nbsp;удалось. Текст можно скопировать', false);
+            shareNote('Картинку собрать не&nbsp;удалось. Ссылку можно скопировать', false);
             return;
           }
           if (shareUrl) URL.revokeObjectURL(shareUrl);
@@ -1617,7 +2500,7 @@
       }
 
       /* Копирование: буфер обмена; не дал — старый способ через выделение; не вышло и так —
-         честно говорим и показываем текст выделенным, чтобы скопировать вручную. */
+         честно говорим и показываем ссылку выделенной, чтобы скопировать вручную. */
       async function copyShare() {
         const area = $('shareText');
         let copied = false;
@@ -1633,13 +2516,13 @@
           if (copied) $('shareCopy').focus({ preventScroll: true });
         }
         if (copied) {
-          shareNote('Текст скопирован', true);
+          shareNote('Ссылка скопирована', true);
           return;
         }
         area.hidden = false;
         area.focus({ preventScroll: true });
         area.select();
-        shareNote('Скопировать не&nbsp;удалось. Текст ниже выделен&nbsp;— скопируй его вручную', false);
+        shareNote('Скопировать не&nbsp;удалось. Ссылка ниже выделена&nbsp;— скопируй её вручную', false);
       }
 
       function isEventSaved(event) {
@@ -1647,8 +2530,8 @@
       }
 
       function saveEvent(eventId) {
-        const event = EVENTS.find((item) => item.event_id === eventId);
-        if (!event || !event.primary) return;
+        const event = findEvent(eventId, currentRevision);
+        if (!event) return;
         const placement = event.primary;
         if (isEventSaved(event)) {
           saveNote(safeVolatile ? SAVE_NOTE : 'Уже в&nbsp;сейфе', !safeVolatile);
@@ -1712,32 +2595,45 @@
       }
 
       let toastTimer = null;
-      function toast(message) {
+      let toastUndo = null;
+      function toast(message, undo = null) {
         const el = $('toast');
-        el.textContent = message;
+        toastUndo = undo;
+        $('toastText').textContent = message;
+        $('toastUndo').hidden = !undo;
+        el.classList.toggle('action', Boolean(undo));
         el.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+        toastTimer = setTimeout(hideToast, undo ? 5000 : 1800);
+      }
+
+      function hideToast() {
+        $('toast').classList.remove('show');
+        toastUndo = null;
       }
 
       /* Экраны и окно события живут в истории браузера: системная «Назад» закрывает
          окно или тему, а не всё приложение. */
+      const SCREENS = ['safe', 'journal', 'settings', 'passport', 'archive', 'topics', 'about'];
       function show(state) {
         const view = state || { screen: 'dashboard' };
         if (view.screen === 'topic' && topicMeta(view.topic)) {
           if (currentTopic !== view.topic || !$('screen-topic').classList.contains('active')) openTopic(view.topic);
         } else {
-          const name = view.screen === 'safe' ? 'safe' : 'dashboard';
+          const name = SCREENS.includes(view.screen) ? view.screen : 'dashboard';
           currentTopic = null;
           if (!$('screen-' + name).classList.contains('active')) showScreen(name);
         }
         /* Открытое окно того же события не перерисовывается: фокус и прокрутка остаются на месте. */
         if (!view.event) closeModal();
-        else if (currentEvent !== view.event || !$('modal').classList.contains('open')) openEvent(view.event);
+        else if (view.event === MISSING) { if (currentEvent !== MISSING) openMissing(); }
+        else if (currentEvent !== view.event || !$('modal').classList.contains('open')) openEvent(view.event, view.rev);
         if (view.event && view.share && currentEvent === view.event) openShare(view.event); else closeShare();
+        if (screenStale && !view.event) redrawScreen();
       }
 
       function go(state) {
+        hideToast();
         history.pushState({ ...state, inApp: true }, '');
         show(state);
       }
@@ -1749,28 +2645,45 @@
 
       function currentView() {
         if ($('screen-topic').classList.contains('active') && currentTopic) return { screen: 'topic', topic: currentTopic };
-        return { screen: $('screen-safe').classList.contains('active') ? 'safe' : 'dashboard' };
+        return { screen: SCREENS.find((name) => $('screen-' + name).classList.contains('active')) || 'dashboard' };
       }
 
       window.addEventListener('popstate', (event) => show(event.state));
 
       /* Одно делегирование на все нажатия: плитки, пункты Пульса, карточки, кнопки окна и сейфа. */
       document.addEventListener('click', (event) => {
-        const target = event.target.closest('[data-close], [data-save], [data-share], [data-copy], [data-remove], [data-topic-open], [data-event]');
+        const target = event.target.closest('[data-close], [data-save], [data-share], [data-copy], [data-remove], [data-topic-open], [data-event], [data-decide], [data-undecide], [data-go], [data-back], [data-tab], [data-sound], [data-lang], [data-forget], [data-erase]');
         if (!target) return;
+        if (target.hasAttribute('data-decide') || target.hasAttribute('data-undecide')) {
+          const item = findEvent(target.dataset.id, target.dataset.rev);
+          if (!item) return;
+          const inWindow = $('modal').contains(target);
+          if (target.hasAttribute('data-undecide')) undecide(item);
+          else decide(item, target.dataset.decide, inWindow ? null : target.closest('.card-box'));
+          if (inWindow) { screenStale = true; goBack(); }
+          else if (target.hasAttribute('data-undecide')) redrawScreen();
+          return;
+        }
         if (target.hasAttribute('data-close')) goBack();
         else if (target.hasAttribute('data-save')) saveEvent(target.dataset.save);
         else if (target.hasAttribute('data-share')) shareEvent(target.dataset.share);
         else if (target.hasAttribute('data-copy')) copyShare();
         else if (target.hasAttribute('data-remove')) removeSafe(target.dataset.remove);
+        else if (target.hasAttribute('data-back')) goBack();
+        else if (target.hasAttribute('data-sound')) toggleSound();
+        else if (target.hasAttribute('data-lang')) { if (target.dataset.lang === 'en') toast('EN\u00A0— скоро. Пока только русский'); }
+        else if (target.hasAttribute('data-forget')) forgetDocument(target.dataset.forget);
+        else if (target.hasAttribute('data-erase')) eraseAll();
+        else if (target.hasAttribute('data-go')) go({ screen: target.dataset.go });
+        else if (target.hasAttribute('data-tab')) { journalTab = target.dataset.tab; renderJournal(); $('journalTabs').querySelector('.primary').focus(); }
         else if (target.dataset.topicOpen) go({ screen: 'topic', topic: target.dataset.topicOpen });
-        else if (target.hasAttribute('data-event')) go({ ...currentView(), event: target.dataset.event });
+        else if (target.hasAttribute('data-event')) go({ ...currentView(), event: target.dataset.event, rev: target.dataset.rev });
       });
       document.addEventListener('keydown', (event) => {
         if (!$('modal').classList.contains('open')) {
           if ((event.key === 'Enter' || event.key === ' ') && event.target.matches && event.target.matches('.card-item')) {
             event.preventDefault();
-            go({ ...currentView(), event: event.target.dataset.event });
+            go({ ...currentView(), event: event.target.dataset.event, rev: event.target.dataset.rev });
           }
           return;
         }
@@ -1792,9 +2705,14 @@
         if (state && state.inApp && (state.screen !== 'dashboard' || state.event)) go({ screen: 'dashboard' });
       });
       $('safeBtn').addEventListener('click', () => { if (!$('screen-safe').classList.contains('active')) go({ screen: 'safe' }); });
+      $('settingsBtn').addEventListener('click', () => { if (!$('screen-settings').classList.contains('active')) go({ screen: 'settings' }); });
+      document.addEventListener('submit', (event) => { if (event.target.id === 'passportForm') { event.preventDefault(); addDocument(event.target); } });
+      /* Щелчок на любое нажатие кнопки, карточки или ссылки-кнопки; переключатель звука щёлкает сам. */
+      document.addEventListener('click', (event) => { if (event.target.closest('button:not([data-sound]), a.btn, [role="button"]')) clickSound(); });
       $('topicBack').addEventListener('click', goBack);
       $('safeBack').addEventListener('click', goBack);
       $('clearSafe').addEventListener('click', clearSafe);
+      $('toastUndo').addEventListener('click', () => { const undo = toastUndo; hideToast(); if (undo) undo(); });
       $('modal').addEventListener('click', (event) => {
         if (event.target === $('modal')) goBack();
       });
@@ -1815,6 +2733,7 @@
         const redraw = () => {
           if ($('screen-dashboard').classList.contains('active')) renderDashboard();
           else if (currentTopic && !$('modal').classList.contains('open')) openTopic(currentTopic);
+          else if (['topics', 'about', 'settings'].includes(currentView().screen)) redrawScreen();
         };
         script.onload = () => {
           done();
@@ -1830,18 +2749,32 @@
       }
       document.addEventListener('visibilitychange', refreshFeed);
       window.addEventListener('online', refreshFeed);
-      /* Сейф изменили в другой вкладке. */
+      /* Сейф или решения изменили в другой вкладке. */
       window.addEventListener('storage', (event) => {
-        if (event.key !== SAFE_KEY) return;
-        safeItems = loadSafe();
-        renderSafe();
+        if (event.key === SAFE_KEY) {
+          safeItems = loadSafe();
+          renderSafe();
+        }
+        if (event.key === JOURNAL_KEY) {
+          journal = loadJournal();
+          if ($('modal').classList.contains('open')) screenStale = true; else redrawScreen();
+        }
+        if (event.key === PASSPORT_KEY) passport = loadPassport();
+        if (event.key === SETTINGS_KEY) settings = loadSettings();
+        /* Форму со вписанной датой не перерисовываем: новый срок появится при следующем открытии. */
+        if ((event.key === PASSPORT_KEY || event.key === SETTINGS_KEY) && ['settings', 'about'].includes(currentView().screen)) redrawScreen();
       });
 
       readFeed();
-      history.replaceState(null, '');
+      document.querySelector('[data-lang-slot]').outerHTML = langToggle();
+      /* Пересланная ссылка ?event=<номер>: окно события поверх дашборда, «Назад» ведёт на дашборд.
+         Номер из адреса сразу убирается: при следующем открытии окно само не появится. */
+      const asked = new URLSearchParams(window.location.search).get('event');
+      history.replaceState(null, '', window.location.pathname);
       renderDashboard();
       renderSafe();
       updateSafeCount();
+      if (asked) go({ screen: 'dashboard', event: findEvent(asked) ? asked : MISSING });
 
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
