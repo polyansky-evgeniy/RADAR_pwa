@@ -1,12 +1,738 @@
 window.RADAR_V1_DATA = {
   "schema": "v1.1",
-  "generated_at": "2026-12-29T05:59:39Z",
-  "processed": 30,
-  "kept": 12,
-  "dropped": 18,
-  "kept_messages": 12,
-  "deduped": 0,
+  "generated_at": "2026-12-30T05:10:02Z",
+  "processed": 44,
+  "kept": 20,
+  "dropped": 19,
+  "kept_messages": 25,
+  "deduped": 1,
+  "unchanged": 4,
+  "held_urgent": 0,
+  "unchanged_forecasts": 4,
+  "topics": {
+    "work": [
+      "Фриланс, Самозанятые и ИП",
+      "Найм и ТК",
+      "Площадки и Маркетплейсы",
+      "Рынок и ИИ в работе"
+    ],
+    "money": [
+      "Переводы и Платежки",
+      "Банки, Вклады и Кредиты",
+      "Инвестиции, Пенсии и Активы",
+      "Крипта и Валюта"
+    ],
+    "digital": [
+      "Киберзащита и Мошенники",
+      "ИИ и Софт",
+      "Блокировки и Доступ",
+      "Связь и Подписки"
+    ],
+    "home": [
+      "ЖКХ и Счета",
+      "Ипотека и Покупка",
+      "Аренда и Ремонт",
+      "Выплаты и Пособия",
+      "Родительство и декрет",
+      "Детская безопасность"
+    ],
+    "health": [
+      "Лекарства и Аптеки",
+      "Медицина и Страховки",
+      "Санитарная обстановка"
+    ],
+    "travel": [
+      "Визы и Границы",
+      "Налоговое резидентство",
+      "Авиа и Страховки"
+    ],
+    "auto": [
+      "Права и регистрация",
+      "Страховка и техосмотр",
+      "Дороги, штрафы, топливо и зарядки"
+    ],
+    "documents": [
+      "Гражданство и паспорта",
+      "ВНЖ/ПМЖ",
+      "Документы, апостиль и ID"
+    ],
+    "education": [
+      "Школы и детсады",
+      "Вузы и приём",
+      "Студенческая мобильность и стипендии"
+    ]
+  },
   "events": [
+    {
+      "id": "polymarket_politics-cfcf22adbac4ce09",
+      "event_id": "polymarket-us-cuba-effective-ceasefire-continues-through",
+      "source_id": "polymarket_politics",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "forecast",
+      "change_type": "new",
+      "stage": null,
+      "relevance": "systemic",
+      "horizon": "weeks_1_4",
+      "confidence": "medium",
+      "detected_at": "2026-12-30T05:06:17Z",
+      "first_seen": "2026-12-30T05:06:17Z",
+      "source_updated_at": "2026-12-30T05:06:26Z",
+      "source_published_at": "2026-12-30T05:06:26Z",
+      "geo": "GLOBAL",
+      "url": "https://polymarket.com/event/us-cuba-effective-ceasefire-continues-through",
+      "title": "Polymarket: вероятность сохранения перемирия США и Кубы до 15 января — 66,5%",
+      "what_changed": "На прогнозном рынке Polymarket вероятность того, что эффективное перемирие США и Кубы продлится до 15 января 2027 года, оценивается в 66,5%, до 31 января — в 59,5%. Рынок разрешается по факту квалифицирующего военного удара США по Кубе; это рыночная вероятность, а не факт и не инвестиционная рекомендация.",
+      "source_quote": "US x Cuba effective ceasefire continues through January 15, 2027?: Yes 66.5%, No 33.5% (до 2027-01-16T04:59:00Z)",
+      "placements": [
+        {
+          "topic": "pulse",
+          "subtopic": "Пульс дня • 🌍 Мир и регион",
+          "severity": "yellow",
+          "who_affected": "Люди, следящие за ситуацией вокруг Кубы и США, и путешественники, планирующие поездки в регион",
+          "what_to_do": "Сверяйте рыночную вероятность с официальными сообщениями США и Кубы и учитывайте её как оценку, а не как подтверждённый факт",
+          "safe_marker": "Polymarket: перемирие США и Кубы до 15 января — 66,5%"
+        }
+      ],
+      "shown_at": "2026-12-30T05:10:02Z"
+    },
+    {
+      "id": "polymarket_economy-daaf160967e024b5",
+      "event_id": "polymarket-fed-decision-in-june-2027",
+      "source_id": "polymarket_economy",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "forecast",
+      "change_type": "new",
+      "stage": null,
+      "relevance": "systemic",
+      "horizon": "months_1_12",
+      "confidence": "medium",
+      "detected_at": "2026-12-30T05:06:17Z",
+      "first_seen": "2026-12-30T05:06:17Z",
+      "source_updated_at": "2026-12-30T05:06:26Z",
+      "source_published_at": "2026-12-30T05:06:26Z",
+      "geo": "GLOBAL",
+      "url": "https://polymarket.com/event/fed-decision-in-june-2027",
+      "title": "Polymarket: вероятность сохранения ставки ФРС в июне 2027 года — 61,5%",
+      "what_changed": "Прогнозный рынок Polymarket оценивает вероятность сохранения ставки ФРС после заседания 9 июня 2027 года в 61,5%, повышения на 25 б.п. — в 26,5%, снижения на 25 б.п. — в 5,0%. Объём торгов за 24 часа — около 31,5 тыс., ликвидность — около 824 тыс.",
+      "source_quote": "Will there be no change in Fed interest rates after the June 2027 meeting?: Yes 61.5%, No 38.5% (до 2027-06-09T23:59:00Z)",
+      "placements": [
+        {
+          "topic": "pulse",
+          "subtopic": "Пульс дня • 🌍 Мировая экономика",
+          "severity": "yellow",
+          "who_affected": "Инвесторы, вкладчики и заёмщики, чувствительные к ставке ФРС и курсу доллара",
+          "what_to_do": "Проверить вероятности и правила разрешения рынка на странице Polymarket и сверить с официальным календарём FOMC; это рыночная оценка, а не факт и не инвестиционная рекомендация",
+          "safe_marker": "Polymarket: ставка ФРС в июне 2027 без изменений — 61,5%"
+        }
+      ],
+      "shown_at": "2026-12-30T05:10:02Z"
+    },
+    {
+      "id": "fed_gov-14bcef6f72ba53f4",
+      "event_id": "us-cra-asset-size-thresholds-2027",
+      "source_id": "fed_gov",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "new",
+      "stage": "adopted",
+      "relevance": "systemic",
+      "horizon": "months_1_12",
+      "confidence": null,
+      "detected_at": "2026-12-30T05:06:17Z",
+      "first_seen": "2026-12-30T05:06:17Z",
+      "source_updated_at": "2026-12-29T19:00:00Z",
+      "source_published_at": "2026-12-29T19:00:00Z",
+      "geo": "GLOBAL",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261229a.htm",
+      "title": "США обновили пороги активов для малых банков по CRA на 2027 год",
+      "what_changed": "ФРС и FDIC утвердили пороги активов по CRA на 2027 год: малый банк — менее $1,707 млрд, промежуточный малый банк — от $426 млн до $1,707 млрд. Пороги действуют с 1 января по 31 декабря 2027 года и скорректированы на рост CPI-W на 3,49%.",
+      "source_quote": "A small bank is an institution that, as of December 31 of either of the prior two calendar years, had assets of less than $1.707 billion.",
+      "placements": [
+        {
+          "topic": "money",
+          "subtopic": "Банки, Вклады и Кредиты",
+          "severity": "yellow",
+          "who_affected": "Банки США и их клиенты, а также финансовые организации, подпадающие под классификацию CRA по размеру активов",
+          "what_to_do": "Проверьте классификацию банка по активам на 31 декабря и уточните, какие процедуры проверки CRA к нему применяются с 1 января 2027 года",
+          "safe_marker": "США: пороги активов CRA на 2027 год — $426 млн и $1,707 млрд"
+        }
+      ],
+      "shown_at": "2026-12-30T05:10:02Z"
+    },
+    {
+      "id": "avito_b2b-e462b1871fea01a0",
+      "event_id": "avito-alfa-bank-used-car-loans",
+      "source_id": "avito_b2b",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "platform_update",
+      "change_type": "new",
+      "stage": "announced",
+      "relevance": "both",
+      "horizon": "months_1_12",
+      "confidence": null,
+      "detected_at": "2026-12-30T05:06:17Z",
+      "first_seen": "2026-12-30T05:06:17Z",
+      "source_updated_at": "2026-12-29T17:30:12Z",
+      "source_published_at": "2026-12-29T17:30:12Z",
+      "geo": "RU",
+      "url": "https://t.me/avito_b2b/5423",
+      "title": "Авито подключит Альфа-Банк к автокредитам у частных продавцов",
+      "what_changed": "Авито заключил долгосрочное соглашение с Альфа-Банком: банк присоединится к платформе «Авито Финанс» и будет выдавать целевые автокредиты на покупку автомобилей с пробегом у частных продавцов. С мая 2026 года на Авито можно оформить такой кредит; сейчас на платформе представлены МТС Банк, ОТП Банк и «Уралсиб».",
+      "source_quote": "Мы заключили долгосрочное соглашение о стратегическом партнёрстве с Альфа-Банком. Он присоединится к финансовой платформе «Авито Финанс» и будет выдавать кредиты на покупку автомобилей с пробегом у частных продавцов.",
+      "placements": [
+        {
+          "topic": "work",
+          "subtopic": "Площадки и Маркетплейсы",
+          "severity": "yellow",
+          "who_affected": "Частные продавцы автомобилей с пробегом на Авито и продавцы, работающие с автокредитованием",
+          "what_to_do": "Проверьте в объявлении и в разделе «Авито Финанс», какие банки доступны для целевого автокредита, и уточните условия заявки у банка",
+          "safe_marker": "Авито: Альфа-Банк подключится к автокредитам у частных продавцов"
+        }
+      ],
+      "shown_at": "2026-12-30T05:10:02Z"
+    },
+    {
+      "id": "svo_online-423ddc40a2c4d683",
+      "event_id": "ru-kaliningrad-khrabrovo-airport-restrictions-dec-2026",
+      "source_id": "svo_online",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "operational",
+      "stage": "in_force",
+      "relevance": "personal",
+      "horizon": "hours_days",
+      "confidence": null,
+      "detected_at": "2026-12-30T05:06:17Z",
+      "first_seen": "2026-12-30T05:06:17Z",
+      "source_updated_at": "2026-12-29T17:10:01Z",
+      "source_published_at": "2026-12-29T17:10:01Z",
+      "geo": "RU",
+      "url": "https://t.me/svo_online/7734",
+      "title": "Калининград: из-за ограничений в Храброво изменено расписание рейсов",
+      "what_changed": "Из-за ограничений в деятельности аэропорта Калининград (Храброво) скорректировано расписание рейсов на вылет из Шереметьево и на прилёт из Храброво; пассажиров обслуживают по регламентам ФАП.",
+      "source_quote": "В связи с ограничениями в деятельности аэропорта Калининград (Храброво) скорректировано расписание рейсов на вылет из Шереметьево и на прилёт из Храброво.",
+      "placements": [
+        {
+          "topic": "travel",
+          "subtopic": "Авиа и Страховки",
+          "severity": "yellow",
+          "who_affected": "Пассажиры рейсов между Шереметьево и Калининградом (Храброво)",
+          "what_to_do": "Проверить статус рейса в онлайн-табло, приложении или колл-центре авиакомпании перед выездом в аэропорт",
+          "safe_marker": "Храброво: ограничения, расписание рейсов Шереметьево скорректировано"
+        }
+      ],
+      "shown_at": "2026-12-30T05:10:02Z"
+    },
+    {
+      "id": "whitehouse_releases-2edbb0847377e0ec",
+      "event_id": "us-strike-cuba-drone-missile-program",
+      "source_id": "whitehouse_releases",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "operational",
+      "stage": "in_force",
+      "relevance": "systemic",
+      "horizon": "hours_days",
+      "confidence": null,
+      "detected_at": "2026-12-30T05:06:17Z",
+      "first_seen": "2026-12-29T05:58:01Z",
+      "source_updated_at": "2026-12-29T16:33:44Z",
+      "source_published_at": "2026-12-29T16:33:44Z",
+      "geo": "US",
+      "url": "https://www.whitehouse.gov/releases/2026/12/what-they-are-saying-president-trump-orders-precision-strikes-neutralizing-direct-threat-to-the-american-homeland/",
+      "title": "США нанесли удар по программе дронов и ракет Кубы в Гаване",
+      "what_changed": "28 декабря по приказу президента США военные нанесли точные удары и уничтожили программу наступательных дронов и ракет Кубы на военно-морской верфи в порту Гаваны; Трамп заявил, что любая ответная атака встретит ответный удар.",
+      "source_quote": "On December 28, at President Donald J. Trump’s direction, the U.S. military and U.S. Southern Command carried out precision strikes that destroyed the communist Cuban regime’s offensive drone and missile program",
+      "placements": [
+        {
+          "topic": "pulse",
+          "subtopic": "Пульс дня • 🌍 Мир и регион",
+          "severity": "yellow",
+          "who_affected": "Компании и путешественники, зависящие от морских и авиамаршрутов в Карибском бассейне и у берегов Флориды",
+          "what_to_do": "Следить за официальными сообщениями Белого дома и Госдепартамента о дальнейших шагах и возможных ограничениях в регионе",
+          "safe_marker": "США: удар по программе дронов и ракет Кубы 28.12.2026"
+        }
+      ],
+      "shown_at": "2026-12-30T05:10:02Z"
+    },
+    {
+      "id": "etsy_community-2f054ce1865e60e3",
+      "event_id": "etsy-terms-of-use-ai-content-clarification",
+      "source_id": "etsy_community",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "platform_update",
+      "change_type": "new",
+      "stage": "adopted",
+      "relevance": "personal",
+      "horizon": "months_1_12",
+      "confidence": null,
+      "detected_at": "2026-12-30T05:06:17Z",
+      "first_seen": "2026-12-30T05:06:17Z",
+      "source_updated_at": "2026-12-29T16:31:46Z",
+      "source_published_at": "2026-12-29T16:31:46Z",
+      "geo": "GLOBAL",
+      "url": "https://community.etsy.com/forum/announcements-290/topic/etsys-terms-of-use-192463/",
+      "title": "Etsy уточнил условия использования контента продавцов для ИИ",
+      "what_changed": "Etsy обновил формулировки Условий использования: компания заявляет, что не будет использовать контент продавцов для создания копий их товаров и обучения ИИ-моделей для их репликации, но контент используется для поиска, рекламы, поддержки и безопасности маркетплейса.",
+      "source_quote": "We’ve updated the language in our Terms of Use here to clarify and formalize our intent and commitments to you.",
+      "placements": [
+        {
+          "topic": "work",
+          "subtopic": "Площадки и Маркетплейсы",
+          "severity": "yellow",
+          "who_affected": "Продавцы Etsy, размещающие собственные фото, описания и дизайны товаров",
+          "what_to_do": "Открыть обновлённые Условия использования Etsy и проверить раздел о лицензии на контент и использовании его для ИИ и партнёров",
+          "safe_marker": "Etsy: обновлены Условия использования — раздел об ИИ и контенте"
+        }
+      ],
+      "shown_at": "2026-12-30T05:10:02Z"
+    },
+    {
+      "id": "etsy_community-b23c21cc193148fe",
+      "event_id": "eu-epr-packaging-authorised-rep-exemption-microbusiness",
+      "source_id": "etsy_community",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "platform_update",
+      "change_type": "new",
+      "stage": "adopted",
+      "relevance": "personal",
+      "horizon": "months_1_12",
+      "confidence": null,
+      "detected_at": "2026-12-30T05:06:17Z",
+      "first_seen": "2026-12-30T05:06:17Z",
+      "source_updated_at": "2026-12-29T14:59:31Z",
+      "source_published_at": "2026-12-29T14:59:31Z",
+      "geo": "GLOBAL",
+      "url": "https://community.etsy.com/forum/announcements-290/topic/updated-dec-17-an-update-on-our-eu-packaging-and-epr-petition-189952/",
+      "title": "ЕС приостановил требование об уполномоченном представителе по EPR для малого бизнеса",
+      "what_changed": "ЕС одобрил соглашение, временно приостанавливающее требование назначать уполномоченного представителя по упаковочной EPR для бизнеса в ЕС, размещающего менее одной метрической тонны упаковки в год на рынке другой страны ЕС. Регистрация, отчётность и сборы могут по-прежнему применяться.",
+      "source_quote": "The EU has approved an agreement that will temporarily suspend the requirement for eligible EU-based businesses to appoint an authorised representative for packaging when selling to other EU countries.",
+      "placements": [
+        {
+          "topic": "work",
+          "subtopic": "Площадки и Маркетплейсы",
+          "severity": "yellow",
+          "who_affected": "Продавцы Etsy и других маркетплейсов из ЕС, продающие в другие страны ЕС и размещающие менее 1 тонны упаковки в год",
+          "what_to_do": "Проверить в Seller Handbook Etsy и у национального регулятора EPR, подпадает ли магазин под порог 1 тонны и какие регистрация, отчётность и сборы остаются обязательными",
+          "safe_marker": "ЕС: EPR-представитель не нужен при <1 т упаковки в год"
+        }
+      ],
+      "shown_at": "2026-12-30T05:10:02Z"
+    },
+    {
+      "id": "bulgaria_registry-7783dca48e838a33",
+      "event_id": "bg-registry-epzeu-maintenance-dec-2026",
+      "source_id": "bulgaria_registry",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "operational",
+      "stage": "in_force",
+      "relevance": "personal",
+      "horizon": "hours_days",
+      "confidence": null,
+      "detected_at": "2026-12-30T05:06:17Z",
+      "first_seen": "2026-12-30T05:06:17Z",
+      "source_updated_at": "2026-12-29T14:55:35Z",
+      "source_published_at": "2026-12-29T14:55:35Z",
+      "geo": "BG",
+      "url": "https://www.registryagency.bg/bg/prestsentar/novini/vremenno-preksvane-na-elektronnite-uslugi/",
+      "title": "Болгария: портал ЕПЗЕУ недоступен ночью 29–30 декабря",
+      "what_changed": "Агентство по вписваниям Болгарии сообщило, что электронные услуги через ЕПЗЕУ (portal.registryagency.bg) временно недоступны с 22:00 29.12.2026 до 02:00 30.12.2026 из-за внедрения новых функций и обновления информационных систем.",
+      "source_quote": "в периода от 22:00 ч. на 29.12.2026 г. до 02:00 ч. на 30.12.2026 г. електронните услуги, предоставяни чрез Единния портал за заявяване на електронни административни услуги (ЕПЗЕУ)",
+      "placements": [
+        {
+          "topic": "work",
+          "subtopic": "Фриланс, Самозанятые и ИП",
+          "severity": "yellow",
+          "who_affected": "Самозанятые, ИП и фрилансеры в Болгарии, подающие заявления и регистрационные документы через ЕПЗЕУ",
+          "what_to_do": "Проверить доступность portal.registryagency.bg и, если окно обслуживания ещё не закрыто, перенести подачу заявления на время после 02:00 30.12.2026",
+          "safe_marker": "ЕПЗЕУ: перерыв 22:00 29.12 — 02:00 30.12.2026"
+        }
+      ],
+      "shown_at": "2026-12-30T05:10:02Z"
+    },
+    {
+      "id": "serbia_prosveta-ffe1ba8dea179bd8",
+      "event_id": "rs-final-exam-third-test-deadline-extended",
+      "source_id": "serbia_prosveta",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "new",
+      "stage": "in_force",
+      "relevance": "personal",
+      "horizon": "weeks_1_4",
+      "confidence": null,
+      "detected_at": "2026-12-30T05:06:17Z",
+      "first_seen": "2026-12-30T05:06:17Z",
+      "source_updated_at": "2026-12-29T14:23:48Z",
+      "source_published_at": "2026-12-29T14:23:48Z",
+      "geo": "RS",
+      "url": "https://prosveta.gov.rs/vesti/produzen-rok-za-prijavu-treceg-testa-koji-ucenici-polazu-na-zavrsnom-ispitu/",
+      "title": "Сербия продлила срок выбора третьего теста на выпускном экзамене",
+      "what_changed": "Министерство просвещения Сербии продлило срок подачи заявления учеников восьмого класса о предмете для третьего теста на выпускном экзамене до 31 января 2027 года. Ранее срок был с 1 по 30 декабря 2026 года; причина — технические проблемы с есДневником и перерыв занятий в школах Обреноваца и Умки.",
+      "source_quote": "Министарство просвете продужило је рок за изјашњавање ученика осмог разреда о предмету из којег ће полагати трећи тест на завршном испиту и тај рок је продужен до 31. јануара 2027. године.",
+      "placements": [
+        {
+          "topic": "education",
+          "subtopic": "Школы и детсады",
+          "severity": "yellow",
+          "who_affected": "Ученики восьмого класса школ Сербии и их родители",
+          "what_to_do": "До 31 января 2027 года подать в школе заявление о выборе предмета для третьего теста на выпускном экзамене; уточнить порядок у классного руководителя или на портале mojasrednjaskola.gov.rs.",
+          "safe_marker": "Сербия: выбор третьего теста на выпускном экзамене — до 31.01.2027"
+        }
+      ],
+      "shown_at": "2026-12-30T05:10:02Z"
+    },
+    {
+      "id": "fns_ru-efaa845b5df19a64",
+      "event_id": "ru-kkt-minimum-fines-unified",
+      "source_id": "fns_ru",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "new",
+      "stage": "adopted",
+      "relevance": "personal",
+      "horizon": "months_1_12",
+      "confidence": null,
+      "detected_at": "2026-12-30T05:06:17Z",
+      "first_seen": "2026-12-30T05:06:17Z",
+      "source_updated_at": "2026-12-29T13:00:01Z",
+      "source_published_at": "2026-12-29T13:00:01Z",
+      "geo": "RU",
+      "url": "https://t.me/nalog_gov_ru/3663",
+      "title": "Подписан закон о единых минимальных штрафах за неприменение ККТ",
+      "what_changed": "Подписан закон, приводящий минимальный штраф за неприменение ККТ к единому стандарту: 150 тыс. руб. для ИП и юрлиц и 30 тыс. руб. для должностных лиц. Отменяется замена первого штрафа предупреждением, за повторные нарушения вводятся дополнительные санкции.",
+      "source_quote": "Минимальный штраф за неприменение ККТ приводится к единому стандарту: 150 тыс. руб. для ИП и юрлиц; 30 тыс. руб. для должностных лиц",
+      "placements": [
+        {
+          "topic": "work",
+          "subtopic": "Фриланс, Самозанятые и ИП",
+          "severity": "yellow",
+          "who_affected": "ИП, самозанятые и компании, обязанные применять онлайн-кассы",
+          "what_to_do": "Проверить регистрацию касс и данные в личном кабинете ККТ, убедиться в передаче чеков оператору фискальных данных и своевременно формировать чеки коррекции",
+          "safe_marker": "РФ: единые минимальные штрафы за неприменение ККТ"
+        }
+      ],
+      "shown_at": "2026-12-30T05:10:02Z"
+    },
+    {
+      "id": "cisa_gov-840de6dc6ee66421",
+      "event_id": "cisa-kev-four-vulnerabilities-dec",
+      "source_id": "cisa_gov",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "new",
+      "stage": "in_force",
+      "relevance": "systemic",
+      "horizon": "hours_days",
+      "confidence": null,
+      "detected_at": "2026-12-30T05:06:17Z",
+      "first_seen": "2026-12-30T05:06:17Z",
+      "source_updated_at": "2026-12-29T12:00:00Z",
+      "source_published_at": "2026-12-29T12:00:00Z",
+      "geo": "GLOBAL",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+      "title": "CISA добавила в KEV четыре активно эксплуатируемые уязвимости",
+      "what_changed": "CISA внесла в каталог Known Exploited Vulnerabilities четыре уязвимости с признаками активной эксплуатации: CVE-2020-15175 (Teclib GLPI), CVE-2026-52728 (pluginsGLPI), CVE-2026-149358 (CAREL boss Supervisors) и CVE-2026-161211 (Validator Nu.Validator). Для федеральных агентств США действует BOD 26-04 с приоритетным устранением уязвимостей KEV на публично доступных активах.",
+      "source_quote": "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation.",
+      "placements": [
+        {
+          "topic": "digital",
+          "subtopic": "Киберзащита и Мошенники",
+          "severity": "yellow",
+          "who_affected": "Администраторы и владельцы организаций, использующих GLPI, CAREL boss Supervisors и Nu.Validator, а также ИТ-специалисты, отвечающие за публично доступные сервисы",
+          "what_to_do": "Проверить наличие перечисленных CVE в инвентаре и применить обновления или меры обхода из каталога CISA KEV; проверить журналы на признаки компрометации до установки патча",
+          "safe_marker": "CISA KEV: 4 новые уязвимости с активной эксплуатацией"
+        }
+      ],
+      "shown_at": "2026-12-30T05:10:02Z"
+    },
+    {
+      "id": "pravo_federal_authorities-60bf7fce26154363",
+      "event_id": "ru-electricity-tariffs-2027",
+      "source_id": "pravo_federal_authorities",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "new",
+      "stage": "adopted",
+      "relevance": "both",
+      "horizon": "months_1_12",
+      "confidence": null,
+      "detected_at": "2026-12-30T05:06:17Z",
+      "first_seen": "2026-12-30T05:06:17Z",
+      "source_updated_at": "2026-12-29T12:00:00Z",
+      "source_published_at": "2026-12-29T12:00:00Z",
+      "geo": "RU",
+      "url": "https://publication.pravo.gov.ru/document/0001202612290020",
+      "title": "ФАС утвердила предельные тарифы на электроэнергию для населения на 2027 год",
+      "what_changed": "Приказ ФАС от 12.10.2026 № 783/26 устанавливает предельные минимальные и максимальные уровни тарифов на электрическую энергию (мощность) для населения и приравненных категорий потребителей по субъектам РФ на 2027 год. Документ опубликован 29.12.2026; конкретные суммы и дата вступления в силу указаны в тексте приказа.",
+      "source_quote": "Приказ Федеральной антимонопольной службы от 12.10.2026 № 783/26 \"О предельных минимальных и максимальных уровнях тарифов на электрическую энергию (мощность), поставляемую населению и приравненным к нему категориям потребителей, по субъектам",
+      "placements": [
+        {
+          "topic": "money",
+          "subtopic": "Банки, Вклады и Кредиты",
+          "severity": "yellow",
+          "who_affected": "Жители регионов РФ, оплачивающие электроэнергию по тарифам для населения, и приравненные к ним категории потребителей",
+          "what_to_do": "Открыть текст приказа ФАС № 783/26 на pravo.gov.ru, найти свой регион и проверить предельные уровни тарифа и дату начала действия",
+          "safe_marker": "ФАС: предельные тарифы на электроэнергию для населения на 2027 год"
+        }
+      ],
+      "shown_at": "2026-12-30T05:10:02Z"
+    },
+    {
+      "id": "eurlex-2f0da473e637febf",
+      "event_id": "eu-critical-medicines-supply-regulation",
+      "source_id": "eurlex",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "new",
+      "stage": "adopted",
+      "relevance": "both",
+      "horizon": "months_1_12",
+      "confidence": null,
+      "detected_at": "2026-12-30T05:06:17Z",
+      "first_seen": "2026-12-30T05:06:17Z",
+      "source_updated_at": "2026-12-29T12:00:00Z",
+      "source_published_at": "2026-12-29T12:00:00Z",
+      "geo": "EU",
+      "url": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026R2830",
+      "title": "ЕС принял регламент о надёжности поставок критических лекарств",
+      "what_changed": "Регламент (ЕС) 2026/2830 от 16 декабря 2026 года опубликован в Официальном журнале ЕС 29 декабря 2026 года. Он создаёт рамочный механизм для повышения надёжности поставок и доступности критических лекарств и лекарств общего интереса, включая закупочные требования и поддержку производства в ЕС.",
+      "source_quote": "Regulation (EU) 2026/2830 of the European Parliament and of the Council of 16 December 2026 establishing a framework to strengthen the security of supply and the availability of critical medicinal products",
+      "placements": [
+        {
+          "topic": "health",
+          "subtopic": "Лекарства и Аптеки",
+          "severity": "yellow",
+          "who_affected": "Пациенты в ЕС, зависящие от критических лекарств, и покупатели лекарств в странах ЕС",
+          "what_to_do": "Проверить текст регламента (CELEX 32026R2830) и следить за перечнем критических лекарств и национальными программами закупок",
+          "safe_marker": "ЕС: регламент о поставках критических лекарств опубликован"
+        }
+      ],
+      "shown_at": "2026-12-30T05:10:02Z"
+    },
+    {
+      "id": "serbia_government-242d45423efb1079",
+      "event_id": "rs-temporary-financing-jan-mar-2027",
+      "source_id": "serbia_government",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "new",
+      "stage": "adopted",
+      "relevance": "systemic",
+      "horizon": "months_1_12",
+      "confidence": null,
+      "detected_at": "2026-12-30T05:06:17Z",
+      "first_seen": "2026-12-30T05:06:17Z",
+      "source_updated_at": "2026-12-29T12:00:00Z",
+      "source_published_at": "2026-12-29T12:00:00Z",
+      "geo": "RS",
+      "url": "https://www.srbija.gov.rs/vest/1015779/vlada-usvojila-uredbu-o-privremenom-finansiranju-do-marta-2027-godine.php",
+      "title": "Сербия приняла указ о временном финансировании на январь–март 2027",
+      "what_changed": "Правительство Сербии приняло указ о временном финансировании бюджета на январь–март 2027 года: доходы 564 434 500 000 динаров, расходы 725 787 500 000 динаров. Новые гарантии и проектные займы в этот период не предусмотрены.",
+      "source_quote": "Влада Републике Србије у техничком мандату усвојила је на данашњој седници Уредбу о привременом финансирању Републике Србије за период од јануара до марта 2027. године",
+      "placements": [
+        {
+          "topic": "money",
+          "subtopic": "Инвестиции, Пенсии и Активы",
+          "severity": "yellow",
+          "who_affected": "Бюджетные организации, получатели выплат и инвесторы в Сербии",
+          "what_to_do": "Проверить указ о временном финансировании на сайте правительства Сербии и уточнить сроки бюджетных платежей на I квартал 2027 года",
+          "safe_marker": "Сербия: временное финансирование бюджета до марта 2027"
+        }
+      ],
+      "shown_at": "2026-12-30T05:10:02Z"
+    },
+    {
+      "id": "bulgaria_fsc-8602782225e72aac",
+      "event_id": "bg-fsc-warning-pu-prime-tradequo",
+      "source_id": "bulgaria_fsc",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "early_warning",
+      "change_type": "new",
+      "stage": "proposal",
+      "relevance": "personal",
+      "horizon": "months_1_12",
+      "confidence": "medium",
+      "detected_at": "2026-12-30T05:06:17Z",
+      "first_seen": "2026-12-30T05:06:17Z",
+      "source_updated_at": "2026-12-29T10:03:35Z",
+      "source_published_at": "2026-12-29T10:03:35Z",
+      "geo": "BG",
+      "url": "https://www.fsc.bg/kfn-preduprezhdava-investitorite-za-nereglamentirano-predlagane-na-investiczionni-uslugi-chrez-platformite-pu-prime-i-tradequo/",
+      "title": "КФН Болгарии предупредила о платформах PU Prime и TradeQuo",
+      "what_changed": "Комиссия по финансовому надзору Болгарии предупредила, что PU Prime и TradeQuo не имеют лицензии на инвестиционные услуги в Болгарии и не вправе принимать средства инвесторов. Под брендами предлагаются валютные пары и CFD на индексы, металлы, акции и ETF.",
+      "source_quote": "Дружествата, за които се отнася предупреждението, не разполагат с необходимия лиценз за предоставяне на инвестиционни услуги и извършване на инвестиционна дейност на територията на Република България",
+      "placements": [
+        {
+          "topic": "money",
+          "subtopic": "Инвестиции, Пенсии и Активы",
+          "severity": "yellow",
+          "who_affected": "Инвесторы в Болгарии, рассматривающие PU Prime или TradeQuo",
+          "what_to_do": "Проверить наличие лицензии в публичных реестрах КФН на fsc.bg и не переводить средства до проверки.",
+          "safe_marker": "КФН: PU Prime и TradeQuo без лицензии в Болгарии"
+        }
+      ],
+      "shown_at": "2026-12-30T05:10:02Z"
+    },
+    {
+      "id": "mos_transport_ru-1cd76fb95cb2ab7c",
+      "event_id": "moscow-holiday-transport-free-parking",
+      "source_id": "mos_transport_ru",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "operational",
+      "stage": "in_force",
+      "relevance": "personal",
+      "horizon": "weeks_1_4",
+      "confidence": null,
+      "detected_at": "2026-12-30T05:06:17Z",
+      "first_seen": "2026-12-30T05:06:17Z",
+      "source_updated_at": "2026-12-29T09:31:01Z",
+      "source_published_at": "2026-12-29T09:31:01Z",
+      "geo": "RU",
+      "url": "https://t.me/DtRoad/66988",
+      "title": "Москва: бесплатный транспорт в новогоднюю ночь и парковки до 9 января",
+      "what_changed": "С 20:00 31 декабря до 06:00 1 января проезд в метро, на МЦК и наземном транспорте Москвы бесплатный, метро и МЦК работают без перерыва. Уличные парковки бесплатны с 31 декабря 2026 по 9 января 2027 года, 10 января — по тарифам воскресенья.",
+      "source_quote": "с 20:00 31 декабря до 06:00 1 января проехать в метро, на МЦК и наземном транспорте можно будет бесплатно. На МЦД сохранятся действующие тарифы.",
+      "placements": [
+        {
+          "topic": "auto",
+          "subtopic": "Дороги, штрафы, топливо и зарядки",
+          "severity": "yellow",
+          "who_affected": "Водители и пассажиры в Москве, пользующиеся уличными парковками и городским транспортом в праздники",
+          "what_to_do": "Проверить, не относится ли парковка к шлагбаумным или «Сколково»: они платные; с 10 января вернуться к тарифам воскресенья.",
+          "safe_marker": "Москва: уличные парковки бесплатны 31.12.2026–09.01.2027"
+        }
+      ],
+      "shown_at": "2026-12-30T05:10:02Z"
+    },
+    {
+      "id": "cbr_ru-e85ec6cb1b20397d",
+      "event_id": "cbr-ruonia-holiday-publication-schedule",
+      "source_id": "cbr_ru",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "operational",
+      "stage": "in_force",
+      "relevance": "systemic",
+      "horizon": "weeks_1_4",
+      "confidence": null,
+      "detected_at": "2026-12-30T05:06:17Z",
+      "first_seen": "2026-12-30T05:06:17Z",
+      "source_updated_at": "2026-12-29T09:30:00Z",
+      "source_published_at": "2026-12-29T09:30:00Z",
+      "geo": "RU",
+      "url": "https://www.cbr.ru/press/PR/?file=639341440208415844RUONIA.htm",
+      "title": "ЦБ не будет публиковать RUONIA за 30 декабря и 11 января",
+      "what_changed": "Банк России не будет рассчитывать и публиковать ставку RUONIA за 30 декабря 2026 года. Значения индекса и срочной версии RUONIA за 30 декабря 2026 — 11 января 2027 будут опубликованы 30 декабря 2026 года, обычный режим возобновится с 12 января 2027 года.",
+      "source_quote": "Банк России принял решение не проводить расчет и публикацию ставки однодневного межбанковского кредитования в российских рублях RUONIA за 30 декабря 2026 года.",
+      "placements": [
+        {
+          "topic": "money",
+          "subtopic": "Инвестиции, Пенсии и Активы",
+          "severity": "yellow",
+          "who_affected": "Инвесторы, управляющие и участники рынка, чьи инструменты и расчёты привязаны к RUONIA",
+          "what_to_do": "Учесть отсутствие ставки RUONIA за 30 декабря и перенос публикации индекса и срочной версии на 30 декабря; проверить график расчётов по своим инструментам.",
+          "safe_marker": "RUONIA: нет ставки за 30.12.2026, индекс за праздники — 30.12.2026"
+        }
+      ],
+      "shown_at": "2026-12-30T05:10:02Z"
+    },
+    {
+      "id": "serbia_prosveta-2cd935fa0afdac49",
+      "event_id": "rs-student-loans-scholarships-2026-2027-results",
+      "source_id": "serbia_prosveta",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "new",
+      "stage": "in_force",
+      "relevance": "personal",
+      "horizon": null,
+      "confidence": null,
+      "detected_at": "2026-12-30T05:06:17Z",
+      "first_seen": "2026-12-30T05:06:17Z",
+      "source_updated_at": "2026-12-29T09:18:08Z",
+      "source_published_at": "2026-12-29T09:18:08Z",
+      "geo": "RS",
+      "url": "https://prosveta.gov.rs/vesti/u-skolskoj-2026-2027-godini-ministarstvo-dodelilo-4316-studentskih-kredita-i-7085-studentskih-stipendija/",
+      "title": "Сербия: 7085 стипендий и 4316 студенческих кредитов на 2026/2027",
+      "what_changed": "Министерство просвещения Сербии распределило на 2026/2027 учебный год 7085 студенческих стипендий и 4316 студенческих кредитов; месячный размер каждой выплаты — 13 000 динаров. Стипендии безвозвратны, кредит возвращается при невыполнении условий конкурса.",
+      "source_quote": "Министарство просвете доделило је за школску 2026/2027. годину 7085 студентских стипендија, док је студентске кредите добило 4316 студената.",
+      "placements": [
+        {
+          "topic": "education",
+          "subtopic": "Студенческая мобильность и стипендии",
+          "severity": "yellow",
+          "who_affected": "Студенты вузов Сербии, подававшие заявки на стипендии и студенческие кредиты на 2026/2027 учебный год",
+          "what_to_do": "Проверьте окончательные результаты на Портале за кредите и стипендије и уточните условия возврата кредита и порядок получения выплаты",
+          "safe_marker": "Сербия: 7085 стипендий и 4316 кредитов по 13 000 динаров"
+        }
+      ],
+      "shown_at": "2026-12-30T05:10:02Z"
+    },
+    {
+      "id": "fts_ru-8f7715fb8e6c2bdf",
+      "event_id": "ru-ecommerce-customs-payments-2027",
+      "source_id": "fts_ru",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "new",
+      "stage": "adopted",
+      "relevance": "both",
+      "horizon": "weeks_1_4",
+      "confidence": null,
+      "detected_at": "2026-12-30T05:06:17Z",
+      "first_seen": "2026-12-30T05:06:17Z",
+      "source_updated_at": "2026-12-29T06:04:17Z",
+      "source_published_at": "2026-12-29T06:04:17Z",
+      "geo": "RU",
+      "url": "https://t.me/customs_rf/13113",
+      "title": "С 1 января 2027 года меняются таможенные платежи для посылок с маркетплейсов",
+      "what_changed": "С 1 января 2027 года вводится понятие «товары электронной торговли» и новые правила уплаты платежей при заказе товаров из третьих стран. При прямой поставке сохраняется порог беспошлинного ввоза 200 евро, свыше него — пошлина 5% от стоимости, но не менее 1 евро за 1 кг, и НДС 22%; при поставке через бондовый склад льгота до 200 евро не применяется.",
+      "source_quote": "С 1 января 2027 года вступают в силу изменения в порядке таможенного оформления товаров, которые физические лица заказывают на маркетплейсах из третьих стран.",
+      "placements": [
+        {
+          "topic": "money",
+          "subtopic": "Переводы и Платежки",
+          "severity": "yellow",
+          "who_affected": "Покупатели товаров из третьих стран на маркетплейсах и операторы электронной торговли",
+          "what_to_do": "Проверить схему ввоза и стоимость посылки: при прямой поставке свыше 200 евро появятся пошлина 5% и НДС 22%, а при бондовом складе льгота до 200 евро не действует.",
+          "safe_marker": "С 01.01.2027 — новые таможенные платежи для товаров электронной торговли"
+        },
+        {
+          "topic": "work",
+          "subtopic": "Площадки и Маркетплейсы",
+          "severity": "yellow",
+          "who_affected": "Продавцы и операторы маркетплейсов, работающие с заказами из третьих стран",
+          "what_to_do": "Сверить схемы поставки и уплаты пошлины и НДС с новыми правилами ФТС, действующими с 1 января 2027 года.",
+          "safe_marker": "С 01.01.2027 — новые правила таможенных платежей для маркетплейсов"
+        }
+      ],
+      "shown_at": "2026-12-30T05:10:02Z"
+    }
+  ],
+  "recent": [
     {
       "id": "polymarket_economy-a4f50d9425552c63",
       "event_id": "polymarket-fed-decision-january-2027",
@@ -37,7 +763,8 @@ window.RADAR_V1_DATA = {
           "what_to_do": "Сверить вероятности рынка с официальным календарём FOMC и заявлением ФРС после заседания 26–27 января 2027 года",
           "safe_marker": "Polymarket: +25 б.п. ФРС в январе 2027 — 86,5%"
         }
-      ]
+      ],
+      "shown_at": "2026-12-29T05:59:39Z"
     },
     {
       "id": "polymarket_economy-401a1639d843ddf1",
@@ -69,7 +796,8 @@ window.RADAR_V1_DATA = {
           "what_to_do": "Проверять данные IMF PortWatch по проливу; учитывать рыночную вероятность как индикатор риска, а не как факт",
           "safe_marker": "Polymarket: закрытие Баб-эль-Мандеба до 31.12 — 0,3%"
         }
-      ]
+      ],
+      "shown_at": "2026-12-29T05:59:39Z"
     },
     {
       "id": "polymarket_economy-e8cf17bdeaf85714",
@@ -101,7 +829,8 @@ window.RADAR_V1_DATA = {
           "what_to_do": "Сверить итог с официальными заявлениями FOMC за 2026 год на сайте ФРС; не воспринимать рыночную оценку как факт",
           "safe_marker": "Polymarket: 0 снижений ставки ФРС в 2026 — 99,9%"
         }
-      ]
+      ],
+      "shown_at": "2026-12-29T05:59:39Z"
     },
     {
       "id": "polymarket_politics-53b1aff9476f3d79",
@@ -133,7 +862,8 @@ window.RADAR_V1_DATA = {
           "what_to_do": "Проверить актуальные вероятности и правила резолва на странице рынка Polymarket; учитывать, что это рыночная оценка, а не факт и не рекомендация",
           "safe_marker": "Polymarket: вторжение США на Кубу в 2026 — 3,6%"
         }
-      ]
+      ],
+      "shown_at": "2026-12-29T05:59:39Z"
     },
     {
       "id": "polymarket_politics-744f3818bf7b47a5",
@@ -165,7 +895,8 @@ window.RADAR_V1_DATA = {
           "what_to_do": "Проверить актуальные вероятности и правила резолва на странице рынка Polymarket; учитывать, что это рыночная оценка, а не факт и не рекомендация",
           "safe_marker": "Polymarket: Ле Пен на выборах Франции 2027 — 48,9%"
         }
-      ]
+      ],
+      "shown_at": "2026-12-29T05:59:39Z"
     },
     {
       "id": "polymarket_politics-c3b201edb9b053fa",
@@ -197,7 +928,8 @@ window.RADAR_V1_DATA = {
           "what_to_do": "Сверять вероятности рынка с официальными сообщениями о статусе Диас-Канеля; не воспринимать рыночную оценку как факт",
           "safe_marker": "Polymarket: уход Диас-Канеля до 31.03.2027 — 46,5%"
         }
-      ]
+      ],
+      "shown_at": "2026-12-29T05:59:39Z"
     },
     {
       "id": "polymarket_geopolitics-c14c87e42bfa089a",
@@ -229,39 +961,8 @@ window.RADAR_V1_DATA = {
           "what_to_do": "Следить за официальными сообщениями ЦАХАЛ и МИД о ситуации; учитывать рыночную вероятность как сигнал риска, а не как факт",
           "safe_marker": "Polymarket: удар Израиля по Ливану 30.12 — 58%"
         }
-      ]
-    },
-    {
-      "id": "whitehouse_factsheets-80ac41918184afb3",
-      "event_id": "us-strike-cuba-drone-missile-program",
-      "source_id": "whitehouse_factsheets",
-      "keep": true,
-      "drop_reason": null,
-      "signal_type": "verified",
-      "change_type": "new",
-      "stage": "in_force",
-      "relevance": "systemic",
-      "horizon": "hours_days",
-      "confidence": null,
-      "detected_at": "2026-12-29T05:58:01Z",
-      "first_seen": "2026-12-29T05:58:01Z",
-      "source_updated_at": "2026-12-28T18:54:33Z",
-      "source_published_at": "2026-12-28T18:54:33Z",
-      "geo": "US",
-      "url": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-trump-takes-decisive-action-to-eliminate-cubas-drone-and-missile-threat-to-the-american-homeland/",
-      "title": "США нанесли удар по программе дронов и ракет Кубы в Гаване",
-      "what_changed": "Вооружённые силы США и Южное командование нанесли точный удар по военному объекту и судоремонтному заводу в порту Гаваны, где Куба строила и испытывала ударные дроны. Белый дом заявляет об устранении всех целей удара и предупреждает о более жёстком ответе на новую агрессию.",
-      "source_quote": "At his direction, the United States Military and U.S. Southern Command conducted a precision strike against Cuba’s offensive drone and missile program, eliminating the military facility and naval shipyard in the Port of Havana",
-      "placements": [
-        {
-          "topic": "pulse",
-          "subtopic": "Пульс дня • 🌍 Мир и регион",
-          "severity": "yellow",
-          "who_affected": "Компании и путешественники, завязанные на Карибский регион, судоходство и авиасообщение с Кубой",
-          "what_to_do": "Следить за официальными сообщениями Госдепа и Южного командования США о дальнейших мерах и ограничениях в регионе",
-          "safe_marker": "США нанесли удар по программе дронов Кубы в Гаване"
-        }
-      ]
+      ],
+      "shown_at": "2026-12-29T05:59:39Z"
     },
     {
       "id": "government_rus-2481590cdccdcb1d",
@@ -301,7 +1002,8 @@ window.RADAR_V1_DATA = {
           "what_to_do": "Оценить условия ЕТОР (налоговые льготы, свободная таможенная зона) и подать предварительную заявку через Корпорацию развития Дальнего Востока и Арктики",
           "safe_marker": "ЕТОР: налоговые льготы и свободная таможенная зона с 2027"
         }
-      ]
+      ],
+      "shown_at": "2026-12-29T05:59:39Z"
     },
     {
       "id": "favt_ru-e53a9d40911d5abc",
@@ -333,7 +1035,8 @@ window.RADAR_V1_DATA = {
           "what_to_do": "Следить за публикацией условий субсидированных тарифов на следующий год и проверять наличие льготных билетов у авиакомпаний перед покупкой",
           "safe_marker": "Калининград: 3,5 млрд руб. на льготные авиабилеты, ~1 млн пассажиров в 2027"
         }
-      ]
+      ],
+      "shown_at": "2026-12-29T05:59:39Z"
     },
     {
       "id": "cisa_gov-5a3da083ce8e7675",
@@ -365,7 +1068,8 @@ window.RADAR_V1_DATA = {
           "what_to_do": "Проверить наличие указанных CVE в своих системах и применить патчи или меры обхода по рекомендациям CISA и вендоров",
           "safe_marker": "CISA KEV: три уязвимости под активной эксплуатацией — проверить патчи"
         }
-      ]
+      ],
+      "shown_at": "2026-12-29T05:59:39Z"
     },
     {
       "id": "wb_seller-e71f57974018c81e",
@@ -397,7 +1101,8 @@ window.RADAR_V1_DATA = {
           "what_to_do": "Изучить условия новой модели оплаты за показы и доступность кликаут-кампаний в разборе Wildberries перед запуском рекламы",
           "safe_marker": "WB: RWB Медиа — оплата за показы и кликаут-кампании для агентств, юрлиц и ИП"
         }
-      ]
+      ],
+      "shown_at": "2026-12-29T05:59:39Z"
     }
   ]
 };
