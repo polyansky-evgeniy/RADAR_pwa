@@ -4,60 +4,141 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#1B4965">
+  <meta name="theme-color" content="#F7F4EE">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <!-- Светлая тема по умолчанию: тёмные часы iPhone на светлой шапке -->
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="manifest" href="./manifest.json">
-  <link rel="apple-touch-icon" href="./icon-192.png">
-  <meta name="apple-mobile-web-app-title" content="RADAR v1">
-  <title>RADAR v1.1 — твой личный ассистент по событиям</title>
+  <link rel="icon" href="./favicon.ico" sizes="48x48">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="./favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="MrTalen">
+  <meta name="application-name" content="MrTalen">
+  <meta name="description" content="Ваш личный ассистент по событиям. Бережёт ваши время, деньги и спокойствие.">
+  <title>MrTalen — Личный ассистент</title>
+  <!-- Тема до первой отрисовки: светлая по умолчанию, тёмная — если выбрана в настройках -->
+  <script>
+    try {
+      if ((JSON.parse(localStorage.getItem('radar_v1_settings') || '{}') || {}).theme === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+        document.querySelector('meta[name="theme-color"]').content = '#0E1B22';
+      }
+    } catch (e) { /* хранилище недоступно — светлая тема */ }
+  </script>
   <style>
+    /* Палитры MrTalen (брендбук v1.4, docs/brand/mrtalen/): светлая Honed Travertine по умолчанию,
+       тёмная Dark Petrol — вторая. Латунь — главный акцент: метка события, главная кнопка, близкие сроки.
+       Красный — только для критического: «Срочно» и просроченный срок (решение владельца от 31.12.2026). */
     :root {
-      --bg-outer: #C7CCD1;
-      --bg-app: #D8DCE0;
-      --bg-card: #BFC5CC;
-      --bg-card-hover: #B4BBC3;
-      --bg-elevated: #AEB6BF;
-      --border-subtle: #A3ABB5;
-      --border-strong: #89939F;
-      --text-primary: #182026;
-      --text-secondary: #3E4852;
-      --accent: #1B4965;
-      --accent-hover: #13364C;
-      --accent-bg: rgba(27, 73, 101, .12);
-      --accent-border: rgba(27, 73, 101, .35);
-      --red: #B42318;
-      --red-bg: rgba(180, 35, 24, .13);
-      --red-border: rgba(180, 35, 24, .48);
-      /* Красный текст на фоне карточки: 5,13 : 1 (у --red там 3,78 : 1) */
-      --red-text: #8F1D14;
-      /* «Важно»: янтарный заголовок группы и полоса, не бейдж */
-      --yellow: #8A5300;
-      /* Янтарный текст на фоне карточки: 4,9 : 1 (у --yellow там меньше 4) */
-      --yellow-text: #6F4200;
-      --yellow-bg: rgba(138, 83, 0, .14);
-      --yellow-border: rgba(138, 83, 0, .45);
-      --green: #146C43;
-      --green-bg: rgba(20, 108, 67, .14);
-      --green-border: rgba(20, 108, 67, .42);
-      /* Слот 1 — достоверность: фон / текст */
-      --b-verified-bg: #E7F4EE; --b-verified: #146C43;
-      --b-early-bg: #FFF1E0; --b-early: #B45309;
-      --b-forecast-bg: #EEF2FF; --b-forecast: #4F46E5;
-      --b-platform-bg: #E6F4F1; --b-platform: #0F766E;
-      --b-media-bg: #E2E8F0; --b-media: #475569;
-      /* Слот 2 — статус: фон / текст */
-      --b-urgent-bg: #FEE4E2; --b-urgent: #B42318;
-      --b-new-bg: #E5E7EB; --b-new: #1F2937;
-      --b-update-bg: #DBEAFE; --b-update: #1D4ED8;
-      --b-removal-bg: #FDE8E8; --b-removal: #9B1C1C;
-      --b-operational-bg: #F1F5F9; --b-operational: #475569;
-      /* Полоса «Пульс дня»: «Кашемир / Лён» из мастер-контекста v3.2 */
+      color-scheme: light;
+      --bg-outer: #E4DCCD;
+      --bg-app: #F7F4EE;
+      --bg-card: #EAE3D7;
+      --bg-card-hover: #E3DACB;
+      --bg-elevated: #F5F0E6;
+      --border-subtle: #CDC3B2;
+      --border-strong: #978C79;
+      --text-primary: #12323F;
+      --text-secondary: #4E5D63;
+      /* Ссылки, значки, фокус: петроль буквы Т — латунь на светлом камне не держит контраст текста (2,2 : 1) */
+      --accent: #1B4757;
+      --accent-hover: #12323F;
+      --accent-bg: rgba(27, 71, 87, .10);
+      --accent-border: rgba(27, 71, 87, .35);
+      --on-accent: #F5F0E6;
+      --brass: #C49445;
+      --brass-hover: #B3843A;
+      --on-brass: #12323F;
+      --red: #B3261E;
+      --red-bg: rgba(179, 38, 30, .10);
+      --red-border: rgba(179, 38, 30, .45);
+      /* Красный текст на карточке: 5,9 : 1 */
+      --red-text: #9E2A1C;
+      /* Тёплый акцент (бывший янтарный): латунь. Полосы — латунь, текст — тёмная латунь 5,8 : 1 */
+      --yellow: #B3843A;
+      --yellow-text: #6E5020;
+      --yellow-bg: rgba(196, 148, 69, .16);
+      --yellow-border: rgba(196, 148, 69, .55);
+      /* Спокойный статус: «всё спокойно, срок соблюдён» */
+      --green: #6E8B7E;
+      --green-text: #3A5C4F;
+      --green-bg: rgba(110, 139, 126, .16);
+      --green-border: rgba(110, 139, 126, .50);
+      /* Слот 1 — достоверность: фон / текст. Форма знака различает виды, цвет только поддерживает */
+      --b-verified-bg: #D7DACF; --b-verified: #3A5C4F;
+      --b-early-bg: #E6D6BA; --b-early: #6E5020;
+      --b-forecast-bg: #D8DBD6; --b-forecast: #1B4757;
+      --b-platform-bg: #DEE0D9; --b-platform: #2E4F5A;
+      --b-media-bg: #E1DCD2; --b-media: #4E5D63;
+      /* Слот 2 — статус: фон / текст. «Срочно» — единственный красный */
+      --b-urgent-bg: #F2D9D2; --b-urgent: #9E2A1C;
+      --b-new-bg: #E1DCD2; --b-new: #12323F;
+      --b-update-bg: #D6DCDB; --b-update: #1B4757;
+      --b-removal-bg: #E1DCD2; --b-removal: #4E5D63;
+      --b-operational-bg: #E6E1D7; --b-operational: #4E5D63;
+      /* Знак в шапке: плоский профиль для малых размеров — кольцо, 6 капсульных делений, Т и латунная метка */
+      --mark-bg: #EAE3D7; --mark-ring: #978C79; --mark-t: #12323F; --mark-dot: #C49445;
+      --topbar-bg: rgba(247, 244, 238, .96);
+      --shadow: rgba(18, 50, 63, .10);
+      --overlay: rgba(18, 50, 63, .45);
       --linen: #E5DFD7;
       --linen-line: #CFC6BC;
       --radius: 16px;
-      --font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font: Inter, "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      /* Шрифт логотипа и заголовков по брендбуку; файлов шрифтов в приложении нет — берётся установленный или системный */
+      --font-brand: Manrope, "Plus Jakarta Sans", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg-outer: #0E1013;
+      --bg-app: #0E1B22;
+      --bg-card: #1E232B;
+      --bg-card-hover: #252B35;
+      --bg-elevated: #171A20;
+      --border-subtle: #2C323D;
+      --border-strong: #566070;
+      --text-primary: #F2F4F7;
+      --text-secondary: #8E96A4;
+      --accent: #D4A359;
+      --accent-hover: #E0B46E;
+      --accent-bg: rgba(212, 163, 89, .14);
+      --accent-border: rgba(212, 163, 89, .45);
+      --on-accent: #0E1013;
+      --brass: #D4A359;
+      --brass-hover: #E0B46E;
+      --on-brass: #0E1013;
+      --red: #E06B57;
+      --red-bg: rgba(224, 107, 87, .14);
+      --red-border: rgba(224, 107, 87, .50);
+      --red-text: #F08F7C;
+      --yellow: #D4A359;
+      --yellow-text: #E0B46E;
+      --yellow-bg: rgba(212, 163, 89, .14);
+      --yellow-border: rgba(212, 163, 89, .45);
+      --green: #6E8B7E;
+      --green-text: #A9C4B8;
+      --green-bg: rgba(110, 139, 126, .18);
+      --green-border: rgba(110, 139, 126, .55);
+      --b-verified-bg: #26332F; --b-verified: #A9C4B8;
+      --b-early-bg: #3A3326; --b-early: #E0B46E;
+      --b-forecast-bg: #1F3540; --b-forecast: #9CC3D1;
+      --b-platform-bg: #22343A; --b-platform: #A3C2CB;
+      --b-media-bg: #2A303A; --b-media: #B7BEC9;
+      --b-urgent-bg: #47261F; --b-urgent: #F49A87;
+      --b-new-bg: #2A303A; --b-new: #F2F4F7;
+      --b-update-bg: #1F3540; --b-update: #9CC3D1;
+      --b-removal-bg: #2A303A; --b-removal: #B7BEC9;
+      --b-operational-bg: #252A32; --b-operational: #B7BEC9;
+      --mark-bg: #1B4757; --mark-ring: #5A8494; --mark-t: #F4F6F8; --mark-dot: #D4A359;
+      --topbar-bg: rgba(14, 27, 34, .96);
+      --shadow: rgba(0, 0, 0, .35);
+      --overlay: rgba(0, 0, 0, .60);
+      --linen: #1E232B;
+      --linen-line: #2C323D;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body { height: 100%; background: var(--bg-outer); color: var(--text-primary); font-family: var(--font); line-height: 1.4; }
@@ -66,41 +147,22 @@
     .app-shell {
       width: 100%; max-width: 480px; height: 100dvh; background: var(--bg-app); position: relative;
       overflow: hidden; display: flex; flex-direction: column; border-inline: 1px solid var(--border-subtle);
-      box-shadow: 0 12px 40px rgba(24, 32, 38, .14);
-    }
-    .prototype {
-      position: absolute; inset: 0; z-index: 0; display: flex; align-items: center; justify-content: center;
-      pointer-events: none; user-select: none; transform: rotate(-24deg); font-family: var(--mono);
-      font-size: clamp(48px, 17vw, 82px); font-weight: 800; letter-spacing: .10em;
-      color: rgba(27, 73, 101, .10); white-space: nowrap;
+      box-shadow: 0 12px 40px var(--shadow);
     }
     .topbar {
       position: relative; z-index: 10; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between;
       gap: 10px; padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
-      background: rgba(216, 220, 224, .96); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-subtle);
+      background: var(--topbar-bg); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-subtle);
     }
     .brand { display: flex; align-items: center; gap: 10px; background: none; border: none; color: inherit; text-align: left; cursor: pointer; min-width: 0; }
-    .logo {
-      width: 38px; height: 38px; border-radius: 11px; background: var(--accent); color: #F4F7F9;
-      display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-weight: 700;
-      font-size: 18px; position: relative; flex-shrink: 0; box-shadow: 0 3px 10px rgba(24, 32, 38, .2);
-    }
-    .logo::after { content: ""; position: absolute; inset: 4px; border: 1px dashed rgba(255, 255, 255, .45); border-radius: 50%; }
-    .brand-title { font-size: 14px; font-weight: 700; letter-spacing: .04em; display: flex; align-items: center; gap: 6px; }
-    /* Текст по центру в любом движке: высота задана, строка обрезана по высоте прописных и базовой линии */
-    .v1 {
-      display: inline-flex; align-items: center; justify-content: center; height: 18px; padding: 0 5px;
-      font-family: var(--mono); font-size: 11px; line-height: 1; border: 1px solid var(--accent-border);
-      border-radius: 5px; color: var(--accent); background: var(--accent-bg);
-    }
-    .v1 > span { display: block; text-box: trim-both cap alphabetic; }
-    /* Слоган: на телефоне уже 390 px — короткий вариант, полный рядом с кнопками не помещается */
-    .brand-sub { font-size: 11px; color: var(--text-secondary); white-space: nowrap; }
-    .brand-sub .sub-short { display: none; }
+    /* Знак MrTalen: буква Т в кольце периметра, латунная метка на «2 часах». Безель не анимируется (брендбук) */
+    .logo { width: 38px; height: 38px; flex-shrink: 0; display: block; border-radius: 11px; box-shadow: 0 2px 8px var(--shadow); }
+    /* «Кабинет»: видимая кнопка 34 px, как «Назад» */
     .pill {
-      border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text-primary);
-      border-radius: 10px; padding: 8px 10px; font-size: 11px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+      min-height: 34px; border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text-primary);
+      border-radius: 10px; padding: 0 12px; font-size: 13px; font-weight: 700; cursor: pointer; flex-shrink: 0;
     }
+    .pill[aria-current="page"] { border-color: var(--accent); background: var(--accent-bg); color: var(--accent); }
     .pill:hover { border-color: var(--accent); background: var(--bg-card-hover); }
     .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     /* Зона нажатия 40 px, видимая кнопка 34 px — как у «Назад» */
@@ -119,7 +181,7 @@
       font-size: 11px; line-height: 20px; font-weight: 700; cursor: pointer;
     }
     .lang button::before { content: ""; position: absolute; inset: -10px 0; }
-    .lang button[aria-pressed="true"] { background: var(--accent); color: #F4F7F9; }
+    .lang button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
     .last-check .lang { margin-left: auto; }
     .screen {
       position: relative; z-index: 1; flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden;
@@ -160,27 +222,7 @@
     .badge.removal { background: var(--b-removal-bg); color: var(--b-removal); }
     .badge.operational { background: var(--b-operational-bg); color: var(--b-operational); }
 
-    /* Пульс дня: полоса на всю ширину над темами */
-    .pulse {
-      background: var(--linen); border: 1px solid var(--linen-line); border-radius: var(--radius);
-      padding: 12px; margin-bottom: 16px;
-    }
-    .pulse-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-    .pulse-head h2 { display: flex; align-items: center; gap: 6px; font-size: 16px; line-height: 20px; font-weight: 700; }
-    .pulse-head h2 .icon { width: 16px; height: 16px; }
-    .pulse-count { font-size: 11px; color: var(--text-secondary); white-space: nowrap; }
-    .pulse-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
-    .pulse-item {
-      display: flex; flex-direction: column; gap: 4px; width: 100%; min-height: 44px; padding: 8px 10px; text-align: left;
-      background: transparent; border: 1px solid var(--linen-line); border-radius: 12px; color: var(--text-primary);
-      cursor: pointer; transition: .15s;
-    }
-    .pulse-item:hover { border-color: var(--border-strong); background: rgba(24, 32, 38, .04); }
-    .pulse-item.red { border-left: 4px solid var(--red); padding-left: 7px; }
-    .pulse-title {
-      font-size: 13px; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere;
-    }
+
     /* Ряд через «·»: точка рисуется слева от пункта, у первого в строке она за краем и обрезана,
        поэтому на стыке строк точки нет ни в конце, ни в начале. */
     .dots { display: block; overflow: hidden; }
@@ -188,18 +230,6 @@
     .dots-row > span { position: relative; padding-left: 12px; min-width: 0; }
     .dots-row > span::before { content: "·"; position: absolute; left: 0; width: 12px; text-align: center; }
     .dots-row > .keep { white-space: nowrap; }
-    .pulse-meta { font-size: 11px; line-height: 16px; color: var(--text-secondary); }
-    .pulse-meta .mark { display: inline-flex; align-items: center; gap: 6px; vertical-align: top; }
-    .pulse-meta .badge { font-size: 11px; line-height: 16px; padding: 0 6px; }
-    .pulse-meta .icon { width: 12px; height: 12px; }
-    .pulse-meta .verified .icon { color: var(--b-verified); }
-    .pulse-meta .early_warning .icon { color: var(--b-early); }
-    .pulse-meta .forecast .icon { color: var(--b-forecast); }
-    .pulse-meta .platform_update .icon { color: var(--b-platform); }
-    .pulse-meta .media_signal .icon { color: var(--b-media); }
-    .pulse-empty { font-size: 12px; line-height: 16px; color: var(--text-secondary); }
-    .pulse-empty strong { display: block; font-size: 13px; line-height: 18px; color: var(--text-primary); margin-bottom: 2px; }
-
     /* Темы — 3×3 на любой ширине. На телефоне плитка квадратная: значок, короткое название, статус;
        подпись и дата появляются с 768 px. Нижний ряд (#extras) стоит по той же сетке. */
     .section-label { font-size: 16px; line-height: 20px; font-weight: 700; color: var(--text-primary); margin: 0 0 8px; }
@@ -208,7 +238,7 @@
       display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "icon" "title" "status"; grid-template-rows: 1fr auto auto;
       row-gap: 2px; align-items: start; width: 100%; min-width: 0; aspect-ratio: 1; padding: 10px; text-align: left;
       background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius); color: var(--text-primary);
-      cursor: pointer; transition: .15s; box-shadow: 0 2px 8px rgba(24, 32, 38, .06);
+      cursor: pointer; transition: .15s; box-shadow: 0 2px 8px var(--shadow);
     }
     button.tile:hover { transform: translateY(-2px); background: var(--bg-card-hover); }
     .tile.status-red { border-color: var(--red-border); box-shadow: inset 0 3px 0 var(--red); }
@@ -227,25 +257,12 @@
       .brand { gap: 8px; }
       .pill { padding-inline: 8px; }
       .tile .tile-sub, .tile .tile-date, .tile-status .of { display: none; }
+      /* «Путешествия», «Гражданство» и «Образование» целиком в одну строку от 320 px (#22: названия не сокращаются) */
+      .tile-title { letter-spacing: -.01em; }
       /* Плотнее над темами: в тихий день все девять плиток видны без прокрутки */
       #screen-dashboard { padding-top: 10px; }
       #screen-dashboard .last-check { margin-bottom: 8px; }
       #screen-dashboard .feed-alert { padding-block: 8px; margin-bottom: 12px; }
-      #screen-dashboard .pulse { padding-block: 10px; margin-bottom: 12px; }
-      /* Пульс на телефоне — две колонки (решение владельца от 29.12.2026): все 5 сигналов на месте, полоса
-         вдвое ниже. Слово достоверности остаётся для диктора, на экране — её знак; нечётный последний — во всю ширину. */
-      .pulse-head { margin-bottom: 6px; }
-      .pulse-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-      .pulse-item { gap: 2px; padding: 6px 8px; }
-      .pulse-item.red { padding-left: 5px; }
-      .pulse-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
-      .pulse-title { -webkit-line-clamp: 4; line-height: 17px; }
-      /* Знак достоверности стоит вплотную к следующему пункту, без «·» между ними. */
-      .pulse-meta .dots-row > span:nth-child(2) { padding-left: 6px; }
-      .pulse-meta .dots-row > span:nth-child(2)::before { content: none; }
-      .pulse-meta .mark-label {
-        position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
-      }
     }
     .tile.stub .tile-sub { -webkit-line-clamp: 2; }
     .tile.stub .totem { background: transparent; border-style: dashed; border-color: var(--border-strong); color: var(--text-secondary); }
@@ -268,8 +285,64 @@
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 12px; border-top: 1px solid var(--border-subtle);
       padding-top: 8px; font-family: var(--mono); font-size: 11px; color: var(--text-secondary);
     }
-    .shield strong { color: var(--green); }
+    .shield strong { color: var(--green-text); }
 
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+    /* Сроки: 90/30/7 дней — латунь, чем ближе, тем плотнее; просрочено — красный; дальше 90 дней — без акцента */
+    .lvl-late { --lvl: var(--red); --lvl-text: var(--red-text); --lvl-bg: var(--red-bg); }
+    .lvl-d7 { --lvl: var(--yellow); --lvl-text: var(--yellow-text); --lvl-bg: rgba(196, 148, 69, .20); }
+    .lvl-d30 { --lvl: var(--yellow); --lvl-text: var(--yellow-text); --lvl-bg: rgba(196, 148, 69, .13); }
+    .lvl-d90 { --lvl: var(--yellow-border); --lvl-text: var(--yellow-text); --lvl-bg: rgba(196, 148, 69, .07); }
+    .lvl-far { --lvl: var(--border-subtle); --lvl-text: var(--text-secondary); --lvl-bg: transparent; }
+    .due-state { color: var(--lvl-text); font-weight: 700; }
+    .lvl-far .due-state { font-weight: 400; }
+    /* Плашка «Сегодня»: слева дата, справа одно ближайшее напоминание; нажатие — список «На сегодня» */
+    .today-bar {
+      display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 8px 10px 8px 12px; margin-bottom: 12px;
+      text-align: left; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 14px; color: var(--text-primary); cursor: pointer;
+    }
+    .today-bar[class*="lvl-"] { border-left: 4px solid var(--lvl); padding-left: 9px; background: linear-gradient(var(--lvl-bg), var(--lvl-bg)), var(--bg-card); }
+    .today-bar.lvl-far { border-left-width: 1px; padding-left: 12px; }
+    .today-bar:hover { border-color: var(--border-strong); }
+    .today-date { flex-shrink: 0; padding-right: 10px; border-right: 1px solid var(--border-strong); font-family: var(--mono); font-size: 15px; line-height: 20px; font-weight: 700; }
+    .today-next { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .today-next .name { font-size: 13px; line-height: 17px; font-weight: 700; overflow-wrap: anywhere; }
+    .today-next .when { font-size: 12px; line-height: 16px; color: var(--text-secondary); }
+    .today-bar > .icon { width: 14px; height: 14px; color: var(--accent); }
+    /* Вместо подписи «Темы» — тонкая линия; заголовки остаются для экранного диктора */
+    .divider { border: none; height: 1px; background: var(--border-strong); margin: 0 0 12px; }
+    /* Строки «Прогнозы» и «Общее» под темами */
+    .rows { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-bottom: 16px; }
+    .row {
+      display: grid; grid-template-columns: 32px minmax(0, 1fr) auto 14px; align-items: center; gap: 10px; width: 100%; min-height: 56px;
+      padding: 8px 12px; text-align: left; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 14px;
+      color: var(--text-primary); cursor: pointer;
+    }
+    .row:hover { background: var(--bg-card-hover); }
+    .row.status-red { border-left: 4px solid var(--red); padding-left: 9px; }
+    .row.status-yellow { border-left: 4px solid var(--yellow); padding-left: 9px; }
+    .row .totem { grid-area: auto; }
+    .row > .icon { width: 14px; height: 14px; color: var(--accent); }
+    .row-name { display: block; font-size: 14px; line-height: 18px; font-weight: 700; }
+    .row-sub { font-size: 12px; line-height: 16px; color: var(--text-secondary); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .row-status { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; line-height: 16px; font-weight: 700; white-space: nowrap; }
+    /* Лампа в шапке Кабинета — только индикатор ближайшего срока, не кнопка */
+    .cab-lamp { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; border: 1px solid var(--text-secondary); background: transparent; }
+    .cab-lamp[class*="lvl-"]:not(.lvl-far) { border-color: var(--lvl); background: var(--lvl); }
+    .row-actions { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px 10px; }
+    .row-actions .btn { min-height: 40px; padding: 8px 10px; font-size: 12px; }
+    .row-actions .btn.quiet { border-color: transparent; background: none; color: var(--text-secondary); }
+    .due-item + .due-item, .plain-text + .due-item, .due-item + .set-row { border-top: 1px solid var(--border-subtle); }
+    .due-item[class*="lvl-"] { box-shadow: inset 4px 0 0 var(--lvl); }
+    .due-item.lvl-far { box-shadow: none; }
+    .due-item .due { min-height: 0; padding: 10px 12px 8px; }
+    .pick { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--text-secondary); }
+    .pick select { height: 40px; min-width: 0; max-width: 100%; padding: 0 8px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--bg-app); color: var(--text-primary); font-family: var(--font); font-size: 16px; }
+    /* Сейф: полная карточка, заголовок один раз */
+    .safe-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 14px; margin-bottom: 10px; overflow: hidden; }
+    .safe-card .card-item { cursor: pointer; }
+    .safe-card .block { background: var(--bg-app); }
+    .safe-card .row-actions { align-items: center; }
     .stack-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-shrink: 0; }
     /* Зона нажатия 40 px, видимая кнопка 34 px: рамка рисуется внутри, отрицательные поля держат высоту шапки */
     .back {
@@ -312,7 +385,7 @@
     .card-item:focus-visible { outline-offset: -3px; }
     .card-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0 12px 12px; }
     .card-actions .wide { grid-column: 1 / -1; }
-    .btn .icon.good { color: var(--green); }
+    .btn .icon.good { color: var(--green-text); }
     .swipe-side {
       position: absolute; inset: 0; display: flex; align-items: center; gap: 6px; padding: 0 16px; border-radius: 14px;
       font-size: 14px; font-weight: 700; visibility: hidden;
@@ -352,8 +425,8 @@
     .soon { padding: 2px 8px; border-radius: 8px; border: 1px dashed var(--border-strong); font-size: 11px; line-height: 16px; font-weight: 700; color: var(--text-secondary); white-space: nowrap; }
     .switch { width: 44px; height: 26px; padding: 2px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg-app); }
     .switch::before { content: ""; display: block; width: 20px; height: 20px; border-radius: 50%; background: var(--border-strong); transition: transform .15s ease-out; }
-    [aria-checked="true"] .switch { background: var(--accent); border-color: var(--accent); }
-    [aria-checked="true"] .switch::before { background: #F4F7F9; transform: translateX(18px); }
+    [aria-checked="true"] .switch { background: var(--brass); border-color: var(--brass); }
+    [aria-checked="true"] .switch::before { background: var(--on-brass); transform: translateX(18px); }
     .form { display: grid; gap: 10px; padding: 12px; }
     .form label { display: grid; gap: 4px; font-size: 12px; line-height: 16px; font-weight: 700; color: var(--text-secondary); }
     /* 16 px: с мельчайшим кеглем Safari увеличивает страницу при вводе */
@@ -367,7 +440,7 @@
     .due + .due { border-top: 1px solid var(--border-subtle); }
     .due .late { color: var(--red-text); font-weight: 700; }
     .due .near { color: var(--yellow-text); font-weight: 700; }
-    .due button { min-height: 40px; padding: 0 8px; border: none; background: none; border-radius: 8px; color: var(--red-text); font-size: 11px; font-weight: 700; cursor: pointer; }
+    .due button { min-height: 40px; padding: 0 8px; border: none; background: none; border-radius: 8px; color: var(--text-secondary); font-size: 11px; font-weight: 700; cursor: pointer; }
     .plain-text { padding: 10px 12px; font-size: 13px; line-height: 18px; overflow-wrap: anywhere; }
     .plain-text + .plain-text, .plain-text + .set-row { border-top: 1px solid var(--border-subtle); }
     .plain-text ul { list-style: none; display: grid; gap: 2px; margin-top: 4px; color: var(--text-secondary); }
@@ -413,14 +486,14 @@
       min-height: 40px; padding: 0 8px; margin: -3px -8px -3px 0; border-radius: 8px;
     }
     .modal {
-      position: fixed; inset: 0; z-index: 90; background: rgba(24, 32, 38, .55); backdrop-filter: blur(4px);
+      position: fixed; inset: 0; z-index: 90; background: var(--overlay); backdrop-filter: blur(4px);
       display: none; align-items: flex-end; justify-content: center; padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
     }
     .modal.open { display: flex; }
     .sheet {
       width: 100%; max-width: 452px; max-height: 86%; overflow-y: auto; background: var(--bg-app);
       border: 1px solid var(--border-strong); border-radius: 18px; padding: 16px;
-      box-shadow: 0 16px 40px rgba(24, 32, 38, .25);
+      box-shadow: 0 16px 40px var(--shadow);
     }
     .sheet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
     .sheet h3 { font-size: 16px; line-height: 1.28; overflow-wrap: anywhere; }
@@ -444,7 +517,9 @@
       border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text-primary);
       border-radius: 10px; padding: 10px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; text-decoration: none;
     }
-    .btn.primary { background: var(--accent); border-color: var(--accent); color: #F4F7F9; }
+    /* Главная кнопка действия — латунь (брендбук) */
+    .btn.primary { background: var(--brass); border-color: var(--brass); color: var(--on-brass); }
+    .btn.primary:hover { background: var(--brass-hover); border-color: var(--brass-hover); }
     /* Сохранено: светлая кнопка с галочкой вместо синей */
     .btn.saved { background: var(--b-verified-bg); border-color: var(--green-border); color: var(--b-verified); }
     .btn .icon { width: 14px; height: 14px; }
@@ -457,6 +532,9 @@
     .btn[aria-disabled="true"] { opacity: .55; pointer-events: none; }
     /* Лист «Переслать»: поверх окна события */
     #shareModal { z-index: 95; }
+    /* «Подробнее» — отдельная карта поверх карточки-истории */
+    #moreModal { z-index: 94; }
+    .more-of { margin: -2px 0 10px; font-size: 12px; line-height: 16px; color: var(--text-secondary); overflow-wrap: anywhere; }
     #shareSheet .btn { padding-inline: 6px; }
     .share-preview {
       display: block; width: 100%; max-width: 240px; height: auto; aspect-ratio: 4 / 5; margin: 0 auto; border-radius: 12px;
@@ -477,7 +555,7 @@
       color: var(--accent); font-weight: 700; outline-offset: -3px;
     }
     .safe-item button {
-      border: none; background: none; color: var(--red-text); font-size: 11px; font-weight: 700; cursor: pointer;
+      border: none; background: none; color: var(--text-secondary); font-size: 11px; font-weight: 700; cursor: pointer;
       align-self: center; min-height: 40px; padding: 0 8px; margin-right: -4px; border-radius: 8px; outline-offset: -3px;
     }
     /* 7. Хранилище отказало: запись временная — говорим об этом в окне и в сейфе, пока они открыты */
@@ -505,18 +583,16 @@
     @media (max-width: 374px) {
       .actions { grid-template-columns: minmax(0, 1fr); }
     }
-    @media (max-width: 380px) {
-      .tile { padding: 8px; }
-      .tile-title { font-size: 13px; }
+    @media (max-width: 430px) {
+      .tile { padding: 10px 8px; }
     }
-    /* Полный слоган рядом с «Сейфом» и «Настройками» помещается с 390 px */
     @media (max-width: 389px) {
-      .brand-sub .sub-full { display: none; }
-      .brand-sub .sub-short { display: inline; }
+      .tile { padding: 8px 6px; }
+      .tile-title { font-size: 13px; }
     }
     @media (max-width: 359px) {
       .tiles-grid { gap: 6px; }
-      .tile { padding: 7px 6px; }
+      .tile { padding: 7px 4px; }
       .tile-title { font-size: 12px; letter-spacing: -.01em; }
       .tile-status { gap: 4px; }
     }
@@ -526,7 +602,6 @@
       .gear { padding: 0 14px; }
       .gear span { display: block; }
       .screen { padding: 16px 24px calc(24px + env(safe-area-inset-bottom)); }
-      .pulse-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .tiles-grid { gap: 12px; }
       .tile {
         aspect-ratio: auto; column-gap: 10px;
@@ -541,11 +616,9 @@
       .modal { align-items: center; padding: 24px; }
       .sheet { max-width: 560px; }
       .share-preview { max-width: 300px; }
-      #safeList, #safeNote, #screen-safe .stack-header, #screen-journal > *, .screen-set > * { width: 100%; max-width: 560px; }
+      #safeList, #safeNote, #safeCaption, #screen-safe .stack-header, #screen-journal > *, .screen-set > * { width: 100%; max-width: 560px; }
+      .rows { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
       #journalList .card-list { grid-template-columns: minmax(0, 1fr); }
-    }
-    @media (min-width: 1024px) {
-      .pulse-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
   </style>
 </head>
@@ -573,7 +646,7 @@
        OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
        SOFTWARE.
 
-       Знаки достоверности m-* нарисованы для RADAR. -->
+       Знаки достоверности m-* нарисованы для приложения. -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-work" viewBox="0 0 24 24"><path d="M2.00049 21V6.325H7.67549V4.25C7.67549 3.275 8.45049 2.5 9.42549 2.5H14.5755C15.5505 2.5 16.3255 3.275 16.3255 4.25V6.325H22.0005V21H2.00049ZM4.37549 18.675H19.6255V13.425C19.4005 13.5 19.1005 13.55 18.8255 13.55H5.17549C4.90049 13.55 4.60049 13.5 4.37549 13.425V18.675ZM18.8005 11.25C19.2755 11.25 19.6255 10.9 19.6255 10.425V8.65H4.37549V10.425C4.37549 10.9 4.72549 11.25 5.20049 11.25H18.8005ZM14.0255 4.725H9.97549V6.325H14.0255V4.725Z" fill="currentColor"/></symbol>
     <symbol id="i-money" viewBox="0 0 24 24"><path d="M6.42549 21C4.50049 21 3.00049 19.5 3.00049 17.575V6.425C3.00049 4.5 4.50049 3 6.42549 3H21.0005V21H6.42549ZM6.40049 18.6H18.6005V9.825H6.42549C6.07549 9.825 5.75049 9.775 5.45049 9.7V17.575C5.45049 18.15 5.85049 18.6 6.40049 18.6ZM15.3505 15.875C14.4005 15.875 13.6755 15.15 13.6755 14.225C13.6755 13.275 14.4005 12.55 15.3505 12.55C16.2755 12.55 17.0005 13.275 17.0005 14.225C17.0005 15.15 16.2755 15.875 15.3505 15.875ZM5.45049 6.425C5.45049 7 5.87549 7.45 6.42549 7.45H18.6005V5.4H6.42549C5.87549 5.4 5.45049 5.85 5.45049 6.425Z" fill="currentColor"/></symbol>
@@ -607,8 +680,19 @@
     <symbol id="i-crown" viewBox="0 0 24 24"><path d="M2.27549 20L1.00049 5H4.27549C5.25049 7.45 6.02549 8.925 7.32549 8.925C8.97549 8.925 9.57549 6.8 10.4255 3H13.5755C14.4255 6.8 15.0255 8.925 16.6755 8.925C17.9755 8.925 18.7505 7.45 19.7255 5H23.0005L21.7255 20H2.27549ZM4.55049 17.575H19.4505L20.1755 9.075C19.1755 10.575 17.9505 11.325 16.5755 11.325C13.9755 11.325 12.7255 9.15 12.0005 6.325C11.2755 9.15 10.0255 11.325 7.42549 11.325C6.05049 11.325 4.82549 10.575 3.82549 9.075L4.55049 17.575Z" fill="currentColor"/></symbol>
     <symbol id="i-globe" viewBox="0 0 24 24"><path d="M12.0005 22C6.40049 22 2.00049 17.6 2.00049 12C2.00049 6.4 6.40049 2 12.0005 2C17.6005 2 22.0005 6.4 22.0005 12C22.0005 17.6 17.6005 22 12.0005 22ZM12.0005 19.925C13.0755 19.925 13.8005 18.375 14.1255 15.85H9.87549C10.2005 18.375 10.9255 19.925 12.0005 19.925ZM4.32549 13.8H7.57549L7.52549 12L7.57549 10.225H4.32549C4.20049 10.8 4.12549 11.4 4.12549 12C4.12549 12.625 4.20049 13.225 4.32549 13.8ZM5.07549 15.85C5.90049 17.375 7.20049 18.575 8.80049 19.275C8.32549 18.35 8.00049 17.175 7.80049 15.85H5.07549ZM5.07549 8.175H7.80049C8.00049 6.825 8.35049 5.625 8.82549 4.725C7.20049 5.425 5.90049 6.625 5.07549 8.175ZM9.72549 13.8H14.2755L14.3255 12L14.2755 10.225H9.72549L9.67549 12L9.72549 13.8ZM9.87549 8.175H14.1255C13.8005 5.65 13.0755 4.075 12.0005 4.075C10.9255 4.075 10.2005 5.65 9.87549 8.175ZM15.2005 19.275C16.8005 18.575 18.1005 17.375 18.9255 15.85H16.2005C16.0005 17.175 15.6755 18.35 15.2005 19.275ZM16.4255 13.8H19.6755C19.8005 13.225 19.8755 12.625 19.8755 12C19.8755 11.4 19.8005 10.8 19.6755 10.225H16.4255L16.4755 12L16.4255 13.8ZM15.1755 4.725C15.6505 5.65 16.0005 6.825 16.2005 8.175H18.9255C18.1005 6.625 16.8005 5.425 15.1755 4.725Z" fill="currentColor"/></symbol>
     <symbol id="i-textsize" viewBox="0 0 24 24"><path d="M5.50049 15.175L10.3505 2.5H13.6505L18.5005 15.175H15.8255L14.7755 12.425H9.15049L8.15049 15.175H5.50049ZM2.00049 18.575H22.0005V21H2.00049V18.575ZM9.95049 10.125H14.0005L11.9755 4.625L9.95049 10.125Z" fill="currentColor"/></symbol>
+    <symbol id="i-theme" viewBox="0 0 24 24"><path d="M12 22C6.4 22 2 17.6 2 12C2 6.4 6.4 2 12 2C17.6 2 22 6.4 22 12C22 17.6 17.6 22 12 22ZM12 19.55C16.25 19.55 19.55 16.25 19.55 12C19.55 7.75 16.25 4.45 12 4.45V19.55Z" fill="currentColor"/></symbol>
     <symbol id="i-message" viewBox="0 0 24 24"><path d="M2.00049 7C2.00049 5.325 3.32549 4 5.00049 4H19.0005C20.6755 4 22.0005 5.325 22.0005 7V17C22.0005 18.675 20.6755 20 19.0005 20H6.80049L2.00049 24V7ZM4.32549 19.125L6.02549 17.725H19.0005C19.3755 17.725 19.6755 17.4 19.6755 17V7C19.6755 6.6 19.3755 6.275 19.0005 6.275H5.00049C4.62549 6.275 4.32549 6.6 4.32549 7V19.125Z" fill="currentColor"/></symbol>
     <symbol id="i-trash" viewBox="0 0 24 24"><path d="M2.00049 6.725V4.5H8.00049V2.5C8.00049 1.65 8.65049 1 9.50049 1H14.5005C15.3505 1 16.0005 1.65 16.0005 2.5V4.5H22.0005V6.725H20.0505L18.9505 19.325C18.8005 20.975 17.6505 22 15.9755 22H8.02549C6.35049 22 5.20049 20.975 5.05049 19.325L3.95049 6.725H2.00049ZM7.32549 19.125C7.37549 19.525 7.62549 19.725 8.02549 19.725H15.9755C16.3755 19.725 16.6255 19.525 16.6755 19.125L17.7755 6.725H6.22549L7.32549 19.125ZM9.97549 4.5H14.0255V2.925H9.97549V4.5Z" fill="currentColor"/></symbol>
+    <!-- Знак MrTalen для интерфейса (40–60 px): плоский профиль — кольцо, 6 капсульных делений, буква Т, латунная метка
+         на «2 часах». Цвета — из темы (--mark-*). Мастер-файлы: docs/brand/mrtalen/ -->
+    <symbol id="brand-mark" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="18" style="fill: var(--mark-bg)"/>
+      <circle cx="32" cy="32" r="26.5" fill="none" stroke-width="2" style="stroke: var(--mark-ring)"/>
+      <path d="M32 9v4M46.72 23.5l2.17-1.25M48.45 41.5l3.47 2M32 51v4M15.55 41.5l-3.47 2M15.55 22.5l-3.47-2" fill="none" stroke-width="3" stroke-linecap="round" style="stroke: var(--mark-ring)"/>
+      <rect x="21" y="19.5" width="22" height="5.5" rx="1" style="fill: var(--mark-t)"/>
+      <rect x="29.25" y="19.5" width="5.5" height="25" rx="1" style="fill: var(--mark-t)"/>
+      <circle cx="51.9" cy="20.5" r="3.8" style="fill: var(--mark-dot)"/>
+    </symbol>
     <symbol id="m-verified" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="currentColor"/></symbol>
     <symbol id="m-early_warning" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 2.5a5.5 5.5 0 0 0 0 11z" fill="currentColor"/></symbol>
     <symbol id="m-forecast" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.75" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3.6 2.42"/></symbol>
@@ -616,37 +700,23 @@
     <symbol id="m-media_signal" viewBox="0 0 16 16"><path d="M8 1.9 14.1 8 8 14.1 1.9 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
   </svg>
   <div class="app-shell">
-    <div class="prototype">ПРОТОТИП</div>
-
     <header class="topbar">
-      <button class="brand" id="homeBtn" type="button" aria-label="На дашборд">
-        <span class="logo"><span>R</span></span>
-        <span>
-          <span class="brand-title">RADAR <span class="v1"><span>v1.1</span></span></span>
-          <span class="brand-sub"><span class="sub-full">Твой личный ассистент по&nbsp;событиям</span><span class="sub-short">Ассистент по&nbsp;событиям</span></span>
-        </span>
-      </button>
+      <button class="brand" id="homeBtn" type="button" aria-label="Сегодня"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#brand-mark"/></svg></button>
       <div class="top-actions">
-        <button class="pill" id="safeBtn" type="button">Сейф <span id="safeCount">0</span></button>
-        <button class="gear" id="settingsBtn" type="button" aria-label="Настройки"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg><span aria-hidden="true">Настройки</span></button>
+        <button class="pill" id="cabinetBtn" type="button">Кабинет</button>
       </div>
     </header>
 
-    <main class="screen active" id="screen-dashboard">
-      <div class="last-check"><span>Последняя проверка: <strong id="lastCheck">—</strong></span><span data-lang-slot></span></div>
+    <main class="screen active" id="screen-dashboard" aria-labelledby="todayHeading">
+      <h1 class="sr-only" id="todayHeading">Сегодня</h1>
+      <button class="today-bar" id="todayBar" type="button" data-go="today"></button>
       <div class="feed-alert" id="feedAlert" role="status" hidden></div>
       <div class="feed-alert calm" id="feedCalm" role="status" hidden></div>
-      <section class="pulse" id="pulse" aria-label="Пульс дня"></section>
-      <div class="section-label">Темы</div>
+      <h2 class="sr-only">Темы</h2>
       <div class="tiles-grid" id="tiles"></div>
-      <div class="section-label">Прогнозы, дайджест и&nbsp;общее</div>
-      <div class="tiles-grid" id="extras"></div>
-      <button class="also-item journal-link" id="journalLink" type="button" data-go="journal"></button>
-      <div class="shield">
-        <span>Отсеяно шума: <strong id="noiseCount">—</strong></span>
-        <span id="sameCount" hidden></span>
-        <span id="keptCount">—</span>
-      </div>
+      <hr class="divider">
+      <h2 class="sr-only">Прогнозы и&nbsp;общее</h2>
+      <div class="rows" id="extras"></div>
     </main>
 
     <main class="screen" id="screen-topic">
@@ -658,12 +728,32 @@
       <div id="topicCards"></div>
     </main>
 
+    <main class="screen screen-set" id="screen-today">
+      <div class="stack-header">
+        <button class="back" type="button" data-back aria-label="Назад"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
+        <h2>На&nbsp;сегодня</h2>
+        <span class="count" id="todayCount"></span>
+      </div>
+      <div id="todayBody"></div>
+    </main>
+
+    <main class="screen screen-set" id="screen-cabinet">
+      <div class="stack-header">
+        <button class="back" type="button" data-back aria-label="Назад"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
+        <h2>Кабинет</h2>
+        <span class="cab-lamp" id="cabLamp" role="img"></span>
+        <button class="gear" type="button" data-go="settings" aria-label="Настройки"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg></button>
+      </div>
+      <div id="cabinetBody"></div>
+    </main>
+
     <main class="screen" id="screen-safe">
       <div class="stack-header">
         <button class="back" id="safeBack" type="button" aria-label="Назад"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
         <h2>Мой сейф</h2>
         <button class="text-btn" id="clearSafe" type="button">Очистить</button>
       </div>
+      <p class="screen-note" id="safeCaption">MrTalen не&nbsp;хранит файлы&nbsp;— только карточки со&nbsp;ссылкой на&nbsp;первоисточник.</p>
       <div class="save-note" id="safeNote" role="status" hidden>Сейф не&nbsp;сохраняется: записи пропадут после&nbsp;закрытия</div>
       <div id="safeList"></div>
     </main>
@@ -674,9 +764,34 @@
         <h2>Лента решений</h2>
         <span class="count" id="journalCount"></span>
       </div>
+      <p class="screen-note" id="journalCaption"></p>
       <div class="save-note" id="journalNote" role="status" hidden>Решения не&nbsp;сохраняются: они пропадут после&nbsp;закрытия</div>
       <div class="tabs" id="journalTabs"></div>
       <div id="journalList"></div>
+    </main>
+
+    <main class="screen screen-set" id="screen-records">
+      <div class="stack-header">
+        <button class="back" type="button" data-back aria-label="Назад"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
+        <h2>Записи</h2>
+      </div>
+      <div id="recordsBody"></div>
+    </main>
+
+    <main class="screen screen-set" id="screen-projects">
+      <div class="stack-header">
+        <button class="back" type="button" data-back aria-label="Назад"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
+        <h2>Проекты</h2>
+      </div>
+      <div id="projectsBody"></div>
+    </main>
+
+    <main class="screen screen-set" id="screen-library">
+      <div class="stack-header">
+        <button class="back" type="button" data-back aria-label="Назад"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
+        <h2>Библиотека</h2>
+      </div>
+      <div id="libraryBody"></div>
     </main>
 
     <main class="screen screen-set" id="screen-settings">
@@ -685,22 +800,6 @@
         <h2>Настройки</h2>
       </div>
       <div id="settingsBody"></div>
-    </main>
-
-    <main class="screen screen-set" id="screen-passport">
-      <div class="stack-header">
-        <button class="back" type="button" data-back aria-label="Назад"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
-        <h2>Паспорт</h2>
-      </div>
-      <div id="passportBody"></div>
-    </main>
-
-    <main class="screen screen-set" id="screen-archive">
-      <div class="stack-header">
-        <button class="back" type="button" data-back aria-label="Назад"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
-        <h2>Архив</h2>
-      </div>
-      <div id="archiveBody"></div>
     </main>
 
     <main class="screen screen-set" id="screen-topics">
@@ -731,38 +830,257 @@
         </div>
         <img class="share-preview" id="sharePreview" alt="" width="1080" height="1350">
         <div class="actions">
-          <a class="btn" id="shareDownload" download="radar-card.png" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Скачать картинку</span></a>
+          <a class="btn" id="shareDownload" download="mrtalen-card.png" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Скачать картинку</span></a>
           <button class="btn primary" id="shareCopy" type="button" data-copy><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Копировать ссылку</span></button>
         </div>
         <div class="save-note" id="shareNote" role="status" hidden></div>
-        <textarea class="share-text" id="shareText" readonly hidden aria-label="Ссылка на событие в RADAR"></textarea>
+        <textarea class="share-text" id="shareText" readonly hidden aria-label="Ссылка на событие в MrTalen"></textarea>
       </div>
+    </div>
+
+    <div class="modal" id="moreModal" role="dialog" aria-modal="true" aria-labelledby="moreTitle" aria-hidden="true">
+      <div class="sheet" id="moreSheet" tabindex="-1"></div>
     </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastText"></span><button id="toastUndo" type="button" hidden>Отменить</button></div>
   </div>
 
+  <!-- Чистая логика без страницы: сроки и календарь, лента решений, сейф, шаблон карточки.
+       Её же проверяют модульные тесты (tests/unit/logic.test.js), поэтому здесь нет обращений к DOM. -->
+  <script id="r-logic">
+    window.RLogic = (() => {
+      const DAY = 864e5;
+      /* Лента решений — журнал на 7 дней (#22), не архив: старше — не хранится. */
+      const JOURNAL_DAYS = 7;
+      /* Напоминания календаря: за 90, 30 и 7 дней до срока (#20). */
+      const ALARMS = [90, 30, 7];
+      const LEVELS = [[7, 'd7'], [30, 'd30'], [90, 'd90']];
+
+      function plural(n, one, few, many) {
+        const mod10 = n % 10;
+        const mod100 = n % 100;
+        if (mod10 === 1 && mod100 !== 11) return one;
+        if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return few;
+        return many;
+      }
+
+      function validDate(value) {
+        const match = /^(20\d\d)-(\d\d)-(\d\d)$/.exec(String(value || ''));
+        if (!match) return false;
+        const date = new Date(Date.UTC(match[1], match[2] - 1, match[3]));
+        return date.getUTCMonth() === match[2] - 1 && date.getUTCDate() === Number(match[3]);
+      }
+
+      /* Дни считаются по календарю устройства, а не по часам: «сегодня» — весь день. */
+      function daysLeft(date, today = new Date()) {
+        const [year, month, day] = String(date).split('-').map(Number);
+        return Math.round((Date.UTC(year, month - 1, day) - Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())) / DAY);
+      }
+
+      /* late — срок прошёл; d7, d30, d90 — до срока не больше 7, 30, 90 дней; far — дальше. */
+      function dueLevel(left) {
+        if (left < 0) return 'late';
+        for (const [limit, name] of LEVELS) if (left <= limit) return name;
+        return 'far';
+      }
+
+      function dueWords(left) {
+        const days = (n) => `${n}\u00A0${plural(n, 'день', 'дня', 'дней')}`;
+        if (left < 0) return `Срок прошёл ${days(-left)} назад`;
+        if (left === 0) return 'Срок сегодня';
+        return `${plural(left, 'Остался', 'Осталось', 'Осталось')} ${days(left)}`;
+      }
+
+      function pad(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      /* «30.12.26» — дата на плашке «Сегодня». */
+      function todayLabel(today = new Date()) {
+        return `${pad(today.getDate())}.${pad(today.getMonth() + 1)}.${pad(today.getFullYear() % 100)}`;
+      }
+
+      function dayText(date) {
+        const [year, month, day] = String(date).split('-');
+        return `${day}.${month}.${year}`;
+      }
+
+      /* ---------- Календарь ----------
+         .ics: событие на весь день и три напоминания (VALARM) — за 90, 30 и 7 дней. Хранит и напоминает
+         календарь человека; приложение событий не хранит. Строки длиннее 75 байт переносятся по RFC 5545. */
+      function icsEscape(value) {
+        return String(value ?? '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+      }
+
+      function icsFold(line) {
+        const encoder = new TextEncoder();
+        const parts = [];
+        let current = '';
+        let size = 0;
+        for (const ch of line) {
+          const bytes = encoder.encode(ch).length;
+          if (size + bytes > (parts.length ? 74 : 75)) { parts.push(current); current = ''; size = 0; }
+          current += ch;
+          size += bytes;
+        }
+        parts.push(current);
+        return parts.join('\r\n ');
+      }
+
+      function compact(date) {
+        return String(date).replace(/-/g, '');
+      }
+
+      function nextDay(date) {
+        const [year, month, day] = String(date).split('-').map(Number);
+        return new Date(Date.UTC(year, month - 1, day + 1)).toISOString().slice(0, 10);
+      }
+
+      function calendarText(item) {
+        return `${item.note ? `${item.note}. ` : ''}Срок: ${dayText(item.date)}. Напоминание создаёт ваш календарь, а\u00A0не\u00A0MrTalen.`;
+      }
+
+      function buildIcs(item, now = new Date()) {
+        const stamp = now.toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+        const lines = [
+          'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//MrTalen//Сроки//RU', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
+          `UID:${String(item.uid).replace(/[^\w.-]/g, '-')}@r-app`, `DTSTAMP:${stamp}`,
+          `DTSTART;VALUE=DATE:${compact(item.date)}`, `DTEND;VALUE=DATE:${compact(nextDay(item.date))}`,
+          `SUMMARY:${icsEscape(item.title)}`, `DESCRIPTION:${icsEscape(calendarText(item))}`, 'TRANSP:TRANSPARENT'
+        ];
+        ALARMS.forEach((days) => lines.push(
+          'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${icsEscape(`${item.title}: через ${days} ${plural(days, 'день', 'дня', 'дней')}`)}`,
+          `TRIGGER:-P${days}D`, 'END:VALARM'
+        ));
+        lines.push('END:VEVENT', 'END:VCALENDAR');
+        return `${lines.map(icsFold).join('\r\n')}\r\n`;
+      }
+
+      /* Google Календарь: одно событие на весь день; напоминания там ставит сам человек. */
+      function googleCalendarUrl(item) {
+        const url = new URL('https://calendar.google.com/calendar/render');
+        url.searchParams.set('action', 'TEMPLATE');
+        url.searchParams.set('text', item.title);
+        url.searchParams.set('dates', `${compact(item.date)}/${compact(nextDay(item.date))}`);
+        url.searchParams.set('details', calendarText(item));
+        return url.href;
+      }
+
+      /* ---------- Лента решений ---------- */
+      function freshDecisions(list, now = Date.now(), days = JOURNAL_DAYS) {
+        const since = now - days * DAY;
+        return (Array.isArray(list) ? list : []).filter((item) => item && Date.parse(item.decided_at) >= since);
+      }
+
+      /* ---------- Сейф: снимок карточки целиком ----------
+         Через месяц по одному заголовку суть не вспомнить (#19), поэтому в сейф уходит всё, что видно на карточке. */
+      const SNAPSHOT = ['event_id', 'id', 'source_id', 'signal_type', 'change_type', 'stage', 'horizon', 'detected_at', 'first_seen',
+        'source_updated_at', 'source_published_at', 'shown_at', 'geo', 'url', 'title', 'what_changed', 'source_quote',
+        'effective_date', 'change', 'placements', 'editorial'];
+
+      function snapshot(event) {
+        const out = {};
+        SNAPSHOT.forEach((key) => { if (event[key] !== undefined && event[key] !== null) out[key] = JSON.parse(JSON.stringify(event[key])); });
+        return out;
+      }
+
+      function safeEntry(event, now = new Date()) {
+        return { id: event.event_id, title: event.title || '', url: event.url || '', saved_at: now.toISOString(), event: snapshot(event) };
+      }
+
+      /* ---------- Шаблон карточки (#22, #23) ----------
+         Ядро — проверенный факт, прошедший три фильтра: якорь → роль → действие или срок.
+         Прогнозы, ранние предупреждения, изменения платформ и сигналы СМИ — короткий шаблон.
+         Те же правила, что в pipeline/v1/editorial.py; поле editorial из ленты важнее. */
+      const GENERIC_ACTION = /^\s*(?:следит[ьеи]|отслеживат[ьеи]|учитыват[ьеи]|учтите|учесть|мониторит[ьеи]|принят[ьи]\s+к\s+сведению|быть\s+в\s+курсе|будьте\s+в\s+курсе|иметь\s+в\s+виду|имейте\s+в\s+виду|держат[ьи]\s+в\s+поле\s+зрения|наблюдат[ьеи]|ожидат[ьеи])(?![а-яёa-z])/iu;
+      const GENERIC_ROLE = /^\s*(?:все|всех|все\s+граждане|граждане|население|пользователи|общество|каждый)\s*[.!]?\s*$/iu;
+
+      function isGenericAction(value) {
+        return typeof value !== 'string' || !value.trim() || GENERIC_ACTION.test(value);
+      }
+
+      function isGenericRole(value) {
+        return typeof value !== 'string' || !value.trim() || GENERIC_ROLE.test(value);
+      }
+
+      function editorialOf(event, placement = {}) {
+        const given = event.editorial;
+        if (given && (given.tier === 'core' || given.tier === 'short') && Array.isArray(given.failed)) return given;
+        if (event.signal_type !== 'verified') return { tier: 'short', failed: [] };
+        const failed = [];
+        const source = Boolean(event.source_id) || /^https:\/\//.test(String(event.url || ''));
+        if (!(source && event.stage && String(event.source_quote || '').trim())) failed.push('anchor');
+        if (isGenericRole(placement.who_affected)) failed.push('role');
+        if (isGenericAction(placement.what_to_do) && !validDate(event.effective_date)) failed.push('action');
+        return { tier: failed.length ? 'short' : 'core', failed };
+      }
+
+      /* ---------- Сроки ----------
+         Из Записей, Проектов (записи с проектом) и сохранённых карточек с датой из источника. Ближайший — первым. */
+      function collectDeadlines(records, safeItems, projects, today = new Date()) {
+        const names = new Map((projects || []).map((project) => [project.id, project.name]));
+        const list = [];
+        (records || []).forEach((record) => {
+          if (!validDate(record.date)) return;
+          list.push({ key: `r:${record.id}`, kind: 'record', id: record.id, title: `${record.type}${record.label ? `: ${record.label}` : ''}`,
+            note: 'Запись', date: record.date, project: names.get(record.project) || '' });
+        });
+        (safeItems || []).forEach((item) => {
+          const event = item && item.event;
+          if (!event || !validDate(event.effective_date)) return;
+          list.push({ key: `s:${item.id}`, kind: 'card', id: item.id, title: event.title || item.title || 'Карточка',
+            note: 'Карточка из сейфа', date: event.effective_date, project: names.get(item.project) || '' });
+        });
+        list.forEach((item) => { item.left = daysLeft(item.date, today); item.level = dueLevel(item.left); });
+        return list.sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title, 'ru'));
+      }
+
+      /* «Паспорт» v1.1 → «Записи» v2: те же тип, подпись и дата, вводить заново ничего не нужно. */
+      function migratePassport(list) {
+        return (Array.isArray(list) ? list : [])
+          .filter((item) => item && typeof item === 'object' && item.id && item.type && validDate(item.date))
+          .map((item) => ({ id: String(item.id), type: String(item.type), label: String(item.label || '').slice(0, 40), date: item.date }));
+      }
+
+      return {
+        JOURNAL_DAYS, ALARMS, plural, validDate, daysLeft, dueLevel, dueWords, todayLabel, dayText,
+        buildIcs, googleCalendarUrl, freshDecisions, snapshot, safeEntry,
+        isGenericAction, isGenericRole, editorialOf, collectDeadlines, migratePassport
+      };
+    })();
+  </script>
   <script src="./cards.js"></script>
   <script>
     (() => {
       let DATA = {};
       const SAFE_KEY = 'radar_v1_safe';
-      /* «Лента решений» — отдельный журнал, с сейфом не смешивается. Хранит карточку целиком:
-         лента каждый день новая, а вернуться к решению нужно и через месяц. */
+      /* «Лента решений» — отдельный журнал, с сейфом не смешивается. Хранит карточку целиком
+         7 дней (#22): вернуться, отменить или сменить решение. Это не архив — старше не хранится. */
       const JOURNAL_KEY = 'radar_v1_journal';
-      const JOURNAL_DAYS = 30;
+      const L = window.RLogic;
+      const JOURNAL_DAYS = L.JOURNAL_DAYS;
       const JOURNAL_MAX = 1000;
-      /* Все ключи приложения начинаются с radar_v1_: кнопка «Удалить» стирает их целиком. */
+      /* Все ключи приложения начинаются с radar_v1_: «Удалить данные» стирает их целиком. */
       const KEY_PREFIX = 'radar_v1_';
+      /* «Паспорт» v1.1 переехал в «Записи»: ключ читается один раз, при переносе. */
       const PASSPORT_KEY = 'radar_v1_passport';
+      const RECORDS_KEY = 'radar_v1_records';
+      const PROJECTS_KEY = 'radar_v1_projects';
       const SETTINGS_KEY = 'radar_v1_settings';
-      /* Паспорт: тип документа, подпись и дата. Номеров нет: поля для них нет, а подпись с номером не сохраняется. */
-      const DOCUMENTS = ['Загранпаспорт', 'Паспорт', 'ВНЖ или ПМЖ', 'Виза', 'Водительские права', 'Страховка', 'Патент или разрешение', 'Другая дата'];
-      const PASSPORT_MAX = 50;
+      /* Записи: типизированный срок — тип, подпись и дата. Номеров нет: поля для них нет, а подпись с номером не сохраняется.
+         Свободного текста без типа и срока в приложении нет (#23). */
+      const RECORD_TYPES = [
+        ['Документы', ['Загранпаспорт', 'Паспорт', 'ВНЖ или ПМЖ', 'Виза', 'Водительские права', 'Патент или разрешение']],
+        ['Платежи и обязательства', ['Платёж', 'Налог', 'Подписка', 'Аренда', 'Страховка']],
+        ['Другое', ['Другая дата']]
+      ];
+      const DOCUMENTS = RECORD_TYPES.flatMap(([, types]) => types);
+      const RECORDS_MAX = 50;
+      const PROJECTS_MAX = 20;
       /* Сборка: совпадает с CACHE_VERSION в sw.js, проверяет сценарий settings. */
-      const BUILD = 'shell-27';
+      const BUILD = 'shell-29';
       const DECISIONS = { accepted: 'Принято', noise: 'Шум' };
-      /* Темы дашборда. Порядок показа — сначала рабочие, ниже «Готовится» (см. orderedTopics). active: false — тема ещё не включена в данные:
+      /* Темы «Сегодня» — 9 плиток 3×3 (#22). Порядок показа — сначала рабочие, ниже «Готовится» (см. orderedTopics). active: false — тема ещё не включена в данные:
          плитка-заглушка «Готовится». Если события по теме появятся, плитка оживёт сама. */
       const TOPIC_LIST = [
         { id: 'work', name: 'Работа', icon: 'work', active: true },
@@ -772,30 +1090,23 @@
         { id: 'health', name: 'Здоровье', icon: 'health', active: true },
         { id: 'travel', name: 'Путешествия', icon: 'travel', active: true },
         { id: 'auto', name: 'Авто и транспорт', icon: 'auto', active: true },
-        { id: 'documents', name: 'Гражданство и документы', icon: 'documents', active: false },
+        { id: 'documents', name: 'Гражданство', icon: 'documents', active: false },
         { id: 'education', name: 'Образование', icon: 'education', active: true }
       ];
-      /* Короткие названия — только на плитках; полные стоят на экране темы и в списке тем. */
+      /* Короткие названия — только на плитках; полные стоят на экране темы и в списке тем. «Путешествия» не сокращаются (#22). */
       const TOPIC_SHORT = {
-        home: 'Семья', travel: 'Поездки', auto: 'Авто', documents: 'Документы'
+        home: 'Семья', auto: 'Авто'
       };
-      /* Пульс — полоса над темами, Прогнозы, Дайджест и Общее — под темами; это не темы сетки. */
-      const PULSE = { id: 'pulse', name: 'Пульс дня', icon: 'pulse' };
+      /* Пульса как экрана больше нет (#22): события без своей темы (topic «pulse» в данных) идут в строку «Общее».
+         Прогнозы — строка «Прогнозы». Дайджест — в Библиотеке Кабинета. */
+      const PULSE = { id: 'pulse', name: 'Общее', icon: 'common' };
       const FORECASTS = { id: 'forecasts', name: 'Прогнозы', icon: 'forecast' };
-      const DIGEST = { id: 'digest', name: 'Дайджест', icon: 'digest', active: false };
-      /* «Общее» — ВРЕМЕННЫЙ ТЕСТ владельца от 27.12.2026: официальные сигналы без своей темы,
-         которые не прошли в Пульс 2–5. Владелец решит позже, оставлять ли плитку. Чтобы убрать:
-         COMMON, commonEvents, плитка в renderDashboard, ветки common в topicMeta и openTopic. */
       const COMMON = { id: 'common', name: 'Общее', icon: 'common' };
       const TOPICS = Object.fromEntries([...TOPIC_LIST, PULSE].map((topic) => [topic.id, topic]));
-      /* Пульс дня: 2–5 официальных сигналов, не больше одного на источник, не меньше двух источников.
-         Официальный — «Проверено» или «Раннее предупреждение». Прогнозы, сигналы СМИ и изменения
-         платформ в Пульс не попадают. Набралось меньше — «Тихий день». Официальные сигналы без темы,
-         не прошедшие отбор, видны в плитке «Общее»; остальное живёт в своих темах. */
-      const PULSE_MIN = 2;
-      const PULSE_MAX = 5;
-      const PULSE_MIN_SOURCES = 2;
-      const PULSE_SIGNALS = ['verified', 'early_warning'];
+      /* «Общее» — ежедневные общие и официальные сигналы, в том числе бывшие источники Пульса: официальный
+         («Проверено» или «Раннее предупреждение») сигнал без своей темы. Сигналы СМИ и изменения платформ
+         без темы сюда не идут; прогнозы — только в «Прогнозах». */
+      const OFFICIAL = ['verified', 'early_warning'];
       /* Прогнозные источники: что бы ни стояло в данных, это прогноз — только плитка «Прогнозы». */
       const FORECAST_SOURCE = /^polymarket/i;
       const SOURCE_NAMES = {
@@ -866,6 +1177,8 @@
         serbia_prosveta: 'Минпросвещения Сербии',
         serbia_bg_univ: 'Университет Белграда',
         serbia_fon: 'ФОН, Белград',
+        serbia_fon_oas: 'ФОН: бакалавриат',
+        serbia_fon_mas: 'ФОН: магистратура',
         serbia_tempus: 'Фонд «Темпус»',
         serbia_nitra: 'Миннауки Сербии',
         bulgaria_su: 'Софийский университет',
@@ -883,6 +1196,8 @@
         mos_ru: 'Правительство Москвы',
         pochta_ru: 'Почта России',
         rzd_ru: 'РЖД',
+        serbia_ski: 'Горнолыжные центры Сербии',
+        bulgaria_tourism: 'Минтуризма Болгарии',
         rosavtodor_ru: 'Росавтодор',
         minenergo_ru: 'Минэнерго России',
         gosuslugi_ru: 'Госуслуги',
@@ -926,7 +1241,13 @@
         ec_home: 'Еврокомиссия: миграция',
         serbia_mfa: 'МИД Сербии',
         serbia_mduls: 'Госуправление Сербии',
-        bulgaria_mvr: 'МВД Болгарии'
+        bulgaria_mvr: 'МВД Болгарии',
+        irinavolk_mvd: 'МВД России: Ирина Волк',
+        ec_digital: 'Еврокомиссия: цифра',
+        ec_employment: 'Еврокомиссия: занятость',
+        eulisa_eu: 'eu-LISA',
+        ec_taxation: 'Еврокомиссия: налоги и таможня',
+        crc_bg: 'КРС Болгарии'
       };
       /* Слот 1 — достоверность: всегда ровно один бейдж. */
       const SIGNAL_LABELS = {
@@ -1005,8 +1326,9 @@
           const exact = saved.find((item) => item.rev === revision);
           if (exact) return exact.event;
         }
+        const kept = safeItems.find((item) => item.id === eventId && item.view);
         return EVENTS.find((item) => item.event_id === eventId) || RECENT.find((item) => item.event_id === eventId)
-          || (saved[0] ? saved[0].event : null);
+          || (saved[0] ? saved[0].event : null) || (kept ? kept.view : null);
       }
 
       /* Редакция события — выпуск, в котором это состояние показали впервые. Событие обновилось —
@@ -1038,14 +1360,19 @@
         return 'ok';
       }
 
-      /* Заголовок и пояснение: полная фраза стоит один раз — в плашке над Пульсом и на пустом экране темы. */
+      /* Заголовок и пояснение: полная фраза стоит один раз — на «Сегодня» над темами и на пустом экране темы. */
       const FEED_TEXT = {
-        missing: ['Лента не&nbsp;загрузилась', 'Это не&nbsp;значит, что событий нет. Проверь связь и&nbsp;открой приложение ещё раз.'],
+        missing: ['Лента не&nbsp;загрузилась', 'Это не&nbsp;значит, что событий нет. Проверьте связь и&nbsp;откройте приложение ещё раз.'],
         stale: ['Лента устарела', 'Ежедневная проверка не&nbsp;прошла. Новых событий здесь может не&nbsp;быть.'],
         silent: ['Источники не&nbsp;ответили', 'Проверка прошла, но&nbsp;не&nbsp;получила ни&nbsp;одного сообщения. Это похоже на&nbsp;сбой, а&nbsp;не&nbsp;на&nbsp;тихий день.']
       };
-      /* Одна фраза и в полосе Пульса, и на его экране. */
-      const QUIET_DAY = ['Тихий день', 'Нет двух официальных сигналов из&nbsp;разных источников'];
+      /* Тишина — продуктовое состояние (#23): «Тихий день» не наполняется тем, что было за неделю. */
+      const QUIET_DAY = ['Тихий день', 'Общих официальных сигналов сегодня нет'];
+      /* Экран тишины — из брендбука MrTalen v1.4, без обещания «я напишу, как только…»: пушей до этапа 2 нет
+         (решение владельца от 31.12.2026). */
+      const CALM = ['В&nbsp;периметре всё спокойно', 'Сейчас важных сигналов нет.'];
+      /* Главный оффер брендбука: «О приложении». */
+      const BRAND_OFFER = '<span class="set-note">Ваш личный ассистент по&nbsp;событиям. Бережёт ваши время, деньги и&nbsp;спокойствие.</span>';
       /* Хранилище отказало: сейф живёт только до закрытия приложения. */
       let safeVolatile = false;
       let safeItems = loadSafe();
@@ -1053,7 +1380,9 @@
       let journal = loadJournal();
       let journalTab = 'accepted';
       let settings = loadSettings();
-      let passport = loadPassport();
+      applyTheme();
+      let projects = loadProjects();
+      let records = loadRecords();
       /* Решение принято в окне события: экран под ним перерисуется, когда окно закроется. */
       let screenStale = false;
 
@@ -1195,11 +1524,6 @@
         return `${count}\u00A0${plural(count, 'событие', 'события', 'событий')}`;
       }
 
-      /* В Пульсе везде одно слово — «сигналы». */
-      function signalsText(count) {
-        return `${count}\u00A0${plural(count, 'сигнал', 'сигнала', 'сигналов')}`;
-      }
-
       /* Имя источника; у неизвестного — адрес его сайта, а не служебный код. */
       function sourceLabel(event) {
         if (Object.hasOwn(SOURCE_NAMES, event.source_id)) return SOURCE_NAMES[event.source_id];
@@ -1314,28 +1638,9 @@
           && event.primary && event.primary.topic === topic));
       }
 
-      /* Пульс дня: официальные сигналы по правилу отбора или пусто — «Тихий день».
-         Группы «Другие сигналы» нет: что не прошло отбор, в Пульсе не показывается (см. commonEvents). */
-      function pulseDay() {
-        const picked = [];
-        const sources = new Set();
-        for (const event of eventsForTopic(PULSE.id)) {
-          if (picked.length === PULSE_MAX) break;
-          const source = String(event.source_id || '');
-          if (!PULSE_SIGNALS.includes(event.signal_type) || !source || sources.has(source)) continue;
-          sources.add(source);
-          picked.push(event);
-        }
-        return picked.length >= PULSE_MIN && sources.size >= PULSE_MIN_SOURCES ? picked : [];
-      }
-
-      /* «Общее» (временный тест от 27.12.2026): официальные сигналы без своей темы, которых нет в Пульсе, —
-         второй сигнал того же источника, шестой и следующие источники, официальные сигналы «тихого дня».
-         Сигналы СМИ и изменения платформ без темы сюда не идут; прогнозы — только в «Прогнозах».
-         Одно событие не показывается дважды: что в Пульсе — не в «Общем». */
+      /* «Общее»: официальные сигналы без своей темы — все, без отбора «2–5» бывшего Пульса. */
       function commonEvents() {
-        const inPulse = new Set(pulseDay());
-        return eventsForTopic(PULSE.id).filter((event) => PULSE_SIGNALS.includes(event.signal_type) && !inPulse.has(event));
+        return eventsForTopic(PULSE.id).filter((event) => OFFICIAL.includes(event.signal_type));
       }
 
       /* События из других тем, которые задевают и эту: короткая строка, не вторая карточка. */
@@ -1345,10 +1650,23 @@
           && event.placements.some((placement) => placement.topic === topic)));
       }
 
+      /* Сейф: снимок карточки целиком (item.event) и её вид для показа (item.view, в хранилище не пишется).
+         Записи v1.1 — только заголовок, памятка и ссылка — открываются как раньше. */
       function loadSafe() {
         try {
           const parsed = JSON.parse(localStorage.getItem(SAFE_KEY) || '[]');
-          return Array.isArray(parsed) ? parsed.filter((item) => item && typeof item === 'object' && item.id) : [];
+          return (Array.isArray(parsed) ? parsed : [])
+            .filter((item) => item && typeof item === 'object' && item.id)
+            .map((item) => {
+              const entry = { ...item, id: String(item.id) };
+              delete entry.view;
+              if (entry.event && typeof entry.event === 'object') {
+                const view = normalizeEvent(entry.event);
+                view.primary = pickPrimary(view);
+                if (view.primary) entry.view = view;
+              }
+              return entry;
+            });
         } catch {
           return [];
         }
@@ -1356,7 +1674,7 @@
 
       function persistSafe() {
         try {
-          localStorage.setItem(SAFE_KEY, JSON.stringify(safeItems));
+          localStorage.setItem(SAFE_KEY, JSON.stringify(safeItems.map(({ view, ...item }) => item)));
           safeVolatile = false;
         } catch {
           safeVolatile = true; /* хранилище выключено или заполнено: запись не переживёт закрытие */
@@ -1364,10 +1682,11 @@
         return !safeVolatile;
       }
 
+      /* Журнал хранит 7 дней: старшие решения при чтении отбрасываются и при следующей записи стираются. */
       function loadJournal() {
         try {
           const parsed = JSON.parse(localStorage.getItem(JOURNAL_KEY) || '[]');
-          return (Array.isArray(parsed) ? parsed : [])
+          return L.freshDecisions(Array.isArray(parsed) ? parsed : [])
             .filter((item) => item && typeof item === 'object' && item.id && Object.hasOwn(DECISIONS, item.kind) && item.event && typeof item.event === 'object')
             .map((item) => {
               const event = normalizeEvent(item.event);
@@ -1402,14 +1721,47 @@
 
       /* Решения за последние JOURNAL_DAYS дней, свежие сверху. */
       function recentDecisions(kind) {
-        const since = Date.now() - JOURNAL_DAYS * 24 * 60 * 60 * 1000;
-        return journal.filter((item) => item.kind === kind && Date.parse(item.decided_at) >= since)
+        return L.freshDecisions(journal).filter((item) => item.kind === kind)
           .sort((a, b) => Date.parse(b.decided_at) - Date.parse(a.decided_at));
       }
 
-      function updateSafeCount() {
-        $('safeCount').textContent = String(safeItems.length);
+      /* ---------- Записи и Проекты ---------- */
+      function loadRecords() {
+        const clean = (list) => (Array.isArray(list) ? list : [])
+          .filter((item) => item && typeof item === 'object' && item.id && DOCUMENTS.includes(item.type) && L.validDate(item.date))
+          .map((item) => ({
+            id: String(item.id), type: item.type, label: looksLikeNumber(item.label || '') ? '' : String(item.label || '').slice(0, 40), date: item.date,
+            ...(projects.some((project) => project.id === item.project) ? { project: item.project } : {})
+          }));
+        try {
+          const stored = localStorage.getItem(RECORDS_KEY);
+          if (stored !== null) return clean(JSON.parse(stored));
+          /* Первый запуск v2: сроки из «Паспорта» переезжают в Записи — вводить заново ничего не нужно. */
+          const moved = clean(L.migratePassport(JSON.parse(localStorage.getItem(PASSPORT_KEY) || '[]')));
+          if (moved.length && persist(RECORDS_KEY, moved)) localStorage.removeItem(PASSPORT_KEY);
+          return moved;
+        } catch {
+          return [];
+        }
       }
+
+      function loadProjects() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(PROJECTS_KEY) || '[]');
+          return (Array.isArray(saved) ? saved : [])
+            .filter((item) => item && typeof item === 'object' && item.id && String(item.name || '').trim())
+            .map((item) => ({ id: String(item.id), name: String(item.name).trim().slice(0, 40) }));
+        } catch {
+          return [];
+        }
+      }
+
+      /* Все сроки: записи, записи проектов и сохранённые карточки с датой из источника. */
+      function deadlines() {
+        return L.collectDeadlines(records, safeItems, projects, new Date());
+      }
+
+      function updateSafeCount() { /* счётчик сейфа живёт в Кабинете и перерисовывается вместе с ним */ }
 
       function showScreen(name) {
         document.querySelectorAll('.screen').forEach((screen) => screen.classList.remove('active'));
@@ -1426,79 +1778,83 @@
         else RENDER[currentView().screen]();
       }
 
-      function renderPulse() {
-        /* В полосе видно всё, что прошло отбор (до 5): кнопки «Ещё» нет. */
-        const day = pulseDay();
-        const shown = pending(day);
-        const feed = feedState();
-        const items = shown.map((event) => `
-          <button class="pulse-item ${severityOf(event)}" type="button" data-event="${escapeHtml(event.event_id)}">
-            <span class="pulse-title">${text(event.title || 'Без заголовка')}</span>
-            <span class="pulse-meta dots"><span class="dots-row">
-              <span class="keep"><span class="mark ${event.signal_type}">${icon(event.signal_type, 'm')}<span class="mark-label">${escapeHtml(SIGNAL_LABELS[event.signal_type])}</span></span></span>
-              ${severityOf(event) === 'red' ? `<span class="keep"><span class="badge urgent">${STATUS_LABELS.urgent}</span></span>` : ''}
-              <span>${text(sourceLabel(event))}</span>
-            </span></span>
-          </button>`).join('');
-        /* Отбор Пульса от решений не зависит: разобранные сигналы — это не «Тихий день». */
-        const empty = day.length
-          ? '<div class="pulse-empty"><strong>Сигналы разобраны</strong>Решённые карточки&nbsp;— в&nbsp;ленте решений</div>'
-          : feed === 'ok'
-          ? `<div class="pulse-empty"><strong>${QUIET_DAY[0]}</strong>${QUIET_DAY[1]}</div>`
-          : '<div class="pulse-empty"><strong>Нет данных</strong></div>';
-        $('pulse').innerHTML = `
-          <div class="pulse-head">
-            <h2>${icon(PULSE.icon)}${escapeHtml(PULSE.name)}</h2>
-            <span class="pulse-count">${shown.length ? signalsText(shown.length) : ''}</span>
-          </div>
-          ${shown.length ? `<div class="pulse-list">${items}</div>` : empty}`;
-      }
-
-      function tile(meta, all, options = {}) {
+      /* Состояние плитки темы или строки «Прогнозы»/«Общее»: одно правило на оба вида. */
+      function tileState(meta, all, options = {}) {
         const events = pending(all);
         const live = events.length > 0;
-        /* Все события плитки разобраны: это не «Тихо» — события были. */
+        /* Все события разобраны: это не «Тихо» — события были. */
         const done = all.length > 0 && !live;
         const active = meta.active !== false || all.length > 0;
         const name = TOPIC_SHORT[meta.id] || meta.name;
         const fullName = name === meta.name ? '' : `, ${meta.name}`;
-        if (!active) {
-          return `
-            <div class="tile stub no-date" aria-disabled="true">
-              <span class="totem">${icon(meta.icon)}</span>
-              <span class="tile-title">${text(name)}</span>
-              <span class="tile-status"><span class="lamp none"></span>Готовится</span>
-              <span class="tile-sub">${options.stubText || 'Источники проверяются'}</span>
-            </div>`;
-        }
         const red = events.filter((event) => severityOf(event) === 'red').length;
         const status = red ? 'red' : (live ? 'yellow' : 'green');
-        const feed = feedState();
-        const noData = feed !== 'ok' && !live && !done;
-        /* neutralCount — плитка без лампы всегда («Прогнозы»); neutralEmpty — без лампы, пока пуста («Общее»):
+        const noData = feedState() !== 'ok' && !live && !done;
+        /* neutralCount — без лампы всегда («Прогнозы»); neutralEmpty — без лампы, пока пусто («Общее»):
            с событиями она ведёт себя как тема — «Срочно» и «Важно» с лампой и рамкой. */
         const neutral = Boolean(options.neutralCount) || (Boolean(options.neutralEmpty) && !live);
         let statusText = 'Тихо';
         if (noData) statusText = 'Нет данных';
         else if (done) statusText = 'Разобрано';
-        else if (neutral) statusText = live ? `Сегодня: ${events.length}` : 'Нет';
+        else if (neutral) statusText = live ? `Сегодня: ${events.length}` : (options.emptyStatus || 'Нет');
         else if (red) statusText = red === events.length ? `Срочно: ${red}` : `Срочно: ${red}<span class="of"> из\u00A0${events.length}</span>`;
         else if (live) statusText = `Важно: ${events.length}`;
         const subtitle = live ? text(events[0].title || 'Без заголовка')
           : done ? `Решено: ${all.length}`
           : (noData ? '' : (options.emptyText || 'Ничего нового за&nbsp;24&nbsp;часа'));
-        /* Лампа — только у тем с проверенным состоянием; у «Прогнозов», пустого «Общего» и при «Нет данных» её нет. */
+        /* Лампа — только у проверенного состояния; у «Прогнозов», пустого «Общего» и при «Нет данных» её нет. */
         const lamp = neutral || noData ? '' : `<span class="lamp ${status}"></span>`;
         const frame = neutral || noData ? '' : ` status-${status}`;
-        const date = live ? `<span class="tile-date">${escapeHtml(shortDate(events[0].source_published_at))}</span>` : '';
+        const label = `${name}${fullName}. ${statusText.replace(/<[^>]*>/g, '')}`;
+        return { events, live, active, name, statusText, subtitle, lamp, frame, label };
+      }
+
+      function tile(meta, all, options = {}) {
+        const state = tileState(meta, all, options);
+        if (!state.active) {
+          return `
+            <div class="tile stub no-date" aria-disabled="true">
+              <span class="totem">${icon(meta.icon)}</span>
+              <span class="tile-title">${text(state.name)}</span>
+              <span class="tile-status"><span class="lamp none"></span>Готовится</span>
+              <span class="tile-sub">${options.stubText || 'Источники проверяются'}</span>
+            </div>`;
+        }
+        const date = state.live ? `<span class="tile-date">${escapeHtml(shortDate(state.events[0].source_published_at))}</span>` : '';
         return `
-          <button class="tile${frame}${live ? '' : ' no-date'}${subtitle ? '' : ' no-sub'}" type="button" data-topic-open="${meta.id}" aria-label="${escapeHtml(`${name}${fullName}. ${statusText.replace(/<[^>]*>/g, '')}`)}">
+          <button class="tile${state.frame}${state.live ? '' : ' no-date'}${state.subtitle ? '' : ' no-sub'}" type="button" data-topic-open="${meta.id}" aria-label="${escapeHtml(state.label)}">
             <span class="totem">${icon(meta.icon)}</span>
-            <span class="tile-title">${text(name)}</span>
-            <span class="tile-status">${lamp}${statusText}</span>
-            ${subtitle ? `<span class="tile-sub">${subtitle}</span>` : ''}
+            <span class="tile-title">${text(state.name)}</span>
+            <span class="tile-status">${state.lamp}${state.statusText}</span>
+            ${state.subtitle ? `<span class="tile-sub">${state.subtitle}</span>` : ''}
             ${date}
           </button>`;
+      }
+
+      /* Строка под темами: «Прогнозы» и «Общее» (#22) — значок, название, первая строка, статус. */
+      function row(meta, all, options = {}) {
+        const state = tileState(meta, all, options);
+        return `
+          <button class="row${state.frame}" type="button" data-topic-open="${meta.id}" aria-label="${escapeHtml(state.label)}">
+            <span class="totem">${icon(meta.icon)}</span>
+            <span><span class="row-name">${text(meta.name)}</span>${state.subtitle ? `<span class="row-sub">${state.subtitle}</span>` : ''}</span>
+            <span class="row-status">${state.lamp}${state.statusText}</span>
+            ${icon('next')}
+          </button>`;
+      }
+
+      /* Плашка «Сегодня»: дата и одно ближайшее напоминание — просроченное или ближайшее по дате. */
+      function renderTodayBar() {
+        const next = deadlines()[0];
+        const bar = $('todayBar');
+        bar.className = `today-bar${next ? ` lvl-${next.level}` : ''}`;
+        bar.innerHTML = `
+          <span class="today-date"><span class="sr-only">Сегодня </span>${escapeHtml(L.todayLabel(new Date()))}</span>
+          <span class="today-next">${next
+            ? `<span class="name">${text(next.title)}</span><span class="when">${escapeHtml(shortDate(next.date))} · <span class="due-state">${escapeHtml(L.dueWords(next.left))}</span></span>`
+            : '<span class="name">Сроков нет</span><span class="when">Добавить срок&nbsp;— в&nbsp;Кабинете, раздел «Записи»</span>'}</span>
+          ${icon('next')}`;
+        bar.setAttribute('aria-label', next ? typo(`На сегодня: ${next.title}, ${L.dueWords(next.left)}`) : 'На сегодня: сроков нет');
       }
 
       /* Прогнозы, которые источник прислал с той же вероятностью: в ленте их нет. */
@@ -1517,32 +1873,21 @@
         const alert = $('feedAlert');
         alert.hidden = feed === 'ok';
         alert.innerHTML = feed === 'ok' ? '' : `<strong>${FEED_TEXT[feed][0]}</strong>${FEED_TEXT[feed][1]}`;
-        renderPulse();
+        renderTodayBar();
         $('tiles').innerHTML = orderedTopics().map((meta) => tile(meta, eventsForTopic(meta.id))).join('');
         $('extras').innerHTML = [
-          tile(FORECASTS, eventsForTopic(FORECASTS.id), {
+          row(FORECASTS, eventsForTopic(FORECASTS.id), {
             neutralCount: true,
             emptyText: sameForecasts() ? `Без&nbsp;изменений: ${sameForecasts()}` : 'Сегодня прогнозов нет'
           }),
-          tile(DIGEST, [], { stubText: 'Редкие материалы: наука, бизнес, медицина, ИТ' }),
-          /* Временный тест владельца от 27.12.2026 */
-          tile(COMMON, commonEvents(), { neutralEmpty: true, emptyText: 'Других официальных сигналов нет' })
+          row(COMMON, commonEvents(), { neutralEmpty: true, emptyStatus: QUIET_DAY[0], emptyText: QUIET_DAY[1] })
         ].join('');
-        $('lastCheck').textContent = formatDate(DATA.generated_at);
         const processed = Number(DATA.processed || 0);
-        const dropped = Number(DATA.dropped || 0);
         const same = Number(DATA.unchanged || 0);
-        /* Лента пуста, хотя проверка прошла: говорим, что именно проверено, чтобы это не выглядело сбоем. */
+        /* Лента пуста, хотя проверка прошла: говорим, что именно проверено, — и больше ничего (тишина, #23). */
         const calm = $('feedCalm');
         calm.hidden = !(feed === 'ok' && !EVENTS.length);
-        calm.innerHTML = calm.hidden ? '' : `<strong>Ничего нового</strong>Проверка прошла: сообщений&nbsp;— ${processed}${same ? `, известных событий без&nbsp;изменений&nbsp;— ${same}` : ''}.`;
-        $('sameCount').hidden = !same;
-        $('sameCount').textContent = same ? `Без\u00A0изменений: ${same}` : '';
-        $('noiseCount').textContent = processed > 0 ? `${dropped}\u00A0из\u00A0${processed}` : '—';
-        const decided = EVENTS.length - pending(EVENTS).length;
-        $('keptCount').textContent = processed > 0 ? `Событий: ${EVENTS.length}${decided ? `, решено: ${decided}` : ''}` : 'Нет данных';
-        $('journalLink').innerHTML = `<span><span class="also-title">Лента решений</span><br><span class="also-meta">Принято: ${recentDecisions('accepted').length}, шум: ${recentDecisions('noise').length}</span></span>${icon('next')}`;
-        updateSafeCount();
+        calm.innerHTML = calm.hidden ? '' : `<strong>${CALM[0]}</strong>${CALM[1]} Проверка прошла: сообщений&nbsp;— ${processed}${same ? `, известных событий без&nbsp;изменений&nbsp;— ${same}` : ''}.`;
       }
 
       function topicMeta(topic) {
@@ -1551,26 +1896,26 @@
         return TOPICS[topic];
       }
 
-      function openTopic(topic, keepScroll = false) {
+      function openTopic(asked, keepScroll = false) {
+        /* Экрана Пульса нет: его адрес ведёт в «Общее». */
+        const topic = asked === PULSE.id ? COMMON.id : asked;
         const meta = topicMeta(topic);
-        const pulse = topic === PULSE.id;
         const common = topic === COMMON.id;
-        const all = pulse ? pulseDay() : (common ? commonEvents() : eventsForTopic(topic));
+        const all = common ? commonEvents() : eventsForTopic(topic);
         const events = pending(all);
         const also = topic === FORECASTS.id || common ? [] : pending(alsoForTopic(topic));
         const feed = feedState();
         currentTopic = topic;
         $('topicTitle').textContent = typo(meta ? meta.name : topic);
-        $('topicCount').textContent = pulse ? signalsText(events.length) : countText(events.length);
+        $('topicCount').textContent = countText(events.length);
         const container = $('topicCards');
         const parts = [];
         if (!events.length) {
           let empty = `<strong>${FEED_TEXT[feed] ? FEED_TEXT[feed][0] : ''}</strong>${FEED_TEXT[feed] ? FEED_TEXT[feed][1] : ''}`;
           if (all.length) {
-            empty = '<strong>Всё разобрано</strong>Решённые карточки&nbsp;— в&nbsp;ленте решений.<br><button class="btn" type="button" data-go="journal"><span>Лента решений</span></button>';
+            empty = '<strong>Всё разобрано</strong>Решённые карточки&nbsp;— в&nbsp;Кабинете, в&nbsp;ленте решений.<br><button class="btn" type="button" data-go="journal"><span>Лента решений</span></button>';
           } else if (feed === 'ok') {
-            if (pulse) empty = `<strong>${QUIET_DAY[0]}</strong>${QUIET_DAY[1]}`;
-            else if (common) empty = '<strong>Событий пока нет</strong>Официальных сигналов вне&nbsp;Пульса и&nbsp;тем сейчас&nbsp;нет.';
+            if (common) empty = `<strong>${QUIET_DAY[0]}</strong>${QUIET_DAY[1]}.`;
             else if (topic === FORECASTS.id && sameForecasts()) empty = `<strong>Вероятности не&nbsp;изменились</strong>Прогнозов без&nbsp;изменений: ${sameForecasts()}. Прогноз появится здесь, когда сдвинется вероятность.`;
             else empty = '<strong>Событий пока нет</strong>За&nbsp;последние 24&nbsp;часа по&nbsp;этой теме нет ни&nbsp;новых событий, ни&nbsp;изменений в&nbsp;известных.';
           }
@@ -1641,22 +1986,29 @@
         }).join('');
       }
 
-      function undecideButton(item) {
+      /* В ленте решений решение можно сменить: «Принято» ↔ «Шум». */
+      function switchButton(item) {
+        const other = item.kind === 'accepted' ? 'noise' : 'accepted';
+        return `<button class="btn" type="button" data-switch="${other}" data-id="${escapeHtml(item.id)}" data-rev="${escapeHtml(item.rev)}">${other === 'noise' ? icon('close') : icon('check').replace('class="icon"', 'class="icon good"')}<span>Сменить на&nbsp;«${DECISIONS[other]}»</span></button>`;
+      }
+
+      function undecideButton(item, wide = true) {
         const back = inFeed(item.event);
-        return `<button class="btn wide" type="button" data-undecide data-id="${escapeHtml(item.id)}" data-rev="${escapeHtml(item.rev)}">${icon('undo')}<span>${back ? 'Вернуть в&nbsp;ленту' : 'Убрать из&nbsp;решений'}</span></button>`;
+        return `<button class="btn${wide ? ' wide' : ''}" type="button" data-undecide data-id="${escapeHtml(item.id)}" data-rev="${escapeHtml(item.rev)}">${icon('undo')}<span>${back ? 'Вернуть в&nbsp;ленту' : 'Убрать из&nbsp;решений'}</span></button>`;
       }
 
       function renderJournal() {
         const lists = { accepted: recentDecisions('accepted'), noise: recentDecisions('noise') };
         const items = lists[journalTab];
         $('journalCount').textContent = `За\u00A0${JOURNAL_DAYS}\u00A0дней`;
+        $('journalCaption').innerHTML = `Ваши «Принято» и&nbsp;«Шум» за&nbsp;${JOURNAL_DAYS}&nbsp;дней: решение можно сменить или отменить. Это не&nbsp;архив&nbsp;— старше ${JOURNAL_DAYS}&nbsp;дней решения не&nbsp;хранятся.`;
         $('journalNote').hidden = !(journalVolatile && journal.length);
         $('journalTabs').innerHTML = Object.keys(DECISIONS).map((kind) => `
           <button class="btn${kind === journalTab ? ' primary' : ''}" type="button" data-tab="${kind}" aria-pressed="${kind === journalTab}"><span>${DECISIONS[kind]}: ${lists[kind].length}</span></button>`).join('');
         if (!items.length) {
           $('journalList').innerHTML = journalTab === 'accepted'
-            ? '<div class="empty"><strong>Решений пока нет</strong>Смахни карточку вправо или нажми «Принято»&nbsp;— она появится здесь.</div>'
-            : '<div class="empty"><strong>Шума пока нет</strong>Карточки, которые ты&nbsp;смахнёшь влево, будут здесь: их&nbsp;можно вернуть.</div>';
+            ? '<div class="empty"><strong>Решений пока нет</strong>Смахните карточку вправо или нажмите «Принято»&nbsp;— она появится здесь.</div>'
+            : '<div class="empty"><strong>Шума пока нет</strong>Карточки, которые вы&nbsp;смахнёте влево, будут здесь: их&nbsp;можно вернуть.</div>';
           return;
         }
         let day = '';
@@ -1671,7 +2023,7 @@
           parts.push(`
             <article class="card-box"><div class="card-face plain">
               ${cardFace(item.event, item.rev)}
-              <div class="card-actions">${undecideButton(item)}</div>
+              <div class="card-actions">${switchButton(item)}${undecideButton(item, false)}</div>
             </div></article>`);
         });
         parts.push('</div>');
@@ -1683,32 +2035,31 @@
       function loadSettings() {
         try {
           const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
-          return { sound: Boolean(saved && saved.sound === true) };
+          return { sound: Boolean(saved && saved.sound === true), theme: saved && saved.theme === 'dark' ? 'dark' : 'light' };
         } catch {
-          return { sound: false };
+          return { sound: false, theme: 'light' };
         }
       }
 
+      /* Тема: светлая (Honed Travertine) по умолчанию, тёмная (Dark Petrol) — по выбору в Настройках.
+         Цвет строки состояния браузера следует за темой. */
+      function currentTheme() {
+        return settings && settings.theme === 'dark' ? 'dark' : 'light';
+      }
+      function applyTheme() {
+        const theme = currentTheme();
+        if (theme === 'dark') document.documentElement.dataset.theme = 'dark';
+        else delete document.documentElement.dataset.theme;
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = theme === 'dark' ? '#0E1B22' : '#F7F4EE';
+      }
+
       function validDate(value) {
-        const match = /^(20\d\d)-(\d\d)-(\d\d)$/.exec(String(value || ''));
-        if (!match) return false;
-        const date = new Date(Date.UTC(match[1], match[2] - 1, match[3]));
-        return date.getUTCMonth() === match[2] - 1 && date.getUTCDate() === Number(match[3]);
+        return L.validDate(value);
       }
 
       function looksLikeNumber(value) {
         return (String(value).match(/\d/g) || []).length >= 4;
-      }
-
-      function loadPassport() {
-        try {
-          const saved = JSON.parse(localStorage.getItem(PASSPORT_KEY) || '[]');
-          return (Array.isArray(saved) ? saved : [])
-            .filter((item) => item && typeof item === 'object' && item.id && DOCUMENTS.includes(item.type) && validDate(item.date))
-            .map((item) => ({ id: String(item.id), type: item.type, label: looksLikeNumber(item.label || '') ? '' : String(item.label || '').slice(0, 40), date: item.date }));
-        } catch {
-          return [];
-        }
       }
 
       /* true — записано; false — хранилище отказало, запись живёт до закрытия. */
@@ -1730,7 +2081,7 @@
       }
 
       /* «Отзывы» — письмо автору приложения (решение владельца от 29.12.2026). Без сервера: открывается почта,
-         в письме только версия и платформа, ничего из сейфа, решений и паспорта. */
+         в письме только версия и платформа, ничего из сейфа, решений и записей. */
       const FEEDBACK_EMAIL = 'polyansky.evgeniy.s@gmail.com';
 
       function platformName() {
@@ -1742,8 +2093,13 @@
       }
 
       function feedbackHref() {
-        const body = `\n\n\n—\nRADAR v1.1, сборка ${BUILD}\nПлатформа: ${platformName()}`;
-        return `mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent('RADAR — отзыв')}&body=${encodeURIComponent(body)}`;
+        const body = `\n\n\n—\nMrTalen v2, сборка ${BUILD}\nПлатформа: ${platformName()}`;
+        return `mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent('MrTalen — отзыв')}&body=${encodeURIComponent(body)}`;
+      }
+
+      function themeToggle() {
+        const theme = currentTheme();
+        return `<span class="lang" role="group" aria-label="Тема"><button type="button" data-theme-pick="light" aria-pressed="${theme === 'light'}">Светлая</button><button type="button" data-theme-pick="dark" aria-pressed="${theme === 'dark'}">Тёмная</button></span>`;
       }
 
       function langToggle() {
@@ -1754,115 +2110,214 @@
         return orderedTopics().filter((meta) => meta.active !== false || eventsForTopic(meta.id).length > 0);
       }
 
-      function renderSettings() {
-        const nearest = passport.slice().sort((a, b) => a.date.localeCompare(b.date))[0];
-        $('settingsBody').innerHTML = `
-          <h3 class="set-title">Моё</h3>
+      function nearestText(list) {
+        return list.length ? `, ближайший ${escapeHtml(shortDate(list[0].date))}` : '';
+      }
+
+      /* ---------- Кабинет ----------
+         Личный периметр: Сейф, Лента решений, папки «Записи» и «Проекты», Библиотека. Лампа в шапке — только
+         индикатор ближайшего срока; настройки — шестерёнка. */
+      function renderCabinet() {
+        const due = deadlines();
+        const next = due[0];
+        const lamp = $('cabLamp');
+        lamp.className = `cab-lamp${next ? ` lvl-${next.level}` : ''}`;
+        lamp.setAttribute('aria-label', next && next.level !== 'far' ? typo(`Ближайший срок: ${next.title}, ${L.dueWords(next.left)}`) : 'Близких сроков нет');
+        const own = records.slice().sort((a, b) => a.date.localeCompare(b.date));
+        $('cabinetBody').innerHTML = `
           <div class="set-group">
-            ${setRow({ icon: 'passport', title: 'Паспорт', note: nearest ? `Сроков: ${passport.length}, ближайший ${escapeHtml(shortDate(nearest.date))}` : 'Сроки документов, только на&nbsp;устройстве', go: 'passport' })}
+            ${setRow({ icon: 'archive', title: 'Сейф', note: `Карточек: ${safeItems.length}. MrTalen не&nbsp;хранит файлы&nbsp;— только карточки со&nbsp;ссылкой на&nbsp;первоисточник`, go: 'safe' })}
             ${setRow({ icon: 'journal', title: 'Лента решений', note: `За&nbsp;${JOURNAL_DAYS}&nbsp;дней: принято&nbsp;${recentDecisions('accepted').length}, шум&nbsp;${recentDecisions('noise').length}`, go: 'journal' })}
-            ${setRow({ icon: 'archive', title: 'Архив', note: `Все решения: ${journal.length}`, go: 'archive' })}
           </div>
-          <h3 class="set-title">Приложение</h3>
+          <h3 class="set-title">Папки</h3>
           <div class="set-group">
-            ${setRow({ icon: 'sound', title: 'Звук нажатия на&nbsp;кнопки', note: settings.sound ? 'Включён' : 'Выключен', side: '<span class="switch" aria-hidden="true"></span>', attrs: `role="switch" aria-checked="${settings.sound}" data-sound` })}
-            ${setRow({ icon: 'globe', title: 'Язык', note: 'Пока только русский', side: langToggle() })}
-            ${setRow({ icon: 'topics', title: 'Темы и&nbsp;подтемы', note: `Рабочих тем: ${workingTopics().length} из&nbsp;${TOPIC_LIST.length}`, go: 'topics' })}
-            ${setRow({ icon: 'info', title: 'О&nbsp;приложении', note: 'Версия, установка, данные и&nbsp;удаление', go: 'about' })}
-            ${setRow({ icon: 'message', title: 'Отзывы', note: 'Письмо автору приложения', href: feedbackHref(), attrs: 'data-feedback' })}
+            ${setRow({ icon: 'passport', title: 'Записи', note: own.length ? `Сроков: ${own.length}${nearestText(own)}` : 'Документы, платежи, налоги, подписки, аренда, страховка, свои даты', go: 'records' })}
+            ${setRow({ icon: 'topics', title: 'Проекты', note: projects.length ? `Проектов: ${projects.length}` : 'Сроки и&nbsp;карточки одной цели вместе', go: 'projects' })}
           </div>
-          <h3 class="set-title">Ещё не&nbsp;работает</h3>
+          <h3 class="set-title">Библиотека</h3>
           <div class="set-group">
-            ${setRow({ icon: 'crown', title: 'Режим Фри/Про', note: 'Сейчас всё открыто, оплаты нет', soon: true })}
-            ${setRow({ icon: 'bell', title: 'Уведомления и&nbsp;тихие часы', note: 'RADAR пока сам ни&nbsp;о&nbsp;чём не&nbsp;напоминает', soon: true })}
-            ${setRow({ icon: 'textsize', title: 'Размер текста и&nbsp;тёмная тема', note: 'Пока один размер и&nbsp;светлый вид', soon: true })}
-            ${setRow({ icon: 'download', title: 'Копия данных', note: 'Перенести на&nbsp;другое устройство пока нельзя', soon: true })}
+            ${setRow({ icon: 'digest', title: 'Дайджест', note: 'Редкие материалы: наука, бизнес, медицина, ИТ. Готовится', go: 'library' })}
           </div>`;
       }
 
-      /* Дни считаются по календарю устройства, а не по часам: «сегодня» — весь день. */
-      function daysLeft(date) {
-        const [year, month, day] = date.split('-').map(Number);
-        const now = new Date();
-        return Math.round((Date.UTC(year, month - 1, day) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
-      }
-
-      function dueText(date) {
-        const left = daysLeft(date);
-        const days = (n) => `${n}\u00A0${plural(n, 'день', 'дня', 'дней')}`;
-        if (left < 0) return ['late', `Срок вышел ${days(-left)} назад`];
-        if (left === 0) return ['late', 'Сегодня последний день'];
-        return [left <= 30 ? 'near' : '', `${plural(left, 'Остался', 'Осталось', 'Осталось')} ${days(left)}`];
-      }
-
-      function renderPassport() {
-        const items = passport.slice().sort((a, b) => a.date.localeCompare(b.date));
-        const list = items.map((item) => {
-          const [state, words] = dueText(item.date);
-          return `
+      /* Строка срока: что, до какого числа, сколько осталось; календарь — .ics с напоминаниями и Google. */
+      function dueRow(item, { remove = '' } = {}) {
+        const where = [item.note, item.project ? `Проект «${item.project}»` : ''].filter(Boolean).join(' · ');
+        return `
+          <div class="due-item lvl-${item.level}">
             <div class="due">
-              <span><span class="set-name">${text(item.type)}${item.label ? `: ${text(item.label)}` : ''}</span>
-              <span class="set-note">До&nbsp;${escapeHtml(shortDate(item.date))}. <span class="${state}">${escapeHtml(words)}</span></span></span>
-              <button type="button" data-forget="${escapeHtml(item.id)}" aria-label="${text(`Удалить: ${item.type}${item.label ? `, ${item.label}` : ''}`)}">Удалить</button>
-            </div>`;
-        }).join('');
-        $('passportBody').innerHTML = `
-          <p class="screen-note">Сроки хранятся только на&nbsp;этом устройстве. Номера документов сюда не&nbsp;пиши: RADAR их не&nbsp;хранит. Напоминаний пока нет&nbsp;— срок виден здесь.</p>
-          ${items.length ? `<div class="set-group">${list}</div>` : '<div class="empty"><strong>Сроков пока нет</strong>Добавь документ и&nbsp;дату&nbsp;— здесь будет видно, сколько осталось.</div>'}
+              <span>
+                <span class="set-name">${text(item.title)}</span>
+                <span class="set-note">До&nbsp;${escapeHtml(shortDate(item.date))}. <span class="due-state">${escapeHtml(L.dueWords(item.left))}</span></span>
+                ${where ? `<span class="set-note">${text(where)}</span>` : ''}
+              </span>
+            </div>
+            <div class="row-actions">
+              ${item.kind === 'card' ? `<button class="btn" type="button" data-event="${escapeHtml(item.id)}"><span>Открыть</span></button>` : ''}
+              <button class="btn" type="button" data-ics="${escapeHtml(item.key)}">${icon('download')}<span>В&nbsp;календарь</span></button>
+              <a class="btn" href="${escapeHtml(L.googleCalendarUrl(item))}" target="_blank" rel="noopener noreferrer"><span>Google Календарь</span></a>
+              ${remove ? `<button class="btn quiet" type="button" ${remove} aria-label="${text(`Удалить: ${item.title}`)}"><span>Удалить</span></button>` : ''}
+            </div>
+          </div>`;
+      }
+
+      const CALENDAR_NOTE = 'Напоминания за&nbsp;90, 30 и&nbsp;7&nbsp;дней создаёт ваш календарь, а&nbsp;не&nbsp;MrTalen: файл «В&nbsp;календарь» добавляет срок с&nbsp;тремя напоминаниями. Сам MrTalen уведомлений пока не&nbsp;присылает&nbsp;— срок виден здесь, когда вы открываете приложение.';
+
+      /* ---------- На сегодня ----------
+         Все сроки: просроченные и ближайшие сверху, подсветка 90/30/7 дней. Это не календарь: только список и экспорт. */
+      function renderToday() {
+        const due = deadlines();
+        $('todayCount').textContent = due.length ? `${due.length}\u00A0${L.plural(due.length, 'срок', 'срока', 'сроков')}` : '';
+        $('todayBody').innerHTML = `
+          <p class="screen-note">${CALENDAR_NOTE}</p>
+          ${due.length ? `<div class="set-group">${due.map((item) => dueRow(item)).join('')}</div>`
+            : '<div class="empty"><strong>Сроков нет</strong>Сроки берутся из&nbsp;Записей, Проектов и&nbsp;карточек сейфа с&nbsp;датой из&nbsp;источника.<br><button class="btn" type="button" data-go="records"><span>Добавить срок</span></button></div>'}`;
+      }
+
+      /* .ics скачивается файлом: телефон открывает его календарём и предлагает добавить событие. */
+      function downloadIcs(key) {
+        const item = deadlines().find((entry) => entry.key === key);
+        if (!item) return;
+        const body = L.buildIcs({ ...item, uid: item.key });
+        const url = URL.createObjectURL(new Blob([body], { type: 'text/calendar;charset=utf-8' }));
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `r-srok-${item.date}.ics`;
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 30000);
+        toast('Файл календаря готов: откройте его, чтобы добавить срок');
+      }
+
+      /* ---------- Записи ---------- */
+      function typeOptions() {
+        return RECORD_TYPES.map(([group, types]) => `<optgroup label="${group}">${types.map((name) => `<option>${name}</option>`).join('')}</optgroup>`).join('');
+      }
+
+      function projectOptions(selected = '') {
+        return `<option value="">Без проекта</option>${projects.map((project) => `<option value="${escapeHtml(project.id)}"${project.id === selected ? ' selected' : ''}>${text(project.name)}</option>`).join('')}`;
+      }
+
+      function renderRecords() {
+        const own = deadlines().filter((item) => item.kind === 'record');
+        $('recordsBody').innerHTML = `
+          <p class="screen-note">Запись&nbsp;— это тип и&nbsp;дата: документ, платёж, налог, подписка, аренда, страховка или своя дата. Хранится только на&nbsp;этом устройстве. Номера документов сюда не&nbsp;пишите: MrTalen их не&nbsp;хранит.</p>
+          ${own.length ? `<div class="set-group">${own.map((item) => dueRow(item, { remove: `data-forget="${escapeHtml(item.id)}"` })).join('')}</div>`
+            : '<div class="empty"><strong>Записей пока нет</strong>Добавьте тип и&nbsp;дату&nbsp;— здесь будет видно, сколько осталось.</div>'}
           <h3 class="set-title">Добавить срок</h3>
-          <form class="set-group form" id="passportForm" novalidate>
-            <label>Документ<select name="type">${DOCUMENTS.map((name) => `<option>${name}</option>`).join('')}</select></label>
+          <form class="set-group form" id="recordForm" novalidate>
+            <label>Тип<select name="type">${typeOptions()}</select></label>
             <label>Подпись, если нужна<input name="label" type="text" maxlength="40" autocomplete="off" placeholder="Например, мой или&nbsp;Анны"></label>
-            <label>Действует до<input name="date" type="date" min="2000-01-01" max="2099-12-31"></label>
-            <div class="save-note" id="passportNote" role="status" hidden></div>
+            <label>Дата<input name="date" type="date" min="2000-01-01" max="2099-12-31"></label>
+            ${projects.length ? `<label>Проект<select name="project">${projectOptions()}</select></label>` : ''}
+            <div class="save-note" id="recordNote" role="status" hidden></div>
             <button class="btn primary" type="submit"><span>Добавить</span></button>
           </form>`;
       }
 
-      function addDocument(form) {
-        const note = (message) => { $('passportNote').innerHTML = message; $('passportNote').hidden = false; };
+      function addRecord(form) {
+        const note = (message) => { $('recordNote').innerHTML = message; $('recordNote').hidden = false; };
         const label = form.elements.label.value.trim();
         const date = form.elements.date.value;
-        if (looksLikeNumber(label)) { note('Похоже на&nbsp;номер документа. Его RADAR не&nbsp;хранит: оставь подпись без&nbsp;цифр.'); form.elements.label.focus(); return; }
-        if (!validDate(date)) { note('Укажи дату: день, месяц и&nbsp;год.'); form.elements.date.focus(); return; }
-        if (passport.length >= PASSPORT_MAX) { note(`Больше ${PASSPORT_MAX}&nbsp;сроков не&nbsp;помещается: удали лишние.`); return; }
-        const item = { id: `${Date.now()}-${passport.length}`, type: form.elements.type.value, label, date };
-        /* В другой вкладке могли добавить ещё один срок. */
-        const stored = loadPassport();
-        passport = stored.concat(passport.filter((old) => !stored.some((saved) => saved.id === old.id)), item);
-        const kept = persist(PASSPORT_KEY, passport);
-        renderPassport();
+        const project = form.elements.project ? form.elements.project.value : '';
+        if (looksLikeNumber(label)) { note('Похоже на&nbsp;номер документа. Его MrTalen не&nbsp;хранит: оставьте подпись без&nbsp;цифр.'); form.elements.label.focus(); return; }
+        if (!validDate(date)) { note('Укажите дату: день, месяц и&nbsp;год.'); form.elements.date.focus(); return; }
+        if (!DOCUMENTS.includes(form.elements.type.value)) { note('Выберите тип записи.'); return; }
+        /* В другой вкладке могли добавить ещё одну запись. */
+        const stored = loadRecords();
+        const merged = stored.concat(records.filter((old) => !stored.some((saved) => saved.id === old.id)));
+        if (merged.length >= RECORDS_MAX) { note(`Больше ${RECORDS_MAX}&nbsp;записей не&nbsp;помещается: удалите лишние.`); return; }
+        const item = { id: `${Date.now()}-${merged.length}`, type: form.elements.type.value, label, date, ...(project ? { project } : {}) };
+        records = merged.concat(item);
+        const kept = persist(RECORDS_KEY, records);
+        renderRecords();
         if (!kept) note('Устройство не&nbsp;дало сохранить: срок пропадёт после&nbsp;закрытия');
         else toast('Срок добавлен');
       }
 
-      function forgetDocument(id) {
+      function forgetRecord(id) {
         if (!window.confirm('Удалить этот срок?')) return;
-        passport = loadPassport().concat(passport).filter((item, index, all) => item.id !== id && all.findIndex((other) => other.id === item.id) === index);
-        persist(PASSPORT_KEY, passport);
-        renderPassport();
+        records = loadRecords().concat(records).filter((item, index, all) => item.id !== id && all.findIndex((other) => other.id === item.id) === index);
+        persist(RECORDS_KEY, records);
+        redrawScreen();
       }
 
-      function renderArchive() {
-        const items = journal.slice().sort((a, b) => Date.parse(b.decided_at) - Date.parse(a.decided_at));
-        const months = new Map();
-        items.forEach((item) => {
-          const date = new Date(item.decided_at);
-          const label = Number.isNaN(date.getTime()) ? 'Без даты' : date.toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' }).replace(/\s*г\.$/, '');
-          const name = label[0].toUpperCase() + label.slice(1);
-          if (!months.has(name)) months.set(name, []);
-          months.get(name).push(item);
-        });
-        const list = [...months].map(([name, group]) => `
-          <div class="day-label">${escapeHtml(name)}: принято&nbsp;${group.filter((item) => item.kind === 'accepted').length}, шум&nbsp;${group.filter((item) => item.kind === 'noise').length}</div>
-          <div class="also-list">${group.map((item) => `
-            <button class="also-item" type="button" data-event="${escapeHtml(item.id)}" data-rev="${escapeHtml(item.rev)}">
-              <span><span class="also-title">${text(item.event.title || 'Без заголовка')}</span><br><span class="also-meta">${DECISIONS[item.kind]}, ${escapeHtml(shortDate(item.decided_at))}</span></span>
-              ${icon('next')}
-            </button>`).join('')}</div>`).join('');
-        $('archiveBody').innerHTML = `
-          <h3 class="set-title">Мои решения</h3>
-          ${list || '<div class="empty"><strong>Архив пуст</strong>Здесь останутся все решения, и&nbsp;старше месяца тоже.</div>'}`;
+      /* ---------- Проекты ----------
+         Проект — название и группа сроков и карточек. Задач, подзадач и исполнителей нет (#22). */
+      function renderProjects() {
+        const due = deadlines();
+        const list = projects.map((project) => {
+          const items = due.filter((item) => item.project === project.name);
+          const cards = safeItems.filter((item) => item.project === project.id && !items.some((entry) => entry.key === `s:${item.id}`));
+          return `
+            <div class="set-group">
+              <div class="plain-text"><div class="head"><span class="set-name">${text(project.name)}</span>
+                <button class="text-btn" type="button" data-drop-project="${escapeHtml(project.id)}">Удалить проект</button></div>
+                <span class="set-note">Сроков: ${items.length}${nearestText(items)}${cards.length ? `, карточек без&nbsp;даты: ${cards.length}` : ''}</span></div>
+              ${items.map((item) => dueRow(item)).join('')}
+              ${cards.map((item) => `<button class="set-row" type="button" data-event="${escapeHtml(item.id)}">${icon('archive')}<span><span class="set-name">${text(item.title || 'Без заголовка')}</span><span class="set-note">Карточка из&nbsp;сейфа</span></span>${icon('next')}</button>`).join('')}
+            </div>`;
+        }).join('');
+        $('projectsBody').innerHTML = `
+          <p class="screen-note">Проект собирает сроки из&nbsp;Записей и&nbsp;карточки из&nbsp;сейфа одной цели: переезд, ВНЖ, покупка машины. Задач и&nbsp;подзадач в&nbsp;MrTalen нет. Срок в&nbsp;проект&nbsp;— при&nbsp;добавлении записи, карточку&nbsp;— в&nbsp;сейфе.</p>
+          ${list || '<div class="empty"><strong>Проектов пока нет</strong>Создайте проект и&nbsp;добавьте в&nbsp;него сроки и&nbsp;карточки.</div>'}
+          <h3 class="set-title">Новый проект</h3>
+          <form class="set-group form" id="projectForm" novalidate>
+            <label>Название<input name="name" type="text" maxlength="40" autocomplete="off" placeholder="Например, переезд"></label>
+            <div class="save-note" id="projectNote" role="status" hidden></div>
+            <button class="btn primary" type="submit"><span>Создать</span></button>
+          </form>`;
+      }
+
+      function addProject(form) {
+        const note = (message) => { $('projectNote').innerHTML = message; $('projectNote').hidden = false; };
+        const name = form.elements.name.value.trim();
+        if (!name) { note('Назовите проект.'); form.elements.name.focus(); return; }
+        if (looksLikeNumber(name)) { note('Похоже на&nbsp;номер документа. Его MrTalen не&nbsp;хранит: назовите проект без&nbsp;цифр.'); return; }
+        projects = loadProjects();
+        if (projects.length >= PROJECTS_MAX) { note(`Больше ${PROJECTS_MAX}&nbsp;проектов не&nbsp;помещается.`); return; }
+        projects = projects.concat({ id: `p${Date.now()}`, name: name.slice(0, 40) });
+        const kept = persist(PROJECTS_KEY, projects);
+        renderProjects();
+        if (!kept) note('Устройство не&nbsp;дало сохранить: проект пропадёт после&nbsp;закрытия');
+        else toast('Проект создан');
+      }
+
+      /* Проект удаляется, его сроки и карточки остаются — без проекта. */
+      function dropProject(id) {
+        if (!window.confirm('Удалить проект? Его сроки и\u00A0карточки останутся, без\u00A0проекта.')) return;
+        projects = loadProjects().filter((project) => project.id !== id);
+        records = records.map(({ project, ...item }) => (project && project !== id ? { ...item, project } : item));
+        safeItems = safeItems.map((item) => (item.project === id ? (({ project, ...rest }) => rest)(item) : item));
+        persist(PROJECTS_KEY, projects);
+        persist(RECORDS_KEY, records);
+        persistSafe();
+        renderProjects();
+      }
+
+      /* ---------- Библиотека: только Дайджест (#22) ---------- */
+      function renderLibrary() {
+        $('libraryBody').innerHTML = `
+          <p class="screen-note">Редкие материалы, которые не&nbsp;привязаны к&nbsp;одному дню. Ежедневные общие сигналы&nbsp;— в&nbsp;строке «Общее» на&nbsp;«Сегодня».</p>
+          <div class="set-group">
+            <div class="set-row">${icon('digest')}<span><span class="set-name">Дайджест</span><span class="set-note">Наука, бизнес, медицина, ИТ. Источники проверяются</span></span><span class="soon">Готовится</span></div>
+          </div>`;
+      }
+
+      /* ---------- Настройки: только параметры приложения (#22) ---------- */
+      function renderSettings() {
+        $('settingsBody').innerHTML = `
+          <div class="set-group">
+            ${setRow({ icon: 'globe', title: 'Язык', note: 'Пока только русский', side: langToggle() })}
+            ${setRow({ icon: 'theme', title: 'Тема', note: currentTheme() === 'dark' ? 'Тёмная, ночной режим' : 'Светлая, по&nbsp;умолчанию', side: themeToggle() })}
+            ${setRow({ icon: 'sound', title: 'Звук нажатия на&nbsp;кнопки', note: settings.sound ? 'Включён' : 'Выключен', side: '<span class="switch" aria-hidden="true"></span>', attrs: `role="switch" aria-checked="${settings.sound}" data-sound` })}
+            ${setRow({ icon: 'bell', title: 'Уведомления', note: 'MrTalen пока сам ни&nbsp;о&nbsp;чём не&nbsp;напоминает. Сроки можно добавить в&nbsp;календарь: Кабинет, «На&nbsp;сегодня»', soon: true })}
+            ${setRow({ icon: 'info', title: 'О&nbsp;приложении', note: 'Версия, проверка источников, установка, темы', go: 'about' })}
+          </div>
+          <h3 class="set-title">Данные</h3>
+          <button class="btn danger" type="button" data-erase>${icon('trash')}<span>Удалить данные</span></button>
+          <p class="screen-note">Сотрёт сейф, решения, записи, проекты и&nbsp;настройки на&nbsp;этом устройстве. Вернуть их будет нельзя.</p>`;
       }
 
       function renderTopics() {
@@ -1880,14 +2335,22 @@
       }
 
       function renderAbout() {
+        const processed = Number(DATA.processed || 0);
+        const dropped = Number(DATA.dropped || 0);
+        const same = Number(DATA.unchanged || 0);
+        const decided = EVENTS.length - pending(EVENTS).length;
         $('aboutBody').innerHTML = `
           <div class="set-group">
-            <div class="plain-text"><span class="set-name">RADAR v1.1</span><span class="set-note">Сборка ${BUILD}. Лента от&nbsp;${escapeHtml(formatDate(DATA.generated_at))}</span></div>
+            <div class="plain-text"><span class="set-name">MrTalen, v2</span>${BRAND_OFFER}<span class="set-note">Сборка ${BUILD}</span></div>
+            <div class="plain-text"><span class="set-name">Последняя проверка источников</span><span class="set-note" id="lastCheck">${escapeHtml(formatDate(DATA.generated_at))}</span>
+              ${processed > 0 ? `<ul><li>Отсеяно шума: ${dropped}&nbsp;из&nbsp;${processed}</li><li>Событий: ${EVENTS.length}${decided ? `, решено: ${decided}` : ''}</li>${same ? `<li>Без&nbsp;изменений: ${same}</li>` : ''}</ul>` : '<ul><li>Нет данных</li></ul>'}</div>
+            ${setRow({ icon: 'topics', title: 'Темы и&nbsp;подтемы', note: `Рабочих тем: ${workingTopics().length} из&nbsp;${TOPIC_LIST.length}`, go: 'topics' })}
+            ${setRow({ icon: 'message', title: 'Отзывы', note: 'Письмо автору приложения', href: feedbackHref(), attrs: 'data-feedback' })}
           </div>
           <h3 class="set-title">Как установить</h3>
           <div class="set-group">
-            <div class="plain-text"><span class="set-name">iPhone</span>Открой в&nbsp;Safari, нажми «Поделиться», затем «На&nbsp;экран „Домой“».</div>
-            <div class="plain-text"><span class="set-name">Android</span>Открой в&nbsp;Chrome, нажми меню в&nbsp;углу, затем «Установить приложение» или&nbsp;«Добавить на&nbsp;главный экран».</div>
+            <div class="plain-text"><span class="set-name">iPhone</span>Откройте в&nbsp;Safari, нажмите «Поделиться», затем «На&nbsp;экран „Домой“».</div>
+            <div class="plain-text"><span class="set-name">Android</span>Откройте в&nbsp;Chrome, нажмите меню в&nbsp;углу, затем «Установить приложение» или&nbsp;«Добавить на&nbsp;главный экран».</div>
           </div>
           <h3 class="set-title">Документы</h3>
           <div class="set-group">
@@ -1896,16 +2359,14 @@
           </div>
           <h3 class="set-title">Данные на&nbsp;этом устройстве</h3>
           <div class="set-group">
-            <div class="plain-text">Сейф, решения, сроки и&nbsp;настройки не&nbsp;покидают устройство.
-              <ul><li>Записей в&nbsp;сейфе: ${safeItems.length}</li><li>Решений: ${journal.length}</li><li>Сроков в&nbsp;паспорте: ${passport.length}</li><li>Звук нажатий: ${settings.sound ? 'включён' : 'выключен'}</li></ul></div>
-          </div>
-          <button class="btn danger" type="button" data-erase>${icon('trash')}<span>Удалить</span></button>
-          <p class="screen-note">Сотрёт сейф, решения, паспорт и&nbsp;настройки. Вернуть их будет нельзя.</p>`;
+            <div class="plain-text">Сейф, решения, записи, проекты и&nbsp;настройки не&nbsp;покидают устройство.
+              <ul><li>Карточек в&nbsp;сейфе: ${safeItems.length}</li><li>Решений за&nbsp;${JOURNAL_DAYS}&nbsp;дней: ${journal.length}</li><li>Записей: ${records.length}</li><li>Проектов: ${projects.length}</li><li>Звук нажатий: ${settings.sound ? 'включён' : 'выключен'}</li><li>Тема: ${currentTheme() === 'dark' ? 'тёмная' : 'светлая'}</li></ul></div>
+          </div>`;
       }
 
-      /* «Удалить»: всё, что приложение хранит на устройстве, — по приставке ключа, чтобы ничего не забыть. */
+      /* «Удалить данные»: всё, что приложение хранит на устройстве, — по приставке ключа, чтобы ничего не забыть. */
       function eraseAll() {
-        if (!window.confirm('Удалить всё, что RADAR хранит на\u00A0этом устройстве: сейф, решения, паспорт и\u00A0настройки? Вернуть их будет нельзя.')) return;
+        if (!window.confirm('Удалить всё, что MrTalen хранит на\u00A0этом устройстве: сейф, решения, записи, проекты и\u00A0настройки? Вернуть их будет нельзя.')) return;
         let erased = true;
         try {
           Object.keys(localStorage).filter((key) => key.startsWith(KEY_PREFIX)).forEach((key) => localStorage.removeItem(key));
@@ -1915,12 +2376,13 @@
         }
         safeItems = [];
         journal = [];
-        passport = [];
-        settings = { sound: false };
+        records = [];
+        projects = [];
+        settings = { sound: false, theme: 'light' };
+        applyTheme();
         safeVolatile = false;
         journalVolatile = false;
-        updateSafeCount();
-        renderAbout();
+        renderSettings();
         toast(erased ? 'Данные удалены' : 'Устройство не\u00A0дало стереть данные');
       }
 
@@ -1946,6 +2408,17 @@
         } catch { /* звука нет — приложение работает дальше */ }
       }
 
+      function pickTheme(theme) {
+        if (theme === currentTheme()) return;
+        settings = { ...settings, theme: theme === 'dark' ? 'dark' : 'light' };
+        const kept = persist(SETTINGS_KEY, settings);
+        applyTheme();
+        renderSettings();
+        const button = $('settingsBody').querySelector(`[data-theme-pick="${currentTheme()}"]`);
+        if (button) button.focus({ preventScroll: true });
+        if (!kept) toast('Выбор не\u00A0сохранится после\u00A0закрытия');
+      }
+
       function toggleSound() {
         settings = { ...settings, sound: !settings.sound };
         const kept = persist(SETTINGS_KEY, settings);
@@ -1956,8 +2429,8 @@
       }
 
       const RENDER = {
-        dashboard: renderDashboard, safe: renderSafe, journal: renderJournal, settings: renderSettings,
-        passport: renderPassport, archive: renderArchive, topics: renderTopics, about: renderAbout
+        dashboard: renderDashboard, today: renderToday, cabinet: renderCabinet, safe: renderSafe, journal: renderJournal,
+        records: renderRecords, projects: renderProjects, library: renderLibrary, settings: renderSettings, topics: renderTopics, about: renderAbout
       };
 
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -2069,33 +2542,43 @@
         if (Date.now() - swipeEndedAt < 350 && event.target.closest('.card-box')) { event.preventDefault(); event.stopPropagation(); }
       }, true);
 
+      /* «Когда»: дата из источника и сколько до неё; без даты — блока нет. */
+      function whenText(event) {
+        if (!L.validDate(event.effective_date)) return '';
+        const left = L.daysLeft(event.effective_date);
+        const words = left < 0 ? 'уже наступило' : (left === 0 ? 'сегодня' : L.dueWords(left).toLowerCase());
+        return `${shortDate(event.effective_date)} · ${words}`;
+      }
+
+      /* Поля карточки-истории (#22): что изменилось; было → стало (только если оба есть); кого касается;
+         что это значит; что сделать; когда. Ядро — все поля, что прошли проверку; короткий шаблон (прогнозы,
+         ранние предупреждения, платформы, СМИ) — что изменилось, было → стало и когда. «Следить»/«учитывать»
+         как действие не показываются (#23). */
+      function storyBlocks(event) {
+        const placement = event.primary || {};
+        const core = event.signal_type === 'verified';
+        const changed = statusKey(event) === 'urgent' && event.change_type === 'update' ? 'Обновление: что изменилось' : 'Что изменилось';
+        const fields = [
+          [changed, event.what_changed],
+          ['', changeBlock(event)],
+          core && !L.isGenericRole(placement.who_affected) ? ['Кого касается', placement.who_affected] : null,
+          core ? ['Что это значит', placement.what_it_means] : null,
+          core && !L.isGenericAction(placement.what_to_do) ? ['Что сделать', placement.what_to_do] : null,
+          ['Когда', whenText(event)]
+        ].filter((field) => field && field[1]);
+        return fields.map(([label, value]) => (label ? `
+          <div class="block">
+            <div class="block-label">${escapeHtml(label)}</div>
+            <div class="block-text">${text(value)}</div>
+          </div>` : value)).join('');
+      }
+
       function openEvent(eventId, revision) {
         const event = findEvent(eventId, revision);
         if (!event) return;
-        const placement = event.primary;
         const made = decisionOf(event);
-        const blocks = [
-          /* У срочного события статус «Обновление» вытеснен бейджем «Срочно» — называем его здесь. */
-          [statusKey(event) === 'urgent' && event.change_type === 'update' ? 'Обновление: что изменилось' : 'Что изменилось', event.what_changed],
-          ['На кого влияет', placement.who_affected],
-          ['Что сделать', placement.what_to_do]
-        ].filter(([, value]) => value);
-        const quote = event.source_quote
-          ? `<div class="block"><div class="block-label">Цитата из источника</div><div class="block-text quote">${text(event.source_quote)}</div></div>`
-          : '';
-        const marker = placement.safe_marker
-          ? `<div class="block"><div class="block-label">Для «Моего сейфа»</div><div class="block-text">${text(placement.safe_marker)}</div></div>`
-          : '';
-        const others = event.placements.filter((item) => item !== placement);
-        const also = others.length
-          ? `<div class="block"><div class="block-label">Также влияет на</div><div class="block-text">${others.map((item) => (
-              text(`${topicName(item.topic)}: ${subtopicLabel(item.subtopic)}`)
-            )).join('\n')}</div></div>`
-          : '';
-        const sourceLink = safeUrl(event.url)
-          ? `<a class="btn" href="${escapeHtml(safeUrl(event.url))}" target="_blank" rel="noopener noreferrer" aria-label="${text(`Открыть источник: ${sourceLabel(event)}`)}"><span>Открыть источник</span></a>`
-          : '';
         const saved = isEventSaved(event);
+        const tier = L.editorialOf(event, event.primary || {}).tier;
         currentEvent = event.event_id;
         currentRevision = revision;
         $('sheet').innerHTML = `
@@ -2106,22 +2589,14 @@
           ${badges(event)}
           ${statusLine(event)}
           ${inFeed(event) ? '' : `<p class="past-note">Карточка из&nbsp;ленты за&nbsp;${escapeHtml(shortDate(event.shown_at || event.detected_at))}</p>`}
-          ${changeBlock(event)}
-          ${blocks.map(([label, value]) => `
-            <div class="block">
-              <div class="block-label">${escapeHtml(label)}</div>
-              <div class="block-text">${text(value)}</div>
-            </div>`).join('')}
-          ${quote}
-          ${marker}
-          ${also}
+          <div class="story" data-tier="${tier}">${storyBlocks(event)}</div>
           <div class="decide">
             ${decideButtons(event)}
             ${made ? undecideButton(made) : ''}
           </div>
           <div class="actions">
-            ${sourceLink}
-            <button class="btn ${saved ? 'saved' : 'primary'}${sourceLink ? '' : ' wide'}" type="button" data-save="${escapeHtml(event.event_id)}">${saveLabel(saved)}</button>
+            <button class="btn" type="button" data-more="${escapeHtml(event.event_id)}"><span>Подробнее</span></button>
+            <button class="btn ${saved ? 'saved' : 'primary'}" type="button" data-save="${escapeHtml(event.event_id)}">${saveLabel(saved)}</button>
             <button class="btn wide" type="button" data-share="${escapeHtml(event.event_id)}">${icon('share')}<span>Переслать</span></button>
           </div>
           <div class="save-note" id="saveNote" role="status"${saved && safeVolatile ? '' : ' hidden'}>${SAVE_NOTE}</div>`;
@@ -2136,11 +2611,52 @@
         prepareShare(event);
       }
 
+      /* «Подробнее» — отдельная карта поверх истории (#22): фрагмент источника, источник и ссылка. */
+      let moreOpener = null;
+      function openMore(eventId) {
+        const event = findEvent(eventId, currentRevision);
+        const modal = $('moreModal');
+        if (!event || modal.classList.contains('open')) return;
+        moreOpener = $('sheet').querySelector('[data-more]');
+        const placement = event.primary || {};
+        const others = event.placements.filter((item) => item !== placement);
+        const url = safeUrl(event.url);
+        const source = [Object.hasOwn(STATUS_WORDS, event.stage) ? STATUS_WORDS[event.stage] : '',
+          shortDate(event.source_updated_at || event.source_published_at), sourceLabel(event)].filter(Boolean).join(' · ');
+        $('moreSheet').innerHTML = `
+          <div class="sheet-head">
+            <h3 id="moreTitle">Подробнее</h3>
+            <button class="close" type="button" data-close aria-label="Закрыть">${icon('close')}</button>
+          </div>
+          <p class="more-of">${text(event.title || 'Без заголовка')}</p>
+          ${event.source_quote ? `<div class="block"><div class="block-label">Фрагмент источника</div><div class="block-text quote">${text(event.source_quote)}</div></div>` : ''}
+          <div class="block"><div class="block-label">Источник</div><div class="block-text">${text(source)}</div></div>
+          ${others.length ? `<div class="block"><div class="block-label">Также влияет на</div><div class="block-text">${others.map((item) => (
+              text(`${topicName(item.topic)}: ${subtopicLabel(item.subtopic)}`)
+            )).join('\n')}</div></div>` : ''}
+          <div class="actions">${url
+            ? `<a class="btn primary wide" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" aria-label="${text(`Открыть источник: ${sourceLabel(event)}`)}"><span>Открыть источник</span></a>`
+            : '<p class="screen-note">Ссылки на&nbsp;первоисточник нет.</p>'}</div>`;
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        $('moreSheet').scrollTop = 0;
+        $('moreSheet').focus({ preventScroll: true });
+      }
+
+      function closeMore() {
+        const modal = $('moreModal');
+        if (!modal.classList.contains('open')) return;
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        if (moreOpener && moreOpener.isConnected) moreOpener.focus({ preventScroll: true });
+        moreOpener = null;
+      }
+
       /* Ссылка на событие, которого нет ни в ленте, ни в последних днях: честно говорим об этом. */
       function openMissing() {
         const feed = feedState();
         const [title, note] = feed === 'missing' ? FEED_TEXT.missing
-          : ['Этой карточки уже нет', 'Пересланная карточка открывается неделю. Свежие события&nbsp;— на&nbsp;дашборде.'];
+          : ['Этой карточки уже нет', 'Пересланная карточка открывается неделю. Свежие события&nbsp;— на&nbsp;«Сегодня».'];
         currentEvent = MISSING;
         $('sheet').innerHTML = `
           <div class="sheet-head">
@@ -2148,7 +2664,7 @@
             <button class="close" type="button" data-close aria-label="Закрыть">${icon('close')}</button>
           </div>
           <p class="sheet-text">${note}</p>
-          <div class="actions"><button class="btn primary wide" type="button" data-close><span>Открыть дашборд</span></button></div>`;
+          <div class="actions"><button class="btn primary wide" type="button" data-close><span>Открыть «Сегодня»</span></button></div>`;
         $('modal').classList.add('open');
         $('modal').setAttribute('aria-hidden', 'false');
         $('sheet').focus({ preventScroll: true });
@@ -2185,12 +2701,13 @@
       /* ---------- Переслать ----------
          Карточка для пересылки — картинка 1080×1350, нарисованная здесь же на canvas: без сети и библиотек.
          На ней только то, что есть в событии: бейджи, заголовок, «Что сделать», источник и дата.
-         Вместе с картинкой уходит одна ссылка — на это же событие в RADAR. Первоисточник — уже внутри RADAR. */
+         Вместе с картинкой уходит одна ссылка — на это же событие в приложении. Первоисточник — уже внутри. */
       const SHARE_W = 1080;
       const SHARE_H = 1350;
-      const SHARE_FILE = 'radar-card.png';
-      /* Слоган владельца от 27.12.2026: тот же в шапке, манифесте, README и на карточке для пересылки. */
-      const SHARE_SLOGAN = 'Твой личный ассистент по\u00A0событиям';
+      const SHARE_FILE = 'mrtalen-card.png';
+      /* Слоган — главный оффер брендбука MrTalen v1.4, на «вы»: тот же в манифесте и на карточке для пересылки. */
+      const SHARE_BRAND = 'MrTalen';
+      const SHARE_SLOGAN = 'Ваш личный ассистент по\u00A0событиям';
       const BADGE_VARS = {
         verified: 'verified', early_warning: 'early', forecast: 'forecast', platform_update: 'platform', media_signal: 'media',
         urgent: 'urgent', new: 'new', update: 'update', removal: 'removal', operational: 'operational'
@@ -2207,7 +2724,7 @@
       /* Что рисуется на карточке. Нет «Что сделать» — берётся «Что изменилось»; нет и его — блока нет. */
       function shareData(event) {
         const placement = event.primary || {};
-        const todo = String(placement.what_to_do || '').trim();
+        const todo = L.isGenericAction(placement.what_to_do) ? '' : String(placement.what_to_do || '').trim();
         const changed = String(event.what_changed || '').trim();
         const named = Object.hasOwn(SOURCE_NAMES, event.source_id) || Boolean(safeUrl(event.url));
         const published = Date.parse(event.source_published_at);
@@ -2287,27 +2804,42 @@
         ctx.restore();
       }
 
-      function drawLogo(ctx, x, y, size, mono) {
-        ctx.fillStyle = cssVar('--accent');
-        roundRect(ctx, x, y, size, size, size * 0.29);
-        ctx.fill();
+      /* Знак на карточке: мастер-иконка текущей темы (тот же файл, что у приложения на экране «Домой»).
+         Не загрузилась — плоский профиль: кольцо, Т и латунная метка, как в шапке. */
+      function drawLogo(ctx, x, y, size, mark) {
         ctx.save();
-        ctx.strokeStyle = 'rgba(255, 255, 255, .45)';
-        ctx.lineWidth = Math.max(2, size / 38);
-        ctx.setLineDash([size / 12, size / 14]);
-        ctx.beginPath();
-        ctx.arc(x + size / 2, y + size / 2, size / 2 - size * 0.105, 0, Math.PI * 2);
-        ctx.stroke();
+        roundRect(ctx, x, y, size, size, size * 0.24);
+        ctx.clip();
+        if (mark) {
+          ctx.drawImage(mark, x, y, size, size);
+        } else {
+          const k = size / 64;
+          ctx.translate(x, y);
+          ctx.scale(k, k);
+          ctx.fillStyle = cssVar('--mark-bg');
+          ctx.fillRect(0, 0, 64, 64);
+          ctx.strokeStyle = cssVar('--mark-ring');
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(32, 32, 26.5, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = cssVar('--mark-t');
+          ctx.fillRect(21, 19.5, 22, 5.5);
+          ctx.fillRect(29.25, 19.5, 5.5, 25);
+          ctx.fillStyle = cssVar('--mark-dot');
+          ctx.beginPath(); ctx.arc(51.9, 20.5, 3.8, 0, Math.PI * 2); ctx.fill();
+        }
         ctx.restore();
-        ctx.fillStyle = '#F4F7F9';
-        ctx.font = `700 ${Math.round(size * 0.47)}px ${mono}`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('R', x + size / 2, y + size / 2 + size * 0.02);
-        ctx.textAlign = 'left';
       }
 
-      function drawShareCard(event) {
+      function loadMark() {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = () => resolve(null);
+          img.src = currentTheme() === 'dark' ? './icon-dark-512.png' : './icon-512.png';
+        });
+      }
+
+      function drawShareCard(event, mark) {
         const data = shareData(event);
         const canvas = document.createElement('canvas');
         canvas.width = SHARE_W;
@@ -2325,12 +2857,10 @@
         ctx.fillRect(0, 0, SHARE_W, SHARE_H);
 
         /* Шапка: знак, название, подпись */
-        drawLogo(ctx, pad, pad, 104, mono);
+        drawLogo(ctx, pad, pad, 104, mark);
         ctx.fillStyle = primary;
-        ctx.font = `700 44px ${font}`;
-        if ('letterSpacing' in ctx) ctx.letterSpacing = '2px';
-        ctx.fillText('RADAR', pad + 104 + 28, pad + 30);
-        if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+        ctx.font = `700 44px ${cssVar('--font-brand') || font}`;
+        ctx.fillText(SHARE_BRAND, pad + 104 + 28, pad + 30);
         ctx.fillStyle = secondary;
         ctx.font = `400 30px ${font}`;
         ctx.fillText(SHARE_SLOGAN, pad + 104 + 28, pad + 78);
@@ -2402,16 +2932,17 @@
 
       /* Картинка события: одна сборка на событие, результат — PNG или null, если устройство не дало собрать. */
       function prepareShare(event) {
-        if (shareJob && shareJob.id === event.event_id) return shareJob.promise;
+        const theme = currentTheme();
+        if (shareJob && shareJob.id === event.event_id && shareJob.theme === theme) return shareJob.promise;
         const fonts = document.fonts && document.fonts.ready ? document.fonts.ready.catch(() => {}) : Promise.resolve();
-        const promise = fonts.then(() => new Promise((resolve) => {
+        const promise = Promise.all([fonts, loadMark()]).then(([, mark]) => new Promise((resolve) => {
           try {
-            drawShareCard(event).toBlob((blob) => resolve(blob), 'image/png');
+            drawShareCard(event, mark).toBlob((blob) => resolve(blob), 'image/png');
           } catch {
             resolve(null);
           }
         }));
-        shareJob = { id: event.event_id, promise };
+        shareJob = { id: event.event_id, theme, promise };
         return promise;
       }
 
@@ -2522,7 +3053,7 @@
         area.hidden = false;
         area.focus({ preventScroll: true });
         area.select();
-        shareNote('Скопировать не&nbsp;удалось. Ссылка ниже выделена&nbsp;— скопируй её вручную', false);
+        shareNote('Скопировать не&nbsp;удалось. Ссылка ниже выделена&nbsp;— скопируйте её вручную', false);
       }
 
       function isEventSaved(event) {
@@ -2532,7 +3063,6 @@
       function saveEvent(eventId) {
         const event = findEvent(eventId, currentRevision);
         if (!event) return;
-        const placement = event.primary;
         if (isEventSaved(event)) {
           saveNote(safeVolatile ? SAVE_NOTE : 'Уже в&nbsp;сейфе', !safeVolatile);
           return;
@@ -2540,15 +3070,12 @@
         /* Сначала перечитать хранилище: в другой вкладке могли сохранить что-то ещё. */
         const stored = loadSafe();
         safeItems = stored.concat(safeItems.filter((item) => !stored.some((saved) => saved.id === item.id)));
-        safeItems.unshift({
-          id: event.event_id,
-          title: event.title || '',
-          marker: placement.safe_marker || placement.what_to_do || '',
-          url: event.url || '',
-          saved_at: new Date().toISOString()
-        });
+        /* Карточка целиком (#19, #22): через месяц по одному заголовку суть не вспомнить. */
+        const entry = L.safeEntry(event);
+        const view = normalizeEvent(entry.event);
+        view.primary = pickPrimary(view);
+        safeItems.unshift({ ...entry, view });
         const kept = persistSafe();
-        updateSafeCount();
         /* Окно не перерисовывается: прокрутка и фокус остаются на месте, меняется только кнопка. */
         const button = $('sheet').querySelector('[data-save]');
         if (button) {
@@ -2559,30 +3086,68 @@
         saveNote(kept ? 'Добавлено в&nbsp;сейф' : SAVE_NOTE, kept);
       }
 
+      /* Памятка v1.1 показывается, только если она не повторяет заголовок (#19). */
+      function sameLine(a, b) {
+        const clean = (value) => String(value || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+        return clean(a) === clean(b) || clean(b).startsWith(clean(a)) || clean(a).startsWith(clean(b));
+      }
+
+      /* Карточка сейфа — полная: бейджи, заголовок один раз, поля истории, строка статуса; проект и удаление. */
+      function safeCard(item) {
+        const event = item.view;
+        const actions = `
+          <div class="row-actions">
+            ${projects.length ? `<label class="pick">Проект<select data-safe-project="${escapeHtml(item.id)}">${projectOptions(item.project || '')}</select></label>` : ''}
+            <button class="btn quiet" type="button" data-remove="${escapeHtml(item.id)}" aria-label="${text(`Удалить из сейфа: ${item.title || (event && event.title) || 'карточка'}`)}"><span>Удалить</span></button>
+          </div>`;
+        if (!event) {
+          const marker = item.marker && !sameLine(item.title, item.marker) ? `<div class="card-what">${text(item.marker)}</div>` : '';
+          return `
+            <article class="safe-card">
+              <div class="card-item">
+                <div class="card-title">${text(item.title || 'Без заголовка')}</div>
+                ${marker}
+                ${safeUrl(item.url) ? `<p class="status-line"><a href="${escapeHtml(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer">Открыть источник</a></p>` : ''}
+              </div>
+              ${actions}
+            </article>`;
+        }
+        return `
+          <article class="safe-card">
+            <div class="card-item" role="button" tabindex="0" data-event="${escapeHtml(item.id)}">
+              ${badges(event)}
+              <div class="card-title">${text(event.title || 'Без заголовка')}</div>
+              ${storyBlocks(event)}
+              ${statusLine(event)}
+            </div>
+            ${actions}
+          </article>`;
+      }
+
       function renderSafe() {
         const container = $('safeList');
-        updateSafeCount();
         $('safeNote').hidden = !(safeVolatile && safeItems.length);
         if (!safeItems.length) {
-          container.innerHTML = '<div class="empty"><strong>Сейф пуст</strong>Карточки, которые ты&nbsp;сохранишь, появятся здесь.</div>';
+          container.innerHTML = '<div class="empty"><strong>Сейф пуст</strong>Карточки, которые вы&nbsp;сохраните, появятся здесь целиком: суть, что сделать, источник.</div>';
           return;
         }
-        container.innerHTML = safeItems.map((item) => `
-          <div class="safe-item">
-            <div class="body">
-              <h4>${text(item.title || 'Без заголовка')}</h4>
-              <p>${text(item.marker || '')}</p>
-              ${safeUrl(item.url) ? `<p><a href="${escapeHtml(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer">Открыть источник</a></p>` : ''}
-            </div>
-            <button type="button" data-remove="${escapeHtml(item.id)}">Удалить</button>
-          </div>`).join('');
+        container.innerHTML = safeItems.map(safeCard).join('');
+      }
+
+      function setSafeProject(id, project) {
+        safeItems = safeItems.map((item) => {
+          if (item.id !== id) return item;
+          const { project: old, ...rest } = item;
+          return project ? { ...rest, project } : rest;
+        });
+        persistSafe();
+        toast(project ? 'Карточка в\u00A0проекте' : 'Карточка без\u00A0проекта');
       }
 
       function removeSafe(id) {
         safeItems = safeItems.filter((item) => String(item.id) !== id);
         persistSafe();
         renderSafe();
-        updateSafeCount();
       }
 
       function clearSafe() {
@@ -2614,7 +3179,7 @@
 
       /* Экраны и окно события живут в истории браузера: системная «Назад» закрывает
          окно или тему, а не всё приложение. */
-      const SCREENS = ['safe', 'journal', 'settings', 'passport', 'archive', 'topics', 'about'];
+      const SCREENS = ['today', 'cabinet', 'safe', 'journal', 'records', 'projects', 'library', 'settings', 'topics', 'about'];
       function show(state) {
         const view = state || { screen: 'dashboard' };
         if (view.screen === 'topic' && topicMeta(view.topic)) {
@@ -2629,6 +3194,9 @@
         else if (view.event === MISSING) { if (currentEvent !== MISSING) openMissing(); }
         else if (currentEvent !== view.event || !$('modal').classList.contains('open')) openEvent(view.event, view.rev);
         if (view.event && view.share && currentEvent === view.event) openShare(view.event); else closeShare();
+        if (view.event && view.more && currentEvent === view.event) openMore(view.event); else closeMore();
+        $('cabinetBtn').toggleAttribute('aria-current', false);
+        if (currentView().screen === 'cabinet') $('cabinetBtn').setAttribute('aria-current', 'page');
         if (screenStale && !view.event) redrawScreen();
       }
 
@@ -2652,8 +3220,16 @@
 
       /* Одно делегирование на все нажатия: плитки, пункты Пульса, карточки, кнопки окна и сейфа. */
       document.addEventListener('click', (event) => {
-        const target = event.target.closest('[data-close], [data-save], [data-share], [data-copy], [data-remove], [data-topic-open], [data-event], [data-decide], [data-undecide], [data-go], [data-back], [data-tab], [data-sound], [data-lang], [data-forget], [data-erase]');
+        const target = event.target.closest('[data-close], [data-save], [data-share], [data-more], [data-copy], [data-remove], [data-topic-open], [data-event], [data-decide], [data-undecide], [data-switch], [data-go], [data-back], [data-tab], [data-sound], [data-lang], [data-theme-pick], [data-forget], [data-erase], [data-ics], [data-drop-project]');
         if (!target) return;
+        if (target.hasAttribute('data-switch')) {
+          const item = findEvent(target.dataset.id, target.dataset.rev);
+          if (!item) return;
+          setDecision(item, target.dataset.switch);
+          toast(`Решение изменено: ${DECISIONS[target.dataset.switch]}`);
+          redrawScreen();
+          return;
+        }
         if (target.hasAttribute('data-decide') || target.hasAttribute('data-undecide')) {
           const item = findEvent(target.dataset.id, target.dataset.rev);
           if (!item) return;
@@ -2667,12 +3243,16 @@
         if (target.hasAttribute('data-close')) goBack();
         else if (target.hasAttribute('data-save')) saveEvent(target.dataset.save);
         else if (target.hasAttribute('data-share')) shareEvent(target.dataset.share);
+        else if (target.hasAttribute('data-more')) { if (!(history.state && history.state.more)) go({ ...currentView(), event: target.dataset.more, rev: currentRevision, more: true }); }
+        else if (target.hasAttribute('data-ics')) downloadIcs(target.dataset.ics);
+        else if (target.hasAttribute('data-drop-project')) dropProject(target.dataset.dropProject);
         else if (target.hasAttribute('data-copy')) copyShare();
         else if (target.hasAttribute('data-remove')) removeSafe(target.dataset.remove);
         else if (target.hasAttribute('data-back')) goBack();
         else if (target.hasAttribute('data-sound')) toggleSound();
+        else if (target.hasAttribute('data-theme-pick')) pickTheme(target.dataset.themePick);
         else if (target.hasAttribute('data-lang')) { if (target.dataset.lang === 'en') toast('EN\u00A0— скоро. Пока только русский'); }
-        else if (target.hasAttribute('data-forget')) forgetDocument(target.dataset.forget);
+        else if (target.hasAttribute('data-forget')) forgetRecord(target.dataset.forget);
         else if (target.hasAttribute('data-erase')) eraseAll();
         else if (target.hasAttribute('data-go')) go({ screen: target.dataset.go });
         else if (target.hasAttribute('data-tab')) { journalTab = target.dataset.tab; renderJournal(); $('journalTabs').querySelector('.primary').focus(); }
@@ -2690,7 +3270,7 @@
         if (event.key === 'Escape') goBack();
         /* Пока окно открыто, Tab ходит только по нему; лист «Переслать» лежит поверх окна события. */
         if (event.key === 'Tab') {
-          const dialog = $('shareModal').classList.contains('open') ? $('shareSheet') : $('sheet');
+          const dialog = $('shareModal').classList.contains('open') ? $('shareSheet') : ($('moreModal').classList.contains('open') ? $('moreSheet') : $('sheet'));
           const stops = [...dialog.querySelectorAll('button, a[href], textarea:not([hidden])')];
           const edge = event.shiftKey ? stops[0] : stops[stops.length - 1];
           if (!stops.length || !dialog.contains(document.activeElement)
@@ -2704,9 +3284,14 @@
         const state = history.state;
         if (state && state.inApp && (state.screen !== 'dashboard' || state.event)) go({ screen: 'dashboard' });
       });
-      $('safeBtn').addEventListener('click', () => { if (!$('screen-safe').classList.contains('active')) go({ screen: 'safe' }); });
-      $('settingsBtn').addEventListener('click', () => { if (!$('screen-settings').classList.contains('active')) go({ screen: 'settings' }); });
-      document.addEventListener('submit', (event) => { if (event.target.id === 'passportForm') { event.preventDefault(); addDocument(event.target); } });
+      $('cabinetBtn').addEventListener('click', () => { if (!$('screen-cabinet').classList.contains('active')) go({ screen: 'cabinet' }); });
+      document.addEventListener('submit', (event) => {
+        if (event.target.id === 'recordForm') { event.preventDefault(); addRecord(event.target); }
+        if (event.target.id === 'projectForm') { event.preventDefault(); addProject(event.target); }
+      });
+      document.addEventListener('change', (event) => {
+        if (event.target.matches && event.target.matches('[data-safe-project]')) setSafeProject(event.target.dataset.safeProject, event.target.value);
+      });
       /* Щелчок на любое нажатие кнопки, карточки или ссылки-кнопки; переключатель звука щёлкает сам. */
       document.addEventListener('click', (event) => { if (event.target.closest('button:not([data-sound]), a.btn, [role="button"]')) clickSound(); });
       $('topicBack').addEventListener('click', goBack);
@@ -2718,6 +3303,9 @@
       });
       $('shareModal').addEventListener('click', (event) => {
         if (event.target === $('shareModal')) goBack();
+      });
+      $('moreModal').addEventListener('click', (event) => {
+        if (event.target === $('moreModal')) goBack();
       });
       /* Приложение с домашнего экрана не перезагружается, а просыпается: без этого утром
          видна вчерашняя лента. */
@@ -2733,7 +3321,7 @@
         const redraw = () => {
           if ($('screen-dashboard').classList.contains('active')) renderDashboard();
           else if (currentTopic && !$('modal').classList.contains('open')) openTopic(currentTopic);
-          else if (['topics', 'about', 'settings'].includes(currentView().screen)) redrawScreen();
+          else if (['topics', 'about', 'settings', 'today', 'cabinet'].includes(currentView().screen)) redrawScreen();
         };
         script.onload = () => {
           done();
@@ -2755,25 +3343,24 @@
           safeItems = loadSafe();
           renderSafe();
         }
+        if (event.key === PROJECTS_KEY) projects = loadProjects();
+        if (event.key === RECORDS_KEY || event.key === PROJECTS_KEY) records = loadRecords();
         if (event.key === JOURNAL_KEY) {
           journal = loadJournal();
           if ($('modal').classList.contains('open')) screenStale = true; else redrawScreen();
         }
-        if (event.key === PASSPORT_KEY) passport = loadPassport();
-        if (event.key === SETTINGS_KEY) settings = loadSettings();
+        if (event.key === SETTINGS_KEY) { settings = loadSettings(); applyTheme(); }
         /* Форму со вписанной датой не перерисовываем: новый срок появится при следующем открытии. */
-        if ((event.key === PASSPORT_KEY || event.key === SETTINGS_KEY) && ['settings', 'about'].includes(currentView().screen)) redrawScreen();
+        if ([RECORDS_KEY, PROJECTS_KEY, SETTINGS_KEY, SAFE_KEY].includes(event.key) && ['settings', 'about', 'today', 'cabinet'].includes(currentView().screen)) redrawScreen();
+        if ([RECORDS_KEY, SAFE_KEY].includes(event.key) && $('screen-dashboard').classList.contains('active')) renderTodayBar();
       });
 
       readFeed();
-      document.querySelector('[data-lang-slot]').outerHTML = langToggle();
       /* Пересланная ссылка ?event=<номер>: окно события поверх дашборда, «Назад» ведёт на дашборд.
          Номер из адреса сразу убирается: при следующем открытии окно само не появится. */
       const asked = new URLSearchParams(window.location.search).get('event');
       history.replaceState(null, '', window.location.pathname);
       renderDashboard();
-      renderSafe();
-      updateSafeCount();
       if (asked) go({ screen: 'dashboard', event: findEvent(asked) ? asked : MISSING });
 
       if ('serviceWorker' in navigator) {

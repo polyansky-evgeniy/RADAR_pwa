@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- MrTalen, малый размер (16–32 px): плоский профиль без текстуры — тонкое сплошное кольцо, Т, латунная метка на «2 часах». Брендбук v1.4 -->
+  <rect width="64" height="64" rx="14" fill="#EAE3D7"/>
+  <circle cx="32" cy="32" r="26.5" fill="none" stroke="#978C79" stroke-width="3.5"/>
+  <rect x="18.5" y="17.5" width="27" height="7.5" rx="1.2" fill="#12323F"/>
+  <rect x="28.25" y="17.5" width="7.5" height="29" rx="1.2" fill="#12323F"/>
+  <circle cx="52.4" cy="20.25" r="5.2" fill="#C49445"/>
+</svg>

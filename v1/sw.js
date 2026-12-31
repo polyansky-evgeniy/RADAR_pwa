@@ -1,6 +1,7 @@
-const CACHE_VERSION = 'radar-v1-shell-27';
+const CACHE_VERSION = 'radar-v1-shell-29';
 const SHELL = ['./index.html', './manifest.json', './cards.js'];
-const ICONS = ['./icon-192.png', './icon-512.png'];
+const ICONS = ['./icon-192.png', './icon-512.png', './icon-dark-512.png', './icon-maskable-192.png', './icon-maskable-512.png',
+  './apple-touch-icon.png', './favicon.svg', './favicon.ico', './favicon-32.png', './favicon-16.png'];
 const NETWORK_TIMEOUT_MS = 4000;
 
 // cache: 'reload' — мимо HTTP-кэша GitHub Pages (10 минут), иначе новая версия
