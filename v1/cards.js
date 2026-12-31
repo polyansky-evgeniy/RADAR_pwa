@@ -1,11 +1,11 @@
 window.RADAR_V1_DATA = {
   "schema": "v1.1",
-  "generated_at": "2026-12-30T05:10:02Z",
-  "processed": 44,
-  "kept": 20,
-  "dropped": 19,
-  "kept_messages": 25,
-  "deduped": 1,
+  "generated_at": "2026-12-31T05:08:44Z",
+  "processed": 58,
+  "kept": 17,
+  "dropped": 25,
+  "kept_messages": 33,
+  "deduped": 12,
   "unchanged": 4,
   "held_urgent": 0,
   "unchanged_forecasts": 4,
@@ -64,8 +64,8 @@ window.RADAR_V1_DATA = {
   },
   "events": [
     {
-      "id": "polymarket_politics-cfcf22adbac4ce09",
-      "event_id": "polymarket-us-cuba-effective-ceasefire-continues-through",
+      "id": "polymarket_politics-a4fb4b97753657a2",
+      "event_id": "polymarket-us-iran-effective-ceasefire-continues-throughptptpt-20261130",
       "source_id": "polymarket_politics",
       "keep": true,
       "drop_reason": null,
@@ -75,27 +75,571 @@ window.RADAR_V1_DATA = {
       "relevance": "systemic",
       "horizon": "weeks_1_4",
       "confidence": "medium",
-      "detected_at": "2026-12-30T05:06:17Z",
-      "first_seen": "2026-12-30T05:06:17Z",
-      "source_updated_at": "2026-12-30T05:06:26Z",
-      "source_published_at": "2026-12-30T05:06:26Z",
+      "detected_at": "2026-12-31T05:05:17Z",
+      "first_seen": "2026-12-31T05:05:17Z",
+      "source_updated_at": "2026-12-31T05:05:24Z",
+      "source_published_at": "2026-12-31T05:05:24Z",
       "geo": "GLOBAL",
-      "url": "https://polymarket.com/event/us-cuba-effective-ceasefire-continues-through",
-      "title": "Polymarket: вероятность сохранения перемирия США и Кубы до 15 января — 66,5%",
-      "what_changed": "На прогнозном рынке Polymarket вероятность того, что эффективное перемирие США и Кубы продлится до 15 января 2027 года, оценивается в 66,5%, до 31 января — в 59,5%. Рынок разрешается по факту квалифицирующего военного удара США по Кубе; это рыночная вероятность, а не факт и не инвестиционная рекомендация.",
-      "source_quote": "US x Cuba effective ceasefire continues through January 15, 2027?: Yes 66.5%, No 33.5% (до 2027-01-16T04:59:00Z)",
+      "url": "https://polymarket.com/event/us-iran-effective-ceasefire-continues-throughptptpt-20261130",
+      "title": "Polymarket: вероятность сохранения перемирия США и Ирана до 8 января — 39%",
+      "what_changed": "Прогнозный рынок Polymarket оценивает вероятность сохранения эффективного перемирия США и Ирана до 31 декабря 2026 года в 7,3%, до 8 января 2027 года — в 39%, до 15 января — в 6%. Это рыночная вероятность, а не факт и не инвестиционная рекомендация.",
+      "source_quote": "US x Iran effective ceasefire continues through January 8, 2027?: No 61.0%, Yes 39.0% (до 2027-01-09T04:59:00Z)",
       "placements": [
         {
           "topic": "pulse",
           "subtopic": "Пульс дня • 🌍 Мир и регион",
           "severity": "yellow",
-          "who_affected": "Люди, следящие за ситуацией вокруг Кубы и США, и путешественники, планирующие поездки в регион",
-          "what_to_do": "Сверяйте рыночную вероятность с официальными сообщениями США и Кубы и учитывайте её как оценку, а не как подтверждённый факт",
-          "safe_marker": "Polymarket: перемирие США и Кубы до 15 января — 66,5%"
+          "who_affected": "Путешественники и компании, планирующие поездки и логистику через регион Ближнего Востока",
+          "what_to_do": "Сверить оценку с официальными сообщениями США и Ирана и учитывать рыночную вероятность как ориентир, а не как подтверждённый факт",
+          "safe_marker": "Polymarket: перемирие США–Иран до 08.01.2027 — 39%"
         }
       ],
-      "shown_at": "2026-12-30T05:10:02Z"
+      "shown_at": "2026-12-31T05:08:44Z"
     },
+    {
+      "id": "polymarket_politics-bf2ef612d843279a",
+      "event_id": "polymarket-us-cuba-effective-ceasefire-continues-through",
+      "source_id": "polymarket_politics",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "forecast",
+      "change_type": "update",
+      "stage": null,
+      "relevance": "systemic",
+      "horizon": "weeks_1_4",
+      "confidence": "medium",
+      "detected_at": "2026-12-31T05:05:17Z",
+      "first_seen": "2026-12-30T05:06:17Z",
+      "source_updated_at": "2026-12-31T05:05:24Z",
+      "source_published_at": "2026-12-31T05:05:24Z",
+      "geo": "GLOBAL",
+      "url": "https://polymarket.com/event/us-cuba-effective-ceasefire-continues-through",
+      "title": "Polymarket: вероятность перемирия США и Кубы до 15 января — 57,5%",
+      "what_changed": "Прогнозный рынок Polymarket оценивает вероятность сохранения эффективного перемирия США и Кубы до 31 декабря 2026 года в 76%, до 15 января 2027 года — в 57,5%, до 31 января — в 48%. Это рыночная вероятность, а не факт и не инвестиционная рекомендация.",
+      "source_quote": "US x Cuba effective ceasefire continues through January 15, 2027?: Yes 57.5%, No 42.5% (до 2027-01-16T04:59:00Z)",
+      "placements": [
+        {
+          "topic": "pulse",
+          "subtopic": "Пульс дня • 🌍 Мир и регион",
+          "severity": "yellow",
+          "who_affected": "Путешественники и компании, планирующие поездки и логистику, связанные с Кубой и регионом Карибского бассейна",
+          "what_to_do": "Сверить оценку с официальными сообщениями США и Кубы и учитывать рыночную вероятность как ориентир, а не как подтверждённый факт",
+          "safe_marker": "Polymarket: перемирие США–Куба до 15.01.2027 — 57,5%"
+        }
+      ],
+      "shown_at": "2026-12-31T05:08:44Z",
+      "change": {
+        "kind": "probability",
+        "before": 66.5,
+        "after": 57.5,
+        "before_at": "2026-12-30T05:10:02Z"
+      }
+    },
+    {
+      "id": "whitehouse_factsheets-524e32d657477c28",
+      "event_id": "us-copper-refined-tariffs-2027",
+      "source_id": "whitehouse_factsheets",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "new",
+      "stage": "adopted",
+      "relevance": "systemic",
+      "horizon": "months_1_12",
+      "confidence": null,
+      "detected_at": "2026-12-31T05:05:17Z",
+      "first_seen": "2026-12-31T05:05:17Z",
+      "source_updated_at": "2026-12-31T02:42:47Z",
+      "source_published_at": "2026-12-31T02:42:47Z",
+      "geo": "US",
+      "url": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-addresses-national-security-risks-by-protecting-the-american-copper-refining-industry/",
+      "title": "США вводят пошлины на рафинированную медь: 15% с 2027, 30% с 2028",
+      "what_changed": "Трамп подписал прокламацию по разделу 232: пошлина 15% на импорт рафинированной меди и медных сплавов действует с 1 января 2027 года, с 1 января 2028 года ставка вырастет до 30%. Минторг США в ближайшие недели предложит расширить пошлины на производные меди.",
+      "source_quote": "The Proclamation imposes a 15% ad valorem tariff on imports of refined copper, including copper alloys, effective January 1, 2027.",
+      "placements": [
+        {
+          "topic": "pulse",
+          "subtopic": "Пульс дня • 🌍 Мировая экономика",
+          "severity": "yellow",
+          "who_affected": "Компании и инвесторы, зависящие от импорта рафинированной меди и медных сплавов в США, а также производители электротехники и кабеля",
+          "what_to_do": "Проверить текст прокламации на сайте Белого дома и пересчитать закупочные контракты с учётом ставок 15% с 1 января 2027 года и 30% с 1 января 2028 года",
+          "safe_marker": "США: пошлина на рафинированную медь 15% с 01.01.2027, 30% с 01.01.2028"
+        }
+      ],
+      "shown_at": "2026-12-31T05:08:44Z"
+    },
+    {
+      "id": "whitehouse_factsheets-06d028f50c968bd0",
+      "event_id": "us-somalia-remittances-ban",
+      "source_id": "whitehouse_factsheets",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "new",
+      "stage": "in_force",
+      "relevance": "both",
+      "horizon": "hours_days",
+      "confidence": null,
+      "detected_at": "2026-12-31T05:05:17Z",
+      "first_seen": "2026-12-31T05:05:17Z",
+      "source_updated_at": "2026-12-31T02:15:35Z",
+      "source_published_at": "2026-12-31T02:15:35Z",
+      "geo": "US",
+      "url": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-protects-u-s-national-security-by-ending-money-transfers-to-somalia/",
+      "title": "Трамп запретил денежные переводы в Сомали из США",
+      "what_changed": "Президент США подписал указ, запрещающий денежные переводы в Сомали из США или через США, а также от любого лица США, где бы оно ни находилось. Исключения предусмотрены для официальной деятельности правительства США, части гуманитарной помощи и отдельных коммерческих операций; Минфин может выдавать лицензии.",
+      "source_quote": "Today, President Donald J. Trump signed an Executive Order prohibiting money transfers to the country of Somalia from or through the United States, or from a U.S. person, wherever located",
+      "placements": [
+        {
+          "topic": "money",
+          "subtopic": "Переводы и Платежки",
+          "severity": "red",
+          "who_affected": "Лица США и компании, отправляющие или проводящие денежные переводы в Сомали, включая платёжные сервисы и банки",
+          "what_to_do": "Проверьте, не попадают ли ваши переводы в Сомали под запрет, и обратитесь в банк или платёжный сервис за разъяснением исключений и возможностью получить лицензию Минфина",
+          "safe_marker": "США: запрет переводов в Сомали"
+        }
+      ],
+      "shown_at": "2026-12-31T05:08:44Z"
+    },
+    {
+      "id": "vnukovoairport_VKO-bc0ee14b69148808",
+      "event_id": "ru-vnukovo-airport-restrictions-dec-2026",
+      "source_id": "vnukovoairport_VKO",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "operational",
+      "stage": "in_force",
+      "relevance": "personal",
+      "horizon": "hours_days",
+      "confidence": null,
+      "detected_at": "2026-12-31T05:05:17Z",
+      "first_seen": "2026-12-31T05:05:17Z",
+      "source_updated_at": "2026-12-30T15:55:30Z",
+      "source_published_at": "2026-12-30T15:55:30Z",
+      "geo": "RU",
+      "url": "https://t.me/vnukovoairport_VKO/4972",
+      "title": "Внуково прекратил приём и выпуск воздушных судов",
+      "what_changed": "Аэропорт Внуково ввёл ограничения на приём и выпуск воздушных судов по соображениям безопасности. Пассажирам сообщили о возможном длительном ожидании снятия режима, в том числе на борту самолётов.",
+      "source_quote": "Международный аэропорт Внуково прекратил прием и выпуск воздушных судов. Эти меры обусловлены соображениями безопасности.",
+      "placements": [
+        {
+          "topic": "travel",
+          "subtopic": "Авиа и Страховки",
+          "severity": "red",
+          "who_affected": "Пассажиры рейсов, вылетающих из Внуково или прибывающих в него, и встречающие",
+          "what_to_do": "Проверьте статус рейса у авиакомпании и в аэропорту перед выездом; учитывайте возможное длительное ожидание и не выезжайте в аэропорт без подтверждения рейса",
+          "safe_marker": "Внуково: приём и выпуск рейсов приостановлены"
+        }
+      ],
+      "shown_at": "2026-12-31T05:08:44Z"
+    },
+    {
+      "id": "dmepress-768d8af40aebe956",
+      "event_id": "ru-moscow-airports-airspace-restrictions",
+      "source_id": "dmepress",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "operational",
+      "stage": "in_force",
+      "relevance": "personal",
+      "horizon": "hours_days",
+      "confidence": null,
+      "detected_at": "2026-12-31T05:05:17Z",
+      "first_seen": "2026-12-27T04:58:26Z",
+      "source_updated_at": "2026-12-30T15:53:16Z",
+      "source_published_at": "2026-12-30T15:53:16Z",
+      "geo": "RU",
+      "url": "https://t.me/dmepress/4180",
+      "title": "Домодедово возобновил работу после снятия ограничений",
+      "what_changed": "30 декабря 2026 года Домодедово снял ранее введённые ограничения на приём и выпуск воздушных судов и возобновил обслуживание пассажиров и рейсов; из-за последствий ограничений возможны корректировки расписания.",
+      "source_quote": "Международный аэропорт Домодедово возобновил работу",
+      "placements": [
+        {
+          "topic": "travel",
+          "subtopic": "Авиа и Страховки",
+          "severity": "yellow",
+          "who_affected": "Пассажиры рейсов Домодедово, задержанных или перенесённых из-за ограничений 30 декабря 2026 года",
+          "what_to_do": "Уточните актуальный статус рейса в онлайн-табло, приложении или колл-центре авиакомпании; справочная аэропорта +7 (495) 933-66-66",
+          "safe_marker": "Домодедово: работа возобновлена, возможны задержки"
+        }
+      ],
+      "shown_at": "2026-12-31T05:08:44Z"
+    },
+    {
+      "id": "dmepress-5ee11fe18bb52627",
+      "event_id": "ru-domodedovo-airport-restrictions-dec-2026",
+      "source_id": "dmepress",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "operational",
+      "stage": "in_force",
+      "relevance": "personal",
+      "horizon": "hours_days",
+      "confidence": null,
+      "detected_at": "2026-12-31T05:05:17Z",
+      "first_seen": "2026-12-31T05:05:17Z",
+      "source_updated_at": "2026-12-30T15:44:45Z",
+      "source_published_at": "2026-12-30T15:44:45Z",
+      "geo": "RU",
+      "url": "https://t.me/dmepress/4179",
+      "title": "Домодедово ввёл временные ограничения на приём и выпуск рейсов",
+      "what_changed": "С 18:36 мск 30 декабря 2026 года в Домодедово введены временные ограничения на приём и выпуск воздушных судов из-за ограничений использования воздушного пространства; расписание полётов корректируется.",
+      "source_quote": "В аэропорту Домодедово введены временные ограничения на прием и выпуск воздушных судов",
+      "placements": [
+        {
+          "topic": "travel",
+          "subtopic": "Авиа и Страховки",
+          "severity": "red",
+          "who_affected": "Пассажиры рейсов, вылетающих из Домодедово или прибывающих в него 30–31 декабря 2026 года",
+          "what_to_do": "Следите за статусом рейса на онлайн-табло аэропорта и в каналах авиакомпании; справочная аэропорта +7 (495) 933-66-66 работает круглосуточно",
+          "safe_marker": "Домодедово: временные ограничения на рейсы"
+        }
+      ],
+      "shown_at": "2026-12-31T05:08:44Z"
+    },
+    {
+      "id": "cisa_gov-85e2b2f0fe875c28",
+      "event_id": "cisa-kev-eight-vulnerabilities-dec",
+      "source_id": "cisa_gov",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "new",
+      "stage": "in_force",
+      "relevance": "systemic",
+      "horizon": "hours_days",
+      "confidence": null,
+      "detected_at": "2026-12-31T05:05:17Z",
+      "first_seen": "2026-12-31T05:05:17Z",
+      "source_updated_at": "2026-12-30T12:00:00Z",
+      "source_published_at": "2026-12-30T12:00:00Z",
+      "geo": "GLOBAL",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog",
+      "title": "CISA добавила в KEV восемь активно эксплуатируемых уязвимостей",
+      "what_changed": "CISA внесла в каталог Known Exploited Vulnerabilities восемь уязвимостей с подтверждённой активной эксплуатацией: Trellix HX Console, PaperCut NG/MF и Broadcom VMware vCenter. Для федеральных агентств США действует BOD 26-04 с приоритетным устранением таких CVE на публично доступных активах.",
+      "source_quote": "CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation.",
+      "placements": [
+        {
+          "topic": "digital",
+          "subtopic": "Киберзащита и Мошенники",
+          "severity": "yellow",
+          "who_affected": "Администраторы и ИТ-службы организаций, использующих Trellix HX Console, PaperCut NG/MF и Broadcom VMware vCenter",
+          "what_to_do": "Проверить наличие перечисленных CVE в инвентаре и применить обновления вендора; сверить сроки устранения по каталогу KEV CISA",
+          "safe_marker": "CISA KEV: 8 новых уязвимостей Trellix, PaperCut, VMware vCenter"
+        }
+      ],
+      "shown_at": "2026-12-31T05:08:44Z"
+    },
+    {
+      "id": "pravo_federal_authorities-9e5bfb86245d26ad",
+      "event_id": "ru-ecommerce-customs-payments-2027",
+      "source_id": "pravo_federal_authorities",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "update",
+      "stage": "adopted",
+      "relevance": "systemic",
+      "horizon": null,
+      "confidence": null,
+      "detected_at": "2026-12-31T05:05:17Z",
+      "first_seen": "2026-12-30T05:06:17Z",
+      "source_updated_at": "2026-12-30T12:00:00Z",
+      "source_published_at": "2026-12-30T12:00:00Z",
+      "geo": "RU",
+      "url": "https://publication.pravo.gov.ru/document/0001202612300079",
+      "title": "ФТС утвердила формы уведомлений о взыскании пошлин по электронной торговле",
+      "what_changed": "Приказ ФТС от 08.12.2026 № 1137 утвердил формы уведомлений о взыскании таможенных пошлин, налогов и сборов по товарам электронной торговли за счёт денежного залога и авансовых платежей. Приказ опубликован 30.12.2026; дата вступления в силу в тексте не указана.",
+      "source_quote": "Приказ Федеральной таможенной службы от 08.12.2026 № 1137 \"Об утверждении форм уведомлений о взыскании таможенных пошлин, налогов, таможенных сборов, таможенных пошлин и внутренних налогов в отношении товаров электронной торговли",
+      "placements": [
+        {
+          "topic": "money",
+          "subtopic": "Переводы и Платежки",
+          "severity": "yellow",
+          "who_affected": "Участники электронной торговли и покупатели товаров из-за рубежа, у которых таможня взыскивает пошлины и налоги за счёт денежного залога или авансовых платежей",
+          "what_to_do": "Открыть текст приказа на publication.pravo.gov.ru и проверить, с какого дня применяются утверждённые формы уведомлений",
+          "safe_marker": "ФТС утвердила формы уведомлений о взыскании пошлин по электронной торговле"
+        },
+        {
+          "topic": "work",
+          "subtopic": "Площадки и Маркетплейсы",
+          "severity": "yellow",
+          "who_affected": "Продавцы и операторы маркетплейсов, работающие с трансграничной электронной торговлей",
+          "what_to_do": "Проверить по тексту приказа, как оформляется решение о взыскании платежей за счёт авансовых платежей",
+          "safe_marker": "ФТС: приказ № 1139 о форме решения о взыскании пошлин из авансовых платежей"
+        }
+      ],
+      "shown_at": "2026-12-31T05:08:44Z"
+    },
+    {
+      "id": "pravo_federal_authorities-62e5957e90c63179",
+      "event_id": "ru-rail-freight-security-surcharge-2027",
+      "source_id": "pravo_federal_authorities",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "new",
+      "stage": "adopted",
+      "relevance": "systemic",
+      "horizon": null,
+      "confidence": null,
+      "detected_at": "2026-12-31T05:05:17Z",
+      "first_seen": "2026-12-31T05:05:17Z",
+      "source_updated_at": "2026-12-30T12:00:00Z",
+      "source_published_at": "2026-12-30T12:00:00Z",
+      "geo": "RU",
+      "url": "https://publication.pravo.gov.ru/document/0001202612300014",
+      "title": "ФАС установила надбавку к тарифам РЖД на грузоперевозки",
+      "what_changed": "Приказ ФАС от 24.12.2026 № 1120/26 устанавливает дополнительную целевую надбавку (коэффициент дополнительной индексации) к тарифам и сборам РЖД на перевозки грузов и услуги инфраструктуры для финансирования транспортной безопасности. Размер коэффициента и дата начала действия в опубликованном тексте не указаны.",
+      "source_quote": "Об установлении дополнительной целевой надбавки (в виде коэффициента дополнительной индексации тарифов) к тарифам, сборам и плате, установленным Порядком расчета тарифов на перевозки грузов железнодорожным транспортом общего пользования",
+      "placements": [
+        {
+          "topic": "money",
+          "subtopic": "Инвестиции, Пенсии и Активы",
+          "severity": "yellow",
+          "who_affected": "Грузоотправители, логистические компании и ИП, пользующиеся железнодорожными грузоперевозками РЖД",
+          "what_to_do": "Открыть текст приказа № 1120/26 на pravo.gov.ru и проверить размер коэффициента надбавки и дату начала его применения",
+          "safe_marker": "ФАС: надбавка к тарифам РЖД на грузоперевозки"
+        }
+      ],
+      "shown_at": "2026-12-31T05:08:44Z"
+    },
+    {
+      "id": "pravo_federal_authorities-c96174a0c0fb3dc9",
+      "event_id": "ru-electricity-tariffs-2027",
+      "source_id": "pravo_federal_authorities",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "update",
+      "stage": "adopted",
+      "relevance": "both",
+      "horizon": null,
+      "confidence": null,
+      "detected_at": "2026-12-31T05:05:17Z",
+      "first_seen": "2026-12-30T05:06:17Z",
+      "source_updated_at": "2026-12-30T12:00:00Z",
+      "source_published_at": "2026-12-30T12:00:00Z",
+      "geo": "RU",
+      "url": "https://publication.pravo.gov.ru/document/0001202612300084",
+      "title": "ФАС утвердила тарифы на электроэнергию для новых регионов на 2027 год",
+      "what_changed": "Приказ ФАС от 07.12.2026 № 1044/26 утверждает цены (тарифы) на электрическую энергию (мощность), поставляемую ООО «Единый закупщик» на розничном рынке на территориях ДНР, ЛНР, Запорожской и Херсонской областей, на 2027 год. Конкретные ставки в опубликованном тексте не приведены.",
+      "source_quote": "Об утверждении цен (тарифов) на электрическую энергию (мощность), поставляемую ООО \"Единый закупщик\" на розничном рынке электрической энергии на территориях Донецкой Народной Республики, Луганской Народной Республики, Запорожской области и",
+      "placements": [
+        {
+          "topic": "money",
+          "subtopic": "Инвестиции, Пенсии и Активы",
+          "severity": "yellow",
+          "who_affected": "Потребители электроэнергии на территориях ДНР, ЛНР, Запорожской и Херсонской областей",
+          "what_to_do": "Открыть текст приказа № 1044/26 на pravo.gov.ru и проверить утверждённые тарифы и дату их применения",
+          "safe_marker": "ФАС: тарифы на электроэнергию для новых регионов на 2027 год"
+        }
+      ],
+      "shown_at": "2026-12-31T05:08:44Z"
+    },
+    {
+      "id": "pravo_federal_authorities-71d9541d3a6c3f57",
+      "event_id": "ru-orenburg-orsk-airport-fees-long-term",
+      "source_id": "pravo_federal_authorities",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "new",
+      "stage": "adopted",
+      "relevance": "systemic",
+      "horizon": null,
+      "confidence": null,
+      "detected_at": "2026-12-31T05:05:17Z",
+      "first_seen": "2026-12-31T05:05:17Z",
+      "source_updated_at": "2026-12-30T12:00:00Z",
+      "source_published_at": "2026-12-30T12:00:00Z",
+      "geo": "RU",
+      "url": "https://publication.pravo.gov.ru/document/0001202612300061",
+      "title": "ФАС утвердила предельные аэропортовые сборы в Оренбурге и Орске",
+      "what_changed": "Приказ ФАС от 02.12.2026 № 1026/26 утверждает предельные максимальные аэропортовые сборы и тарифы за обслуживание воздушных судов в аэропортах Оренбург и Орск (АО «Аэропорт Оренбург») на долгосрочный период. Конкретные ставки и срок действия в опубликованном тексте не приведены.",
+      "source_quote": "Об утверждении предельных максимальных аэропортовых сборов и тарифов за обслуживание воздушных судов юридических лиц, индивидуальных предпринимателей и физических лиц, осуществляющих коммерческие воздушные перевозки",
+      "placements": [
+        {
+          "topic": "travel",
+          "subtopic": "Авиа и Страховки",
+          "severity": "yellow",
+          "who_affected": "Авиакомпании и операторы, выполняющие рейсы в аэропорты Оренбург и Орск, и их пассажиры",
+          "what_to_do": "Открыть текст приказа № 1026/26 на pravo.gov.ru и проверить утверждённые сборы и срок их действия",
+          "safe_marker": "ФАС: предельные аэропортовые сборы в Оренбурге и Орске"
+        }
+      ],
+      "shown_at": "2026-12-31T05:08:44Z"
+    },
+    {
+      "id": "pravo_federal_authorities-b3da50dc4f7874c2",
+      "event_id": "ru-ecommerce-operators-registry-procedure",
+      "source_id": "pravo_federal_authorities",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "new",
+      "stage": "adopted",
+      "relevance": "systemic",
+      "horizon": null,
+      "confidence": null,
+      "detected_at": "2026-12-31T05:05:17Z",
+      "first_seen": "2026-12-31T05:05:17Z",
+      "source_updated_at": "2026-12-30T12:00:00Z",
+      "source_published_at": "2026-12-30T12:00:00Z",
+      "geo": "RU",
+      "url": "https://publication.pravo.gov.ru/document/0001202612300076",
+      "title": "ФТС утвердила порядок ведения реестра операторов электронной торговли",
+      "what_changed": "Приказ ФТС от 14.12.2026 № 1183 утверждает порядок действий таможенных органов по включению юридических лиц в реестр операторов электронной торговли, исключению из него, внесению изменений и форму реестра. Дата вступления в силу в опубликованном тексте не указана.",
+      "source_quote": "Об утверждении Порядка осуществления таможенными органами Российской Федерации действий по включению юридических лиц в реестр операторов электронной торговли, исключению их из реестра операторов электронной торговли",
+      "placements": [
+        {
+          "topic": "work",
+          "subtopic": "Площадки и Маркетплейсы",
+          "severity": "yellow",
+          "who_affected": "Юридические лица — операторы электронной торговли и маркетплейсы, работающие с трансграничными посылками",
+          "what_to_do": "Открыть текст приказа № 1183 на pravo.gov.ru и проверить порядок включения в реестр и дату вступления в силу",
+          "safe_marker": "ФТС: порядок реестра операторов электронной торговли"
+        }
+      ],
+      "shown_at": "2026-12-31T05:08:44Z"
+    },
+    {
+      "id": "minpros_ru-2c983d9c594df762",
+      "event_id": "ru-minpros-ege-minimum-scores-2027-28",
+      "source_id": "minpros_ru",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "new",
+      "stage": "adopted",
+      "relevance": "personal",
+      "horizon": "months_1_12",
+      "confidence": null,
+      "detected_at": "2026-12-31T05:05:17Z",
+      "first_seen": "2026-12-31T05:05:17Z",
+      "source_updated_at": "2026-12-30T10:02:07Z",
+      "source_published_at": "2026-12-30T10:02:07Z",
+      "geo": "RU",
+      "url": "https://t.me/minprosrf/21366",
+      "title": "Утверждены минимальные баллы ЕГЭ для вузов Минпросвещения на 2027/28",
+      "what_changed": "Приказ Минпросвещения России о минимальных баллах ЕГЭ для подведомственных вузов на 2027/28 учебный год зарегистрирован Минюстом и опубликован. По сравнению с прошлым годом изменений не предусмотрено.",
+      "source_quote": "Утверждены минимальные баллы ЕГЭ для подведомственных Минпросвещения России вузов на 2027/28 учебный год",
+      "placements": [
+        {
+          "topic": "education",
+          "subtopic": "Вузы и приём",
+          "severity": "yellow",
+          "who_affected": "Абитуриенты вузов, подведомственных Минпросвещения России, и их родители",
+          "what_to_do": "Откройте приказ на Официальном интернет-портале правовой информации и сверьте минимальные баллы по нужным предметам для выбранного вуза.",
+          "safe_marker": "Утверждены минимальные баллы ЕГЭ на 2027/28"
+        }
+      ],
+      "shown_at": "2026-12-31T05:08:44Z"
+    },
+    {
+      "id": "serbia_prosveta-26e3cce3f5c6b229",
+      "event_id": "rs-scholarship-preliminary-ranking-appeals-2027",
+      "source_id": "serbia_prosveta",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "new",
+      "stage": "in_force",
+      "relevance": "personal",
+      "horizon": "weeks_1_4",
+      "confidence": null,
+      "detected_at": "2026-12-31T05:05:17Z",
+      "first_seen": "2026-12-31T05:05:17Z",
+      "source_updated_at": "2026-12-30T09:38:41Z",
+      "source_published_at": "2026-12-30T09:38:41Z",
+      "geo": "RS",
+      "url": "https://prosveta.gov.rs/vesti/preliminarna-rang-lista-kandidata-za-stipendije-studentima-koji-se-obrazuju-za-nedostajuca-zanimanja-2/",
+      "title": "Сербия опубликовала предварительный рейтинг стипендий для дефицитных профессий",
+      "what_changed": "Министерство просвещения Сербии опубликовало предварительную рейтинговую таблицу кандидатов на стипендии для студентов, обучающихся по дефицитным профессиям, на 2026/2027 учебный год. Жалобы на таблицу принимаются до 14 января 2027 года.",
+      "source_quote": "Сви кандидати који су учесници конкурса могу уложити приговор на прелиминарну ранг-листу у року до 14. јануара 2027. године.",
+      "placements": [
+        {
+          "topic": "education",
+          "subtopic": "Студенческая мобильность и стипендии",
+          "severity": "yellow",
+          "who_affected": "Студенты вузов Сербии, участвующие в конкурсе на стипендии для дефицитных профессий на 2026/2027 учебный год",
+          "what_to_do": "Проверьте себя в предварительной рейтинговой таблице и при несогласии направьте жалобу в Министерство просвещения до 14 января 2027 года",
+          "safe_marker": "Сербия: жалобы на рейтинг стипендий до 14.01.2027"
+        }
+      ],
+      "shown_at": "2026-12-31T05:08:44Z"
+    },
+    {
+      "id": "mos_transport_ru-921545f0fd47dbb2",
+      "event_id": "moscow-holiday-transport-free-parking",
+      "source_id": "mos_transport_ru",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "update",
+      "stage": "in_force",
+      "relevance": "personal",
+      "horizon": "hours_days",
+      "confidence": null,
+      "detected_at": "2026-12-31T05:05:17Z",
+      "first_seen": "2026-12-30T05:06:17Z",
+      "source_updated_at": "2026-12-30T08:01:01Z",
+      "source_published_at": "2026-12-30T08:01:01Z",
+      "geo": "RU",
+      "url": "https://t.me/DtRoad/67040",
+      "title": "Москва: парковка бесплатна с 31 декабря по 9 января",
+      "what_changed": "С 31 декабря по 9 января парковка на всех улицах Москвы бесплатна. 10 января бесплатно можно оставить авто везде, кроме улиц с тарифами 400, 500 и 650 руб/ч, зон с динамическим тарифом и территории «Москва-Сити»; парковки со шлагбаумом и «Сколково» работают по обычным тарифам все дни.",
+      "source_quote": "С 31 декабря по 9 января парковка на всех улицах Москвы будет бесплатной.",
+      "placements": [
+        {
+          "topic": "auto",
+          "subtopic": "Дороги, штрафы, топливо и зарядки",
+          "severity": "yellow",
+          "who_affected": "Автомобилисты Москвы и гости столицы, паркующиеся на городских улицах",
+          "what_to_do": "С 31 декабря по 9 января не оплачивайте уличную парковку; 10 января проверьте тариф на конкретной улице, а на парковках со шлагбаумом и в «Сколково» оплачивайте по обычному тарифу",
+          "safe_marker": "Москва: бесплатная уличная парковка 31 декабря — 9 января"
+        }
+      ],
+      "shown_at": "2026-12-31T05:08:44Z"
+    },
+    {
+      "id": "svo_online-9ba3a4d2e958ecd4",
+      "event_id": "ru-kaliningrad-khrabrovo-airport-restrictions-dec-2026",
+      "source_id": "svo_online",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "removal",
+      "stage": "in_force",
+      "relevance": "personal",
+      "horizon": "hours_days",
+      "confidence": null,
+      "detected_at": "2026-12-31T05:05:17Z",
+      "first_seen": "2026-12-30T05:06:17Z",
+      "source_updated_at": "2026-12-30T07:40:01Z",
+      "source_published_at": "2026-12-30T07:40:01Z",
+      "geo": "RU",
+      "url": "https://t.me/svo_online/7735",
+      "title": "Шереметьево работает штатно, ограничения в Храброво сняты",
+      "what_changed": "Ограничения в деятельности аэропорта Калининград (Храброво) сняты. Рейсы на вылет из Шереметьево и на прилёт из Храброво выполняются по расписанию.",
+      "source_quote": "Ограничения в деятельности аэропорта Калининград (Храброво) сняты. Рейсы на вылет из Шереметьево и на прилёт из Храброво выполняются по расписанию.",
+      "placements": [
+        {
+          "topic": "travel",
+          "subtopic": "Авиа и Страховки",
+          "severity": "yellow",
+          "who_affected": "Пассажиры рейсов Шереметьево и Калининграда (Храброво), а также встречающие и провожающие",
+          "what_to_do": "Проверьте статус своего рейса в расписании аэропорта или у авиакомпании перед выездом в аэропорт",
+          "safe_marker": "Ограничения в Храброво сняты, рейсы по расписанию"
+        }
+      ],
+      "shown_at": "2026-12-31T05:08:44Z"
+    }
+  ],
+  "recent": [
     {
       "id": "polymarket_economy-daaf160967e024b5",
       "event_id": "polymarket-fed-decision-in-june-2027",
@@ -191,39 +735,6 @@ window.RADAR_V1_DATA = {
           "who_affected": "Частные продавцы автомобилей с пробегом на Авито и продавцы, работающие с автокредитованием",
           "what_to_do": "Проверьте в объявлении и в разделе «Авито Финанс», какие банки доступны для целевого автокредита, и уточните условия заявки у банка",
           "safe_marker": "Авито: Альфа-Банк подключится к автокредитам у частных продавцов"
-        }
-      ],
-      "shown_at": "2026-12-30T05:10:02Z"
-    },
-    {
-      "id": "svo_online-423ddc40a2c4d683",
-      "event_id": "ru-kaliningrad-khrabrovo-airport-restrictions-dec-2026",
-      "source_id": "svo_online",
-      "keep": true,
-      "drop_reason": null,
-      "signal_type": "verified",
-      "change_type": "operational",
-      "stage": "in_force",
-      "relevance": "personal",
-      "horizon": "hours_days",
-      "confidence": null,
-      "detected_at": "2026-12-30T05:06:17Z",
-      "first_seen": "2026-12-30T05:06:17Z",
-      "source_updated_at": "2026-12-29T17:10:01Z",
-      "source_published_at": "2026-12-29T17:10:01Z",
-      "geo": "RU",
-      "url": "https://t.me/svo_online/7734",
-      "title": "Калининград: из-за ограничений в Храброво изменено расписание рейсов",
-      "what_changed": "Из-за ограничений в деятельности аэропорта Калининград (Храброво) скорректировано расписание рейсов на вылет из Шереметьево и на прилёт из Храброво; пассажиров обслуживают по регламентам ФАП.",
-      "source_quote": "В связи с ограничениями в деятельности аэропорта Калининград (Храброво) скорректировано расписание рейсов на вылет из Шереметьево и на прилёт из Храброво.",
-      "placements": [
-        {
-          "topic": "travel",
-          "subtopic": "Авиа и Страховки",
-          "severity": "yellow",
-          "who_affected": "Пассажиры рейсов между Шереметьево и Калининградом (Храброво)",
-          "what_to_do": "Проверить статус рейса в онлайн-табло, приложении или колл-центре авиакомпании перед выездом в аэропорт",
-          "safe_marker": "Храброво: ограничения, расписание рейсов Шереметьево скорректировано"
         }
       ],
       "shown_at": "2026-12-30T05:10:02Z"
@@ -460,39 +971,6 @@ window.RADAR_V1_DATA = {
       "shown_at": "2026-12-30T05:10:02Z"
     },
     {
-      "id": "pravo_federal_authorities-60bf7fce26154363",
-      "event_id": "ru-electricity-tariffs-2027",
-      "source_id": "pravo_federal_authorities",
-      "keep": true,
-      "drop_reason": null,
-      "signal_type": "verified",
-      "change_type": "new",
-      "stage": "adopted",
-      "relevance": "both",
-      "horizon": "months_1_12",
-      "confidence": null,
-      "detected_at": "2026-12-30T05:06:17Z",
-      "first_seen": "2026-12-30T05:06:17Z",
-      "source_updated_at": "2026-12-29T12:00:00Z",
-      "source_published_at": "2026-12-29T12:00:00Z",
-      "geo": "RU",
-      "url": "https://publication.pravo.gov.ru/document/0001202612290020",
-      "title": "ФАС утвердила предельные тарифы на электроэнергию для населения на 2027 год",
-      "what_changed": "Приказ ФАС от 12.10.2026 № 783/26 устанавливает предельные минимальные и максимальные уровни тарифов на электрическую энергию (мощность) для населения и приравненных категорий потребителей по субъектам РФ на 2027 год. Документ опубликован 29.12.2026; конкретные суммы и дата вступления в силу указаны в тексте приказа.",
-      "source_quote": "Приказ Федеральной антимонопольной службы от 12.10.2026 № 783/26 \"О предельных минимальных и максимальных уровнях тарифов на электрическую энергию (мощность), поставляемую населению и приравненным к нему категориям потребителей, по субъектам",
-      "placements": [
-        {
-          "topic": "money",
-          "subtopic": "Банки, Вклады и Кредиты",
-          "severity": "yellow",
-          "who_affected": "Жители регионов РФ, оплачивающие электроэнергию по тарифам для населения, и приравненные к ним категории потребителей",
-          "what_to_do": "Открыть текст приказа ФАС № 783/26 на pravo.gov.ru, найти свой регион и проверить предельные уровни тарифа и дату начала действия",
-          "safe_marker": "ФАС: предельные тарифы на электроэнергию для населения на 2027 год"
-        }
-      ],
-      "shown_at": "2026-12-30T05:10:02Z"
-    },
-    {
       "id": "eurlex-2f0da473e637febf",
       "event_id": "eu-critical-medicines-supply-regulation",
       "source_id": "eurlex",
@@ -592,39 +1070,6 @@ window.RADAR_V1_DATA = {
       "shown_at": "2026-12-30T05:10:02Z"
     },
     {
-      "id": "mos_transport_ru-1cd76fb95cb2ab7c",
-      "event_id": "moscow-holiday-transport-free-parking",
-      "source_id": "mos_transport_ru",
-      "keep": true,
-      "drop_reason": null,
-      "signal_type": "verified",
-      "change_type": "operational",
-      "stage": "in_force",
-      "relevance": "personal",
-      "horizon": "weeks_1_4",
-      "confidence": null,
-      "detected_at": "2026-12-30T05:06:17Z",
-      "first_seen": "2026-12-30T05:06:17Z",
-      "source_updated_at": "2026-12-29T09:31:01Z",
-      "source_published_at": "2026-12-29T09:31:01Z",
-      "geo": "RU",
-      "url": "https://t.me/DtRoad/66988",
-      "title": "Москва: бесплатный транспорт в новогоднюю ночь и парковки до 9 января",
-      "what_changed": "С 20:00 31 декабря до 06:00 1 января проезд в метро, на МЦК и наземном транспорте Москвы бесплатный, метро и МЦК работают без перерыва. Уличные парковки бесплатны с 31 декабря 2026 по 9 января 2027 года, 10 января — по тарифам воскресенья.",
-      "source_quote": "с 20:00 31 декабря до 06:00 1 января проехать в метро, на МЦК и наземном транспорте можно будет бесплатно. На МЦД сохранятся действующие тарифы.",
-      "placements": [
-        {
-          "topic": "auto",
-          "subtopic": "Дороги, штрафы, топливо и зарядки",
-          "severity": "yellow",
-          "who_affected": "Водители и пассажиры в Москве, пользующиеся уличными парковками и городским транспортом в праздники",
-          "what_to_do": "Проверить, не относится ли парковка к шлагбаумным или «Сколково»: они платные; с 10 января вернуться к тарифам воскресенья.",
-          "safe_marker": "Москва: уличные парковки бесплатны 31.12.2026–09.01.2027"
-        }
-      ],
-      "shown_at": "2026-12-30T05:10:02Z"
-    },
-    {
       "id": "cbr_ru-e85ec6cb1b20397d",
       "event_id": "cbr-ruonia-holiday-publication-schedule",
       "source_id": "cbr_ru",
@@ -690,49 +1135,6 @@ window.RADAR_V1_DATA = {
       ],
       "shown_at": "2026-12-30T05:10:02Z"
     },
-    {
-      "id": "fts_ru-8f7715fb8e6c2bdf",
-      "event_id": "ru-ecommerce-customs-payments-2027",
-      "source_id": "fts_ru",
-      "keep": true,
-      "drop_reason": null,
-      "signal_type": "verified",
-      "change_type": "new",
-      "stage": "adopted",
-      "relevance": "both",
-      "horizon": "weeks_1_4",
-      "confidence": null,
-      "detected_at": "2026-12-30T05:06:17Z",
-      "first_seen": "2026-12-30T05:06:17Z",
-      "source_updated_at": "2026-12-29T06:04:17Z",
-      "source_published_at": "2026-12-29T06:04:17Z",
-      "geo": "RU",
-      "url": "https://t.me/customs_rf/13113",
-      "title": "С 1 января 2027 года меняются таможенные платежи для посылок с маркетплейсов",
-      "what_changed": "С 1 января 2027 года вводится понятие «товары электронной торговли» и новые правила уплаты платежей при заказе товаров из третьих стран. При прямой поставке сохраняется порог беспошлинного ввоза 200 евро, свыше него — пошлина 5% от стоимости, но не менее 1 евро за 1 кг, и НДС 22%; при поставке через бондовый склад льгота до 200 евро не применяется.",
-      "source_quote": "С 1 января 2027 года вступают в силу изменения в порядке таможенного оформления товаров, которые физические лица заказывают на маркетплейсах из третьих стран.",
-      "placements": [
-        {
-          "topic": "money",
-          "subtopic": "Переводы и Платежки",
-          "severity": "yellow",
-          "who_affected": "Покупатели товаров из третьих стран на маркетплейсах и операторы электронной торговли",
-          "what_to_do": "Проверить схему ввоза и стоимость посылки: при прямой поставке свыше 200 евро появятся пошлина 5% и НДС 22%, а при бондовом складе льгота до 200 евро не действует.",
-          "safe_marker": "С 01.01.2027 — новые таможенные платежи для товаров электронной торговли"
-        },
-        {
-          "topic": "work",
-          "subtopic": "Площадки и Маркетплейсы",
-          "severity": "yellow",
-          "who_affected": "Продавцы и операторы маркетплейсов, работающие с заказами из третьих стран",
-          "what_to_do": "Сверить схемы поставки и уплаты пошлины и НДС с новыми правилами ФТС, действующими с 1 января 2027 года.",
-          "safe_marker": "С 01.01.2027 — новые правила таможенных платежей для маркетплейсов"
-        }
-      ],
-      "shown_at": "2026-12-30T05:10:02Z"
-    }
-  ],
-  "recent": [
     {
       "id": "polymarket_economy-a4f50d9425552c63",
       "event_id": "polymarket-fed-decision-january-2027",
