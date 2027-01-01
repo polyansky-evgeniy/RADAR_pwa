@@ -1,14 +1,14 @@
 window.RADAR_V1_DATA = {
   "schema": "v1.1",
-  "generated_at": "2026-12-31T05:08:44Z",
-  "processed": 58,
-  "kept": 17,
-  "dropped": 25,
-  "kept_messages": 33,
-  "deduped": 12,
-  "unchanged": 4,
-  "held_urgent": 0,
-  "unchanged_forecasts": 4,
+  "generated_at": "2027-01-01T05:12:58Z",
+  "processed": 50,
+  "kept": 29,
+  "dropped": 19,
+  "kept_messages": 31,
+  "deduped": 5,
+  "unchanged": 0,
+  "held_urgent": 3,
+  "unchanged_forecasts": 0,
   "topics": {
     "work": [
       "Фриланс, Самозанятые и ИП",
@@ -44,7 +44,8 @@ window.RADAR_V1_DATA = {
     "travel": [
       "Визы и Границы",
       "Налоговое резидентство",
-      "Авиа и Страховки"
+      "Авиа и Страховки",
+      "Отдых"
     ],
     "auto": [
       "Права и регистрация",
@@ -64,9 +65,9 @@ window.RADAR_V1_DATA = {
   },
   "events": [
     {
-      "id": "polymarket_politics-a4fb4b97753657a2",
-      "event_id": "polymarket-us-iran-effective-ceasefire-continues-throughptptpt-20261130",
-      "source_id": "polymarket_politics",
+      "id": "polymarket_geopolitics-bec264d8a0fd369f",
+      "event_id": "polymarket-israel-x-iran-ceasefire-continues-throughptptpt-20261126",
+      "source_id": "polymarket_geopolitics",
       "keep": true,
       "drop_reason": null,
       "signal_type": "forecast",
@@ -75,29 +76,244 @@ window.RADAR_V1_DATA = {
       "relevance": "systemic",
       "horizon": "weeks_1_4",
       "confidence": "medium",
-      "detected_at": "2026-12-31T05:05:17Z",
-      "first_seen": "2026-12-31T05:05:17Z",
-      "source_updated_at": "2026-12-31T05:05:24Z",
-      "source_published_at": "2026-12-31T05:05:24Z",
+      "detected_at": "2027-01-01T05:09:12Z",
+      "first_seen": "2027-01-01T05:09:12Z",
+      "source_updated_at": "2027-01-01T05:09:24Z",
+      "source_published_at": "2027-01-01T05:09:24Z",
       "geo": "GLOBAL",
-      "url": "https://polymarket.com/event/us-iran-effective-ceasefire-continues-throughptptpt-20261130",
-      "title": "Polymarket: вероятность сохранения перемирия США и Ирана до 8 января — 39%",
-      "what_changed": "Прогнозный рынок Polymarket оценивает вероятность сохранения эффективного перемирия США и Ирана до 31 декабря 2026 года в 7,3%, до 8 января 2027 года — в 39%, до 15 января — в 6%. Это рыночная вероятность, а не факт и не инвестиционная рекомендация.",
-      "source_quote": "US x Iran effective ceasefire continues through January 8, 2027?: No 61.0%, Yes 39.0% (до 2027-01-09T04:59:00Z)",
+      "url": "https://polymarket.com/event/israel-x-iran-ceasefire-continues-throughptptpt-20261126",
+      "title": "Polymarket: перемирие Израиля и Ирана до 4 января — 78,5%",
+      "what_changed": "Прогнозный рынок Polymarket оценивает вероятность сохранения перемирия Израиля и Ирана без военного удара: до 1 января 2027 года — 92,5%, до 4 января — 78,5%, до 31 января — 51,0%.",
+      "source_quote": "Israel x Iran ceasefire continues through January 4, 2027?: Yes 78.5%, No 21.5% (до 2027-01-05T04:59:00Z)",
       "placements": [
         {
           "topic": "pulse",
           "subtopic": "Пульс дня • 🌍 Мир и регион",
           "severity": "yellow",
-          "who_affected": "Путешественники и компании, планирующие поездки и логистику через регион Ближнего Востока",
-          "what_to_do": "Сверить оценку с официальными сообщениями США и Ирана и учитывать рыночную вероятность как ориентир, а не как подтверждённый факт",
-          "safe_marker": "Polymarket: перемирие США–Иран до 08.01.2027 — 39%"
+          "who_affected": "Люди, следящие за геополитическими рисками на Ближнем Востоке",
+          "what_to_do": "Сверить оценку с условиями резолва рынка на Polymarket и официальными сообщениями сторон; это вероятность, а не факт.",
+          "safe_marker": "Polymarket: перемирие Израиль–Иран до 4 января — 78,5%"
         }
       ],
-      "shown_at": "2026-12-31T05:08:44Z"
+      "shown_at": "2027-01-01T05:12:58Z",
+      "editorial": {
+        "tier": "short",
+        "failed": []
+      }
     },
     {
-      "id": "polymarket_politics-bf2ef612d843279a",
+      "id": "polymarket_economy-92699d3fccf4903b",
+      "event_id": "polymarket-fed-decision-january-2027",
+      "source_id": "polymarket_economy",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "forecast",
+      "change_type": "update",
+      "stage": null,
+      "relevance": "systemic",
+      "horizon": "weeks_1_4",
+      "confidence": "medium",
+      "detected_at": "2027-01-01T05:09:12Z",
+      "first_seen": "2026-12-24T06:56:03Z",
+      "source_updated_at": "2027-01-01T05:09:24Z",
+      "source_published_at": "2027-01-01T05:09:24Z",
+      "geo": "GLOBAL",
+      "url": "https://polymarket.com/event/fed-decision-in-january-20260729233815502",
+      "title": "Polymarket: ФРС повысит ставку на 25 б.п. в январе — 90,5%",
+      "what_changed": "Прогнозный рынок Polymarket перед заседанием FOMC 26–27 января 2027 года оценивает повышение ставки на 25 б.п. в 90,5%, сохранение ставки — в 8,0%, снижение на 25 б.п. — в 0,2%.",
+      "source_quote": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?: Yes 90.5%, No 9.5% (до 2027-01-28T04:59:00Z)",
+      "placements": [
+        {
+          "topic": "pulse",
+          "subtopic": "Пульс дня • 🌍 Мировая экономика",
+          "severity": "yellow",
+          "who_affected": "Люди, следящие за ставкой ФРС и мировыми финансовыми рынками",
+          "what_to_do": "Сверить оценку с календарём FOMC и официальным заявлением ФРС после заседания 26–27 января; это вероятность, а не решение.",
+          "safe_marker": "Polymarket: ФРС +25 б.п. в январе — 90,5%"
+        }
+      ],
+      "shown_at": "2027-01-01T05:12:58Z",
+      "change": {
+        "kind": "probability",
+        "before": 87.5,
+        "after": 90.5,
+        "before_at": "2026-12-31T05:05:17Z"
+      },
+      "editorial": {
+        "tier": "short",
+        "failed": []
+      }
+    },
+    {
+      "id": "polymarket_economy-718fe39228ba72a3",
+      "event_id": "polymarket-fed-decision-march-2027",
+      "source_id": "polymarket_economy",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "forecast",
+      "change_type": "update",
+      "stage": null,
+      "relevance": "systemic",
+      "horizon": "months_1_12",
+      "confidence": "medium",
+      "detected_at": "2027-01-01T05:09:12Z",
+      "first_seen": "2026-12-24T06:56:03Z",
+      "source_updated_at": "2027-01-01T05:09:24Z",
+      "source_published_at": "2027-01-01T05:09:24Z",
+      "geo": "GLOBAL",
+      "url": "https://polymarket.com/event/fed-decision-in-march-2027",
+      "title": "Polymarket: ФРС повысит ставку на 25 б.п. в марте — 73%",
+      "what_changed": "Прогнозный рынок Polymarket перед заседанием FOMC 16–17 марта 2027 года оценивает повышение ставки на 25 б.п. в 73,0%, сохранение ставки — в 24,0%, снижение на 25 б.п. — в 2,5%.",
+      "source_quote": "Will the Fed increase interest rates by 25 bps after the March 2027 meeting?: Yes 73.0%, No 27.0% (до 2027-03-18T03:59:00Z)",
+      "placements": [
+        {
+          "topic": "pulse",
+          "subtopic": "Пульс дня • 🌍 Мировая экономика",
+          "severity": "yellow",
+          "who_affected": "Люди, следящие за ставкой ФРС и мировыми финансовыми рынками",
+          "what_to_do": "Сверить оценку с календарём FOMC и официальным заявлением ФРС после заседания 16–17 марта; это вероятность, а не решение.",
+          "safe_marker": "Polymarket: ФРС +25 б.п. в марте — 73%"
+        }
+      ],
+      "shown_at": "2027-01-01T05:12:58Z",
+      "change": {
+        "kind": "probability",
+        "before": 62.5,
+        "after": 73.0,
+        "before_at": "2026-12-30T05:06:17Z"
+      },
+      "editorial": {
+        "tier": "short",
+        "failed": []
+      }
+    },
+    {
+      "id": "polymarket_economy-416ec7325d9147db",
+      "event_id": "polymarket-fed-decision-in-june-2027",
+      "source_id": "polymarket_economy",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "forecast",
+      "change_type": "update",
+      "stage": null,
+      "relevance": "systemic",
+      "horizon": "months_1_12",
+      "confidence": "medium",
+      "detected_at": "2027-01-01T05:09:12Z",
+      "first_seen": "2026-12-30T05:06:17Z",
+      "source_updated_at": "2027-01-01T05:09:24Z",
+      "source_published_at": "2027-01-01T05:09:24Z",
+      "geo": "GLOBAL",
+      "url": "https://polymarket.com/event/fed-decision-in-june-2027",
+      "title": "Polymarket: ФРС повысит ставку на 25 б.п. в июне — 45,5%",
+      "what_changed": "Прогнозный рынок Polymarket перед заседанием FOMC 9 июня 2027 года оценивает повышение ставки на 25 б.п. в 45,5%, сохранение ставки — в 44,5%, снижение на 25 б.п. — в 5,0%.",
+      "source_quote": "Will the Fed increase interest rates by 25 bps after the June 2027 meeting?: No 54.5%, Yes 45.5% (до 2027-06-09T23:59:00Z)",
+      "placements": [
+        {
+          "topic": "pulse",
+          "subtopic": "Пульс дня • 🌍 Мировая экономика",
+          "severity": "yellow",
+          "who_affected": "Люди, следящие за ставкой ФРС и мировыми финансовыми рынками",
+          "what_to_do": "Сверить оценку с календарём FOMC и официальным заявлением ФРС после заседания 9 июня; это вероятность, а не решение.",
+          "safe_marker": "Polymarket: ФРС +25 б.п. в июне — 45,5%"
+        }
+      ],
+      "shown_at": "2027-01-01T05:12:58Z",
+      "change": {
+        "kind": "probability",
+        "before": 26.5,
+        "after": 45.5,
+        "before_at": "2026-12-30T05:10:02Z"
+      },
+      "editorial": {
+        "tier": "short",
+        "failed": []
+      }
+    },
+    {
+      "id": "polymarket_politics-78a0b838f1c6f6c2",
+      "event_id": "polymarket-us-iran-effective-ceasefire-continues-throughptptpt-20261130",
+      "source_id": "polymarket_politics",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "forecast",
+      "change_type": "update",
+      "stage": null,
+      "relevance": "systemic",
+      "horizon": "hours_days",
+      "confidence": "medium",
+      "detected_at": "2027-01-01T05:09:12Z",
+      "first_seen": "2026-12-31T05:05:17Z",
+      "source_updated_at": "2027-01-01T05:09:23Z",
+      "source_published_at": "2027-01-01T05:09:23Z",
+      "geo": "GLOBAL",
+      "url": "https://polymarket.com/event/us-iran-effective-ceasefire-continues-throughptptpt-20261130",
+      "title": "Polymarket: рынок «перемирие США и Ирана до 31 декабря 2026» закрылся на 100% «Нет»",
+      "what_changed": "Прогнозный рынок Polymarket по сохранению эффективного перемирия между США и Ираном до 31 декабря 2026 года показывает вероятность «Нет» 100,0% и «Да» 0,1% по состоянию на 04:59 UTC 1 января 2027 года. Рынок разрешается «Нет», если США нанесут по Ирану квалифицирующий военный удар — авиаудар или удар ракетами «земля-земля».",
+      "source_quote": "US x Iran effective ceasefire continues through December 31, 2026?: No 100.0%, Yes 0.1% (до 2027-01-01T04:59:00Z)",
+      "placements": [
+        {
+          "topic": "pulse",
+          "subtopic": "Пульс дня • 🌍 Мир и регион",
+          "severity": "yellow",
+          "who_affected": "Люди, планирующие поездки и деловые операции в регионе Ближнего Востока, и наблюдатели за геополитикой",
+          "what_to_do": "Проверить правила разрешения рынка на Polymarket и сверить с официальными сообщениями США и Ирана",
+          "safe_marker": "Polymarket: перемирие США и Ирана до 31.12.2026 — «Нет» 100%",
+          "what_it_means": "Рынок оценивает сохранение перемирия как практически исключённое; это вероятность рынка, а не факт."
+        }
+      ],
+      "shown_at": "2027-01-01T05:12:58Z",
+      "change": {
+        "kind": "probability",
+        "before": 92.7,
+        "after": 99.9,
+        "before_at": "2026-12-31T05:08:44Z"
+      },
+      "editorial": {
+        "tier": "short",
+        "failed": []
+      }
+    },
+    {
+      "id": "polymarket_politics-a9feefbd001fe919",
+      "event_id": "polymarket-putin-out-before-2027",
+      "source_id": "polymarket_politics",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "forecast",
+      "change_type": "update",
+      "stage": null,
+      "relevance": "systemic",
+      "horizon": "months_1_12",
+      "confidence": "medium",
+      "detected_at": "2027-01-01T05:09:12Z",
+      "first_seen": "2026-12-27T04:58:26Z",
+      "source_updated_at": "2027-01-01T05:09:23Z",
+      "source_published_at": "2027-01-01T05:09:23Z",
+      "geo": "GLOBAL",
+      "url": "https://polymarket.com/event/putin-out-before-2027",
+      "title": "Polymarket: вероятность ухода Путина с поста президента РФ до конца 2027 года — 6,5%",
+      "what_changed": "Прогнозный рынок Polymarket «Putin out as President of Russia» показывает на 04:59 UTC 1 января 2027 года вероятность «Да» 0,1% до 31 декабря 2026 года, 3,2% до 31 марта 2027 года и 6,5% до 30 июня 2027 года. Рынок разрешается «Да», если Путин перестанет быть президентом РФ на любой срок в указанный период.",
+      "source_quote": "Putin out as President of Russia by June 30, 2027?: No 93.5%, Yes 6.5% (до 2027-07-01T03:59:00Z)",
+      "placements": [
+        {
+          "topic": "pulse",
+          "subtopic": "Пульс дня • 🌍 Мир и регион",
+          "severity": "yellow",
+          "who_affected": "Наблюдатели за политикой России, инвесторы и экспаты, оценивающие страновой риск",
+          "what_to_do": "Проверить правила разрешения рынка на Polymarket и сверить с официальными сообщениями Кремля",
+          "safe_marker": "Polymarket: уход Путина до 30.06.2027 — «Да» 6,5%",
+          "what_it_means": "Рынок оценивает вероятность смены президента РФ до середины 2027 года как низкую; это вероятность рынка, а не факт."
+        }
+      ],
+      "shown_at": "2027-01-01T05:12:58Z",
+      "editorial": {
+        "tier": "short",
+        "failed": []
+      }
+    },
+    {
+      "id": "polymarket_politics-aaba3acb5524dd80",
       "event_id": "polymarket-us-cuba-effective-ceasefire-continues-through",
       "source_id": "polymarket_politics",
       "keep": true,
@@ -108,36 +324,80 @@ window.RADAR_V1_DATA = {
       "relevance": "systemic",
       "horizon": "weeks_1_4",
       "confidence": "medium",
-      "detected_at": "2026-12-31T05:05:17Z",
+      "detected_at": "2027-01-01T05:09:12Z",
       "first_seen": "2026-12-30T05:06:17Z",
-      "source_updated_at": "2026-12-31T05:05:24Z",
-      "source_published_at": "2026-12-31T05:05:24Z",
+      "source_updated_at": "2027-01-01T05:09:23Z",
+      "source_published_at": "2027-01-01T05:09:23Z",
       "geo": "GLOBAL",
       "url": "https://polymarket.com/event/us-cuba-effective-ceasefire-continues-through",
-      "title": "Polymarket: вероятность перемирия США и Кубы до 15 января — 57,5%",
-      "what_changed": "Прогнозный рынок Polymarket оценивает вероятность сохранения эффективного перемирия США и Кубы до 31 декабря 2026 года в 76%, до 15 января 2027 года — в 57,5%, до 31 января — в 48%. Это рыночная вероятность, а не факт и не инвестиционная рекомендация.",
-      "source_quote": "US x Cuba effective ceasefire continues through January 15, 2027?: Yes 57.5%, No 42.5% (до 2027-01-16T04:59:00Z)",
+      "title": "Polymarket: перемирие США и Кубы до 15 января — 68%",
+      "what_changed": "Прогнозный рынок Polymarket оценивает вероятность сохранения перемирия США и Кубы без военного удара: до 5 января 2027 года — 78,5%, до 15 января — 68,0%, до 28 февраля — 51,5%.",
+      "source_quote": "US x Cuba effective ceasefire continues through January 15, 2027?: Yes 68.0%, No 32.0% (до 2027-01-16T04:59:00Z)",
       "placements": [
         {
           "topic": "pulse",
           "subtopic": "Пульс дня • 🌍 Мир и регион",
           "severity": "yellow",
-          "who_affected": "Путешественники и компании, планирующие поездки и логистику, связанные с Кубой и регионом Карибского бассейна",
-          "what_to_do": "Сверить оценку с официальными сообщениями США и Кубы и учитывать рыночную вероятность как ориентир, а не как подтверждённый факт",
-          "safe_marker": "Polymarket: перемирие США–Куба до 15.01.2027 — 57,5%"
+          "who_affected": "Люди, следящие за геополитическими рисками и ситуацией вокруг Кубы",
+          "what_to_do": "Сверить оценку с условиями резолва рынка на Polymarket и официальными сообщениями сторон; это вероятность, а не факт.",
+          "safe_marker": "Polymarket: перемирие США–Куба до 15 января — 68%"
         }
       ],
-      "shown_at": "2026-12-31T05:08:44Z",
+      "shown_at": "2027-01-01T05:12:58Z",
       "change": {
         "kind": "probability",
-        "before": 66.5,
-        "after": 57.5,
-        "before_at": "2026-12-30T05:10:02Z"
+        "before": 57.5,
+        "after": 68.0,
+        "before_at": "2026-12-31T05:08:44Z"
+      },
+      "editorial": {
+        "tier": "short",
+        "failed": []
       }
     },
     {
-      "id": "whitehouse_factsheets-524e32d657477c28",
-      "event_id": "us-copper-refined-tariffs-2027",
+      "id": "whitehouse_factsheets-ded5efbd08f05b75",
+      "event_id": "us-canada-auto-tariff-increase-2027",
+      "source_id": "whitehouse_factsheets",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "new",
+      "stage": "adopted",
+      "relevance": "systemic",
+      "horizon": "weeks_1_4",
+      "confidence": null,
+      "detected_at": "2027-01-01T05:09:12Z",
+      "first_seen": "2027-01-01T05:09:12Z",
+      "source_updated_at": "2026-12-31T21:36:33Z",
+      "source_published_at": "2026-12-31T21:36:33Z",
+      "geo": "US",
+      "url": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-takes-action-to-bolster-the-american-automobile-sector-by-increasing-tariffs-on-canadian-passenger-vehicles-and-core-automobile-parts/",
+      "title": "США повышают пошлины на канадские легковые авто и ключевые автодетали до 35%",
+      "what_changed": "Трамп подписал прокламацию о повышении пошлин на канадские легковые автомобили с 25% до 35% ad valorem и введении 35% на ключевые автокомпоненты из Канады. Для товаров, подпадающих под преференции USMCA, пошлина применяется только к стоимости неамериканского содержимого; тарифы вступят в силу в течение недели после публикации уведомления Минторга в Federal Register.",
+      "source_quote": "Tariffs on Canadian passenger vehicles will increase from 25 percent to 35 percent ad valorem . Canadian core automobile parts will be tariffed at 35 percent ad valorem .",
+      "placements": [
+        {
+          "topic": "pulse",
+          "subtopic": "Пульс дня • 🌍 Мировая экономика",
+          "severity": "yellow",
+          "who_affected": "Импортёры канадских автомобилей и автокомпонентов в США, автопроизводители с производством в Канаде",
+          "what_to_do": "Следить за публикацией уведомления Минторга США в Federal Register и проверить, подпадает ли товар под преференции USMCA",
+          "safe_marker": "США: пошлины на канадские авто и автодетали выросли до 35%",
+          "what_it_means": "Для товаров по USMCA пошлина считается только с неамериканской части стоимости, остальные платят 35%."
+        }
+      ],
+      "shown_at": "2027-01-01T05:12:58Z",
+      "editorial": {
+        "tier": "short",
+        "failed": [
+          "action"
+        ]
+      }
+    },
+    {
+      "id": "whitehouse_factsheets-72b5cc19032a836d",
+      "event_id": "us-auto-tariff-incentive-program-2027",
       "source_id": "whitehouse_factsheets",
       "keep": true,
       "drop_reason": null,
@@ -147,26 +407,738 @@ window.RADAR_V1_DATA = {
       "relevance": "systemic",
       "horizon": "months_1_12",
       "confidence": null,
-      "detected_at": "2026-12-31T05:05:17Z",
-      "first_seen": "2026-12-31T05:05:17Z",
-      "source_updated_at": "2026-12-31T02:42:47Z",
-      "source_published_at": "2026-12-31T02:42:47Z",
+      "detected_at": "2027-01-01T05:09:12Z",
+      "first_seen": "2027-01-01T05:09:12Z",
+      "source_updated_at": "2026-12-31T21:25:49Z",
+      "source_published_at": "2026-12-31T21:25:49Z",
       "geo": "US",
-      "url": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-addresses-national-security-risks-by-protecting-the-american-copper-refining-industry/",
-      "title": "США вводят пошлины на рафинированную медь: 15% с 2027, 30% с 2028",
-      "what_changed": "Трамп подписал прокламацию по разделу 232: пошлина 15% на импорт рафинированной меди и медных сплавов действует с 1 января 2027 года, с 1 января 2028 года ставка вырастет до 30%. Минторг США в ближайшие недели предложит расширить пошлины на производные меди.",
-      "source_quote": "The Proclamation imposes a 15% ad valorem tariff on imports of refined copper, including copper alloys, effective January 1, 2027.",
+      "url": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-takes-further-trade-action-to-accelerate-investment-in-american-automotive-manufacturing/",
+      "title": "США ввели льготный тариф для автопроизводителей, вкладывающихся в производство",
+      "what_changed": "Трамп подписал прокламацию: Минторг США создаёт программу льготного импортного тарифа для компаний, которые расширяют производство автомобилей и двигателей в США. Условия — рост мощностей, больше американских комплектующих и начало строительства не позднее конца 2027 года; при отклонении от плана льготы могут отозвать, в том числе задним числом.",
+      "source_quote": "The Proclamation authorizes and directs the Secretary of Commerce to establish an incentive program for companies that commit to expanding their U.S. manufacturing footprint through greenfield investments or expansions of existing U.S. facilities",
       "placements": [
         {
           "topic": "pulse",
           "subtopic": "Пульс дня • 🌍 Мировая экономика",
           "severity": "yellow",
-          "who_affected": "Компании и инвесторы, зависящие от импорта рафинированной меди и медных сплавов в США, а также производители электротехники и кабеля",
-          "what_to_do": "Проверить текст прокламации на сайте Белого дома и пересчитать закупочные контракты с учётом ставок 15% с 1 января 2027 года и 30% с 1 января 2028 года",
-          "safe_marker": "США: пошлина на рафинированную медь 15% с 01.01.2027, 30% с 01.01.2028"
+          "who_affected": "Автопроизводители и поставщики автокомпонентов, работающие на рынке США, и их инвесторы",
+          "what_to_do": "Проверить текст прокламации на сайте Белого дома и условия подачи плана расширения в Минторг США",
+          "safe_marker": "США: льготный тариф за инвестиции в автопроизводство, строительство до конца 2027",
+          "what_it_means": "Компании, вложившиеся в американские мощности, смогут ввозить автомобили и двигатели по льготному тарифу в объёме прироста производства."
         }
       ],
-      "shown_at": "2026-12-31T05:08:44Z"
+      "shown_at": "2027-01-01T05:12:58Z",
+      "editorial": {
+        "tier": "core",
+        "failed": []
+      }
+    },
+    {
+      "id": "mintrud_ru-43f072cc16f5ac13",
+      "event_id": "ru-unified-child-benefit-indexation-2027",
+      "source_id": "mintrud_ru",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "new",
+      "stage": "in_force",
+      "relevance": "personal",
+      "horizon": "months_1_12",
+      "confidence": null,
+      "detected_at": "2027-01-01T05:09:12Z",
+      "first_seen": "2027-01-01T05:09:12Z",
+      "source_updated_at": "2026-12-31T21:00:08Z",
+      "source_published_at": "2026-12-31T21:00:08Z",
+      "geo": "RU",
+      "url": "https://mintrud.gov.ru/social/family/362",
+      "title": "С 1 января 2027 года выросло единое пособие на детей и беременных",
+      "what_changed": "С 1 января 2027 года единое пособие выросло вслед за прожиточным минимумом: максимальный размер в среднем по стране превышает 19,6 тыс. рублей на ребенка и 22 тыс. рублей беременным. Уже назначенные выплаты Соцфонд пересчитает автоматически.",
+      "source_quote": "С 1 января 2027 года вырастет размер детских выплат и пособий, размер которых привязан к величине прожиточного минимума – это единое пособие, пособие по беременности и родам для студенток-очниц, выплаты в рамках социального контракта, социальные",
+      "effective_date": "2027-01-01",
+      "placements": [
+        {
+          "topic": "money",
+          "subtopic": "Инвестиции, Пенсии и Активы",
+          "severity": "yellow",
+          "who_affected": "Семьи с детьми и беременные женщины, получающие единое пособие",
+          "what_to_do": "Проверить пересчитанную выплату в начале февраля 2027 года; заявление на пересчет не требуется",
+          "safe_marker": "Единое пособие с 1 января 2027 года выросло вслед за прожиточным минимумом",
+          "what_it_means": "Уже назначенные выплаты пересчитают автоматически, новые суммы придут в начале февраля."
+        }
+      ],
+      "shown_at": "2027-01-01T05:12:58Z",
+      "editorial": {
+        "tier": "core",
+        "failed": []
+      }
+    },
+    {
+      "id": "mintrud_ru-b3dd2751c793496d",
+      "event_id": "ru-mrot-2027",
+      "source_id": "mintrud_ru",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "new",
+      "stage": "in_force",
+      "relevance": "both",
+      "horizon": "months_1_12",
+      "confidence": null,
+      "detected_at": "2027-01-01T05:09:12Z",
+      "first_seen": "2027-01-01T05:09:12Z",
+      "source_updated_at": "2026-12-31T21:00:07Z",
+      "source_published_at": "2026-12-31T21:00:07Z",
+      "geo": "RU",
+      "url": "https://mintrud.gov.ru/social/living-standard/50",
+      "title": "С 1 января 2027 года МРОТ вырос до 28 935 рублей",
+      "what_changed": "С 1 января 2027 года МРОТ увеличен на 1842 рубля и составляет 28 935 рублей; в Москве минимальная зарплата — 43 107 рублей, в Санкт-Петербурге — 33 550 рублей.",
+      "source_quote": "С 1 января 2027 года минимальный размер оплаты труда увеличился на 1842 рубля и составляет 28 935 рублей.",
+      "effective_date": "2027-01-01",
+      "placements": [
+        {
+          "topic": "work",
+          "subtopic": "Найм и ТК",
+          "severity": "yellow",
+          "who_affected": "Работники и работодатели, ориентирующиеся на федеральный и региональный МРОТ",
+          "what_to_do": "Проверить зарплату и оклады с учетом нового МРОТ 28 935 рублей и регионального минимума",
+          "safe_marker": "МРОТ с 1 января 2027 года — 28 935 рублей",
+          "what_it_means": "Минимальная оплата труда выросла на 1842 рубля."
+        },
+        {
+          "topic": "money",
+          "subtopic": "Инвестиции, Пенсии и Активы",
+          "severity": "yellow",
+          "who_affected": "Работники, чей доход привязан к МРОТ",
+          "what_to_do": "Сверить начисления за январь 2027 года с новым МРОТ",
+          "safe_marker": "МРОТ 2027 года — 28 935 рублей",
+          "what_it_means": "Доходы, привязанные к МРОТ, должны вырасти."
+        }
+      ],
+      "shown_at": "2027-01-01T05:12:58Z",
+      "editorial": {
+        "tier": "core",
+        "failed": []
+      }
+    },
+    {
+      "id": "mintrud_ru-39d46a7158772649",
+      "event_id": "ru-rural-pension-supplement-proactive-2027",
+      "source_id": "mintrud_ru",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "new",
+      "stage": "in_force",
+      "relevance": "personal",
+      "horizon": "months_1_12",
+      "confidence": null,
+      "detected_at": "2027-01-01T05:09:12Z",
+      "first_seen": "2027-01-01T05:09:12Z",
+      "source_updated_at": "2026-12-31T21:00:06Z",
+      "source_published_at": "2026-12-31T21:00:06Z",
+      "geo": "RU",
+      "url": "https://mintrud.gov.ru/pensions/increase/19",
+      "title": "С 1 января 2027 года сельская надбавка к пенсии назначается беззаявительно",
+      "what_changed": "С 1 января 2027 года надбавка к пенсии за 30 лет работы в сельском хозяйстве (25% фиксированной выплаты) назначается проактивно, без заявления и документов.",
+      "source_quote": "С 2027 года будет действовать беззаявительный порядок при назначении сельских надбавок к пенсии, которые получают граждане, проработавшие в сельском хозяйстве не менее 30 лет.",
+      "effective_date": "2027-01-01",
+      "placements": [
+        {
+          "topic": "money",
+          "subtopic": "Инвестиции, Пенсии и Активы",
+          "severity": "yellow",
+          "who_affected": "Пенсионеры с не менее чем 30-летним стажем работы в сельском хозяйстве",
+          "what_to_do": "Проверить в Соцфонде, назначена ли сельская надбавка в беззаявительном порядке",
+          "safe_marker": "Сельская надбавка к пенсии с 2027 года назначается без заявления",
+          "what_it_means": "Документы для подтверждения права на надбавку больше не требуются."
+        }
+      ],
+      "shown_at": "2027-01-01T05:12:58Z",
+      "editorial": {
+        "tier": "core",
+        "failed": []
+      }
+    },
+    {
+      "id": "mintrud_ru-1f51fd52e9850790",
+      "event_id": "ru-child-sick-leave-paid-days-limit-2027",
+      "source_id": "mintrud_ru",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "new",
+      "stage": "adopted",
+      "relevance": "personal",
+      "horizon": "months_1_12",
+      "confidence": null,
+      "detected_at": "2027-01-01T05:09:12Z",
+      "first_seen": "2027-01-01T05:09:12Z",
+      "source_updated_at": "2026-12-31T21:00:03Z",
+      "source_published_at": "2026-12-31T21:00:03Z",
+      "geo": "RU",
+      "url": "https://mintrud.gov.ru/social/family/364",
+      "title": "С 2027 года лимит оплачиваемых больничных по уходу за детьми вырос на 30 дней",
+      "what_changed": "С 2027 года максимальный лимит оплачиваемых дней больничного по уходу за больным ребенком увеличивается на 30 календарных дней: до 7 лет — с 60 до 90 дней (с 90 до 120 по спецперечню), 7–15 лет — с 45 до 75, ребенок-инвалид до 18 лет — с 120 до 150.",
+      "source_quote": "С 2027 года на 30 календарных дней вырастет максимальный лимит оплачиваемых дней временной нетрудоспособности в календарном году при уходе за больными детьми любого возраста.",
+      "placements": [
+        {
+          "topic": "work",
+          "subtopic": "Найм и ТК",
+          "severity": "yellow",
+          "who_affected": "Работающие родители, ухаживающие за больными детьми, особенно в многодетных семьях",
+          "what_to_do": "Проверить в Соцфонде или у работодателя, как учитываются оплачиваемые дни больничного по уходу за ребенком в 2027 году",
+          "safe_marker": "Лимит оплачиваемых больничных по уходу за детьми вырос на 30 дней с 2027 года",
+          "what_it_means": "Родители смогут дольше получать пособие при частых болезнях ребенка."
+        },
+        {
+          "topic": "money",
+          "subtopic": "Инвестиции, Пенсии и Активы",
+          "severity": "yellow",
+          "who_affected": "Семьи с детьми, получающие пособие по временной нетрудоспособности по уходу за ребенком",
+          "what_to_do": "Сверить начисление пособия за дни ухода за ребенком с новым лимитом в 2027 году",
+          "safe_marker": "Оплачиваемые дни больничного по уходу за детьми увеличены на 30 дней",
+          "what_it_means": "Больше дней болезни ребенка будет оплачено пособием."
+        }
+      ],
+      "shown_at": "2027-01-01T05:12:58Z",
+      "editorial": {
+        "tier": "core",
+        "failed": []
+      }
+    },
+    {
+      "id": "mintrud_ru-06050014c2bc681f",
+      "event_id": "ru-pension-double-indexation-2027",
+      "source_id": "mintrud_ru",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "new",
+      "stage": "adopted",
+      "relevance": "personal",
+      "horizon": "months_1_12",
+      "confidence": null,
+      "detected_at": "2027-01-01T05:09:12Z",
+      "first_seen": "2027-01-01T05:09:12Z",
+      "source_updated_at": "2026-12-31T21:00:02Z",
+      "source_published_at": "2026-12-31T21:00:02Z",
+      "geo": "RU",
+      "url": "https://mintrud.gov.ru/pensions/increase/18",
+      "title": "С 2027 года страховые пенсии индексируют в два этапа",
+      "what_changed": "В 2027 году индексация страховых пенсий пройдёт в два этапа: с 1 февраля по фактической инфляции и с 1 апреля по росту доходов Социального фонда России. В среднем после двух индексаций пенсия по старости вырастет на 2,6 тыс. рублей, средний размер составит 29,9 тыс. рублей.",
+      "source_quote": "Первая индексация пройдет 1 февраля по уровню фактической инфляции. Вторая – с 1 апреля по росту доходов Социального фона России.",
+      "placements": [
+        {
+          "topic": "money",
+          "subtopic": "Инвестиции, Пенсии и Активы",
+          "severity": "yellow",
+          "who_affected": "Неработающие и работающие пенсионеры, получающие страховую пенсию по старости",
+          "what_to_do": "Проверить размер пенсии после индексации 1 февраля и 1 апреля 2027 года в Социальном фонде России.",
+          "safe_marker": "С 2027 года страховые пенсии индексируют дважды: с 1 февраля и с 1 апреля",
+          "what_it_means": "В 2027 году пенсия по старости в среднем вырастет на 2,6 тыс. рублей после двух индексаций."
+        }
+      ],
+      "shown_at": "2027-01-01T05:12:58Z",
+      "editorial": {
+        "tier": "core",
+        "failed": []
+      }
+    },
+    {
+      "id": "mintrud_ru-0bed036fc92c31b0",
+      "event_id": "ru-sick-maternity-child-benefits-max-2027",
+      "source_id": "mintrud_ru",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "new",
+      "stage": "adopted",
+      "relevance": "personal",
+      "horizon": "months_1_12",
+      "confidence": null,
+      "detected_at": "2027-01-01T05:09:12Z",
+      "first_seen": "2027-01-01T05:09:12Z",
+      "source_updated_at": "2026-12-31T21:00:01Z",
+      "source_published_at": "2026-12-31T21:00:01Z",
+      "geo": "RU",
+      "url": "https://mintrud.gov.ru/social/family/363",
+      "title": "С 2027 года выросли максимальные суммы больничных и декретных пособий",
+      "what_changed": "В 2027 году максимальное пособие по беременности и родам при отпуске 140 дней превысит 1,1 млн рублей, ежемесячное пособие по уходу за ребёнком до 1,5 лет — более 95,5 тыс. рублей, а максимальное пособие по временной нетрудоспособности при стаже 8+ лет — почти 239 тыс. рублей в месяц.",
+      "source_quote": "В 2027 году при стандартном отпуске в 140 календарных дней максимальная сумма этого пособия превысит 1,1 млн рублей.",
+      "placements": [
+        {
+          "topic": "money",
+          "subtopic": "Инвестиции, Пенсии и Активы",
+          "severity": "yellow",
+          "who_affected": "Работающие женщины в отпуске по беременности и родам и по уходу за ребёнком до 1,5 лет, а также работники на больничном со стажем 8 и более лет",
+          "what_to_do": "Проверить расчёт пособия в Социальном фонде России и у работодателя: суммы считаются из среднего заработка за два предшествующих календарных года.",
+          "safe_marker": "С 2027 года выросли максимальные суммы больничных, декретных и детских пособий",
+          "what_it_means": "Максимальные выплаты по больничному, беременности и родам и уходу за ребёнком в 2027 году выше, чем раньше."
+        },
+        {
+          "topic": "work",
+          "subtopic": "Найм и ТК",
+          "severity": "yellow",
+          "who_affected": "Работодатели и работники, оформляющие больничные и отпуска по беременности и родам в 2027 году",
+          "what_to_do": "Учесть новые максимальные суммы при расчёте пособий и проверке листков нетрудоспособности.",
+          "safe_marker": "С 2027 года выросли максимальные суммы больничных и декретных пособий"
+        }
+      ],
+      "shown_at": "2027-01-01T05:12:58Z",
+      "editorial": {
+        "tier": "core",
+        "failed": []
+      }
+    },
+    {
+      "id": "fts_ru-fc31c6cee9d3fb04",
+      "event_id": "ru-ecommerce-operators-registry-procedure",
+      "source_id": "fts_ru",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "update",
+      "stage": "in_force",
+      "relevance": "systemic",
+      "horizon": "months_1_12",
+      "confidence": null,
+      "detected_at": "2027-01-01T05:09:12Z",
+      "first_seen": "2026-12-31T05:05:17Z",
+      "source_updated_at": "2026-12-31T14:33:11Z",
+      "source_published_at": "2026-12-31T14:33:11Z",
+      "geo": "RU",
+      "url": "https://t.me/customs_rf/13138",
+      "title": "ФТС напомнила операторам электронной торговли подтвердить данные реестра",
+      "what_changed": "ФТС России напоминает лицам, считающимся включёнными в реестр операторов электронной торговли по ч. 1 ст. 54 Закона № 357-ФЗ, что в течение 4 месяцев со дня вступления в силу изменений в ТК ЕАЭС и Закон № 289-ФЗ нужно направить заявление о внесении изменений в реестр.",
+      "source_quote": "В течение 4 месяцев со дня вступления в силу изменений в Таможенный кодекс ЕАЭС и Федеральный закон от 03.08.2018 № 289-ФЗ (в части электронной торговли) направить в ФТС России заявление о внесении изменений в реестр.",
+      "placements": [
+        {
+          "topic": "work",
+          "subtopic": "Площадки и Маркетплейсы",
+          "severity": "yellow",
+          "who_affected": "Операторы электронной торговли, включённые в реестр ФТС России",
+          "what_to_do": "В течение 4 месяцев со дня вступления в силу изменений направить в ФТС заявление о внесении изменений в реестр через личный кабинет и приложить подтверждающие документы.",
+          "safe_marker": "ФТС: операторам электронной торговли подтвердить данные реестра",
+          "what_it_means": "Операторам нужно подтвердить актуальные сведения и приложить документы, иначе статус в реестре может быть поставлен под сомнение."
+        }
+      ],
+      "shown_at": "2027-01-01T05:12:58Z",
+      "change": {
+        "kind": "stage",
+        "before": "adopted",
+        "after": "in_force",
+        "before_at": "2026-12-31T05:08:44Z"
+      },
+      "editorial": {
+        "tier": "core",
+        "failed": []
+      }
+    },
+    {
+      "id": "pravo_federal_authorities-ed6ffdc4fa4e9a9a",
+      "event_id": "ru-ecommerce-customs-payments-2027",
+      "source_id": "pravo_federal_authorities",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "update",
+      "stage": "adopted",
+      "relevance": "systemic",
+      "horizon": null,
+      "confidence": null,
+      "detected_at": "2027-01-01T05:09:12Z",
+      "first_seen": "2026-12-30T05:06:17Z",
+      "source_updated_at": "2026-12-31T12:00:00Z",
+      "source_published_at": "2026-12-31T12:00:00Z",
+      "geo": "RU",
+      "url": "https://publication.pravo.gov.ru/document/0001202612310033",
+      "title": "ФТС определила органы для уведомления о процентах по электронной торговле",
+      "what_changed": "Приказ ФТС от 08.12.2026 № 1134 определил таможенные органы, которые уведомляют плательщика о сумме подлежащих выплате процентов по товарам электронной торговли.",
+      "source_quote": "Приказ Федеральной таможенной службы от 08.12.2026 № 1134 \"Об определении таможенных органов Российской Федерации, осуществляющих уведомление плательщика таможенных пошлин, налогов, таможенных пошлин и (или) внутренних налогов в отношении товаров",
+      "placements": [
+        {
+          "topic": "money",
+          "subtopic": "Переводы и Платежки",
+          "severity": "yellow",
+          "who_affected": "Плательщики таможенных пошлин и налогов по товарам электронной торговли",
+          "what_to_do": "Открыть текст приказа № 1134 и проверить, какой таможенный орган уведомляет о процентах и с какого дня применяется порядок",
+          "safe_marker": "ФТС определила таможенные органы для уведомлений о процентах по электронной торговле"
+        },
+        {
+          "topic": "work",
+          "subtopic": "Площадки и Маркетплейсы",
+          "severity": "yellow",
+          "who_affected": "Продавцы и операторы электронной торговли, работающие с трансграничными отправлениями",
+          "what_to_do": "Открыть опубликованные акты ФТС на Официальном интернет-портале правовой информации и проверить, какие требования к электронной торговле действуют с 01.01.2027.",
+          "safe_marker": "ФТС: акты по электронной торговле действуют с 01.01.2027",
+          "what_it_means": "Для продавцов и операторов электронной торговли с 1 января 2027 года действуют новые акты ФТС по электронной торговле."
+        }
+      ],
+      "shown_at": "2027-01-01T05:12:58Z",
+      "editorial": {
+        "tier": "core",
+        "failed": []
+      }
+    },
+    {
+      "id": "cisa_gov-6dfa94ec5288494a",
+      "event_id": "cisa-kev-halopsa-auth-bypass",
+      "source_id": "cisa_gov",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "new",
+      "stage": "in_force",
+      "relevance": "systemic",
+      "horizon": null,
+      "confidence": null,
+      "detected_at": "2027-01-01T05:09:12Z",
+      "first_seen": "2027-01-01T05:09:12Z",
+      "source_updated_at": "2026-12-31T12:00:00Z",
+      "source_published_at": "2026-12-31T12:00:00Z",
+      "geo": "GLOBAL",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog",
+      "title": "CISA добавила в KEV уязвимость обхода аутентификации HaloPSA",
+      "what_changed": "CISA внесла CVE-2026-160777 (обход аутентификации Halo Service Solutions HaloPSA) в каталог Known Exploited Vulnerabilities на основании свидетельств активной эксплуатации. Для федеральных агентств США действуют требования BOD 26-04 о приоритетном устранении уязвимостей из KEV.",
+      "source_quote": "CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation.",
+      "placements": [
+        {
+          "topic": "digital",
+          "subtopic": "Киберзащита и Мошенники",
+          "severity": "yellow",
+          "who_affected": "Организации, использующие HaloPSA, и их ИТ-службы; федеральные агентства США",
+          "what_to_do": "Проверить наличие CVE-2026-160777 в каталоге KEV CISA и установить обновление HaloPSA; проверить системы на признаки компрометации до патча",
+          "safe_marker": "CVE-2026-160777 HaloPSA: активная эксплуатация, обновить",
+          "what_it_means": "Уязвимость уже эксплуатируется, поэтому обновление HaloPSA нужно ставить в приоритетном порядке."
+        }
+      ],
+      "shown_at": "2027-01-01T05:12:58Z",
+      "editorial": {
+        "tier": "core",
+        "failed": []
+      }
+    },
+    {
+      "id": "pravo_federal_authorities-c0cd74fb87f2d527",
+      "event_id": "ru-mvd-temporary-stay-extension-procedure",
+      "source_id": "pravo_federal_authorities",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "new",
+      "stage": "adopted",
+      "relevance": "personal",
+      "horizon": null,
+      "confidence": null,
+      "detected_at": "2027-01-01T05:09:12Z",
+      "first_seen": "2027-01-01T05:09:12Z",
+      "source_updated_at": "2026-12-31T12:00:00Z",
+      "source_published_at": "2026-12-31T12:00:00Z",
+      "geo": "RU",
+      "url": "https://publication.pravo.gov.ru/document/0001202612310009",
+      "title": "МВД установило порядок продления и сокращения срока временного пребывания иностранцев",
+      "what_changed": "Приказ МВД России от 30.10.2026 № 878 устанавливает Порядок принятия решения о продлении либо сокращении срока временного пребывания иностранного гражданина или лица без гражданства в РФ. Приказ опубликован 31.12.2026; дата вступления в силу в тексте не указана.",
+      "source_quote": "Приказ Министерства внутренних дел Российской Федерации от 30.10.2026 № 878 \"Об установлении Порядка принятия решения о продлении либо сокращении срока временного пребывания иностранного гражданина или лица без гражданства в Российской Федерации\"",
+      "placements": [
+        {
+          "topic": "travel",
+          "subtopic": "Визы и Границы",
+          "severity": "yellow",
+          "who_affected": "Иностранные граждане и лица без гражданства, находящиеся в России, и их принимающие стороны",
+          "what_to_do": "Открыть текст приказа на publication.pravo.gov.ru и проверить, с какого дня он действует и какие документы и сроки нужны для продления или сокращения срока пребывания",
+          "safe_marker": "Приказ МВД № 878: порядок продления/сокращения срока пребывания",
+          "what_it_means": "Порядок принятия решения о продлении или сокращении срока временного пребывания теперь установлен отдельным приказом МВД."
+        }
+      ],
+      "shown_at": "2027-01-01T05:12:58Z",
+      "editorial": {
+        "tier": "core",
+        "failed": []
+      }
+    },
+    {
+      "id": "pravo_federal_authorities-c5ffcb0dfbd52fa1",
+      "event_id": "ru-mvd-temporary-residence-education-procedure",
+      "source_id": "pravo_federal_authorities",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "new",
+      "stage": "adopted",
+      "relevance": "personal",
+      "horizon": null,
+      "confidence": null,
+      "detected_at": "2027-01-01T05:09:12Z",
+      "first_seen": "2027-01-01T05:09:12Z",
+      "source_updated_at": "2026-12-31T12:00:00Z",
+      "source_published_at": "2026-12-31T12:00:00Z",
+      "geo": "RU",
+      "url": "https://publication.pravo.gov.ru/document/0001202612310044",
+      "title": "МВД утвердило порядок выдачи РВП иностранцам для получения образования",
+      "what_changed": "Приказ МВД от 30.10.2026 № 876 утверждает организацию работы по выдаче иностранным гражданам и лицам без гражданства разрешения на временное проживание в РФ в целях получения образования. Приказ опубликован 31.12.2026.",
+      "source_quote": "Приказ Министерства внутренних дел Российской Федерации от 30.10.2026 № 876 \"Об организации работы по выдаче иностранным гражданам и лицам без гражданства разрешения на временное проживание в Российской Федерации в целях получения образования\"",
+      "placements": [
+        {
+          "topic": "education",
+          "subtopic": "Студенческая мобильность и стипендии",
+          "severity": "yellow",
+          "who_affected": "Иностранные студенты и абитуриенты, планирующие учиться в России и оформить РВП в целях получения образования",
+          "what_to_do": "Открыть текст приказа МВД № 876 на publication.pravo.gov.ru и проверить перечень документов и порядок подачи заявления на РВП для обучения",
+          "safe_marker": "МВД: порядок выдачи РВП иностранцам для обучения"
+        },
+        {
+          "topic": "travel",
+          "subtopic": "Визы и Границы",
+          "severity": "yellow",
+          "who_affected": "Иностранные граждане и лица без гражданства, въезжающие в Россию для обучения",
+          "what_to_do": "Сверить с текстом приказа МВД № 876 сроки и порядок оформления РВП до подачи документов",
+          "safe_marker": "МВД: порядок выдачи РВП иностранцам для обучения"
+        }
+      ],
+      "shown_at": "2027-01-01T05:12:58Z",
+      "editorial": {
+        "tier": "core",
+        "failed": []
+      }
+    },
+    {
+      "id": "pravo_federal_authorities-9af6195a3e78551d",
+      "event_id": "ru-arktika-tor-insurance-premium-notice-form",
+      "source_id": "pravo_federal_authorities",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "new",
+      "stage": "adopted",
+      "relevance": "personal",
+      "horizon": null,
+      "confidence": null,
+      "detected_at": "2027-01-01T05:09:12Z",
+      "first_seen": "2027-01-01T05:09:12Z",
+      "source_updated_at": "2026-12-31T12:00:00Z",
+      "source_published_at": "2026-12-31T12:00:00Z",
+      "geo": "RU",
+      "url": "https://publication.pravo.gov.ru/document/0001202612310042",
+      "title": "ФНС утвердила форму уведомления о пониженном тарифе взносов для резидентов ТОР",
+      "what_changed": "Приказ ФНС от 29.12.2026 № АБ-1-11/1144@ утверждает форму уведомления плательщика страховых взносов, получившего статус резидента ТОР Арктической зоны и других территорий Севера, Сибири и Дальнего Востока, об использовании права на единый пониженный тариф, а также формат и порядок его представления. Опубликован 31.12.2026.",
+      "source_quote": "Приказ Федеральной налоговой службы от 29.12.2026 № АБ-1-11/1144@ \"Об утверждении формы уведомления плательщика страховых взносов, получившего статус резидента территории опережающего развития Арктической зоны Российской Федерации",
+      "placements": [
+        {
+          "topic": "work",
+          "subtopic": "Найм и ТК",
+          "severity": "yellow",
+          "who_affected": "Резиденты ТОР Арктической зоны и других территорий Севера, Сибири и Дальнего Востока, применяющие единый пониженный тариф страховых взносов",
+          "what_to_do": "Открыть приказ ФНС № АБ-1-11/1144@ на publication.pravo.gov.ru и проверить форму и порядок подачи уведомления",
+          "safe_marker": "ФНС: форма уведомления о пониженном тарифе взносов для резидентов ТОР"
+        },
+        {
+          "topic": "money",
+          "subtopic": "Инвестиции, Пенсии и Активы",
+          "severity": "yellow",
+          "who_affected": "Плательщики страховых взносов со статусом резидента ТОР, использующие единый пониженный тариф",
+          "what_to_do": "Сверить с текстом приказа ФНС № АБ-1-11/1144@ формат уведомления и сроки его представления",
+          "safe_marker": "ФНС: форма уведомления о пониженном тарифе взносов для резидентов ТОР"
+        }
+      ],
+      "shown_at": "2027-01-01T05:12:58Z",
+      "editorial": {
+        "tier": "core",
+        "failed": []
+      }
+    },
+    {
+      "id": "pravo_federal_authorities-97ec1c8f9d0cb21d",
+      "event_id": "ru-eaeu-electricity-registrar-tariff-2027",
+      "source_id": "pravo_federal_authorities",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "new",
+      "stage": "adopted",
+      "relevance": "systemic",
+      "horizon": null,
+      "confidence": null,
+      "detected_at": "2027-01-01T05:09:12Z",
+      "first_seen": "2027-01-01T05:09:12Z",
+      "source_updated_at": "2026-12-31T12:00:00Z",
+      "source_published_at": "2026-12-31T12:00:00Z",
+      "geo": "RU",
+      "url": "https://publication.pravo.gov.ru/document/0001202612310064",
+      "title": "ФАС установила тариф на услуги регистратора на общем рынке электроэнергии ЕАЭС на",
+      "what_changed": "Приказ ФАС от 30.12.2026 № 1164/26 утверждает методические указания по расчёту цены (тарифа) на услуги регистратора на общем электроэнергетическом рынке ЕАЭС на 2027 год и устанавливает этот тариф на 2027 год. Опубликован 31.12.2026.",
+      "source_quote": "Приказ Федеральной антимонопольной службы от 30.12.2026 № 1164/26 \"Об утверждении Методических указаний по расчету цены (тарифа) на услуги регистратора на общем электроэнергетическом рынке Евразийского экономического союза на 2027 год",
+      "placements": [
+        {
+          "topic": "pulse",
+          "subtopic": "Пульс дня • 🌍 Мировая экономика",
+          "severity": "yellow",
+          "who_affected": "Участники общего электроэнергетического рынка ЕАЭС и поставщики электроэнергии, работающие через регистратора",
+          "what_to_do": "Открыть приказ ФАС № 1164/26 на publication.pravo.gov.ru и проверить установленный тариф и дату его применения",
+          "safe_marker": "ФАС: тариф на услуги регистратора на общем рынке электроэнергии ЕАЭС на 2027 год"
+        }
+      ],
+      "shown_at": "2027-01-01T05:12:58Z",
+      "editorial": {
+        "tier": "core",
+        "failed": []
+      }
+    },
+    {
+      "id": "pravo_federal_authorities-5f5f26c6ef0cc551",
+      "event_id": "ru-mcd-infrastructure-fee-indexation",
+      "source_id": "pravo_federal_authorities",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "new",
+      "stage": "adopted",
+      "relevance": "personal",
+      "horizon": null,
+      "confidence": null,
+      "detected_at": "2027-01-01T05:09:12Z",
+      "first_seen": "2027-01-01T05:09:12Z",
+      "source_updated_at": "2026-12-31T12:00:00Z",
+      "source_published_at": "2026-12-31T12:00:00Z",
+      "geo": "RU",
+      "url": "https://publication.pravo.gov.ru/document/0001202612310026",
+      "title": "ФАС изменила индексацию платы за инфраструктуру МЦК",
+      "what_changed": "Приказ ФАС от 24.12.2026 № 1121/26 вносит изменение в приложение к приказу ФАС от 05.12.2019 № 1602/19 об индексации платы за услуги по использованию инфраструктуры железнодорожного транспорта общего пользования при перевозках пассажиров в пределах Малого кольца Московской железной дороги (МЦК). Опубликован 31.12.2026.",
+      "source_quote": "Приказ Федеральной антимонопольной службы от 24.12.2026 № 1121/26 \"О внесении изменения в приложение к приказу ФАС России от 5 декабря 2019 г.",
+      "placements": [
+        {
+          "topic": "auto",
+          "subtopic": "Дороги, штрафы, топливо и зарядки",
+          "severity": "yellow",
+          "who_affected": "Пассажиры и перевозчики на Московском центральном кольце, а также операторы перевозок по МЦК",
+          "what_to_do": "Открыть приказ ФАС № 1121/26 на publication.pravo.gov.ru и проверить новую индексацию платы за инфраструктуру МЦК",
+          "safe_marker": "ФАС: изменена индексация платы за инфраструктуру МЦК"
+        }
+      ],
+      "shown_at": "2027-01-01T05:12:58Z",
+      "editorial": {
+        "tier": "core",
+        "failed": []
+      }
+    },
+    {
+      "id": "pravo_federal_authorities-c51cc75d3421bb72",
+      "event_id": "ru-electricity-tariffs-2027",
+      "source_id": "pravo_federal_authorities",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "update",
+      "stage": "adopted",
+      "relevance": "systemic",
+      "horizon": null,
+      "confidence": null,
+      "detected_at": "2027-01-01T05:09:12Z",
+      "first_seen": "2026-12-30T05:06:17Z",
+      "source_updated_at": "2026-12-31T12:00:00Z",
+      "source_published_at": "2026-12-31T12:00:00Z",
+      "geo": "RU",
+      "url": "https://publication.pravo.gov.ru/document/0001202612310037",
+      "title": "ФАС утвердила тарифы на электроэнергию на 2027 год",
+      "what_changed": "ФАС утвердила цены (тарифы) на электрическую энергию на 2027 год, поставляемую в условиях ограничения или отсутствия конкуренции при введении государственного регулирования. Приказ опубликован 31.12.2026.",
+      "source_quote": "Приказ Федеральной антимонопольной службы от 23.12.2026 № 1108/26 \"Об утверждении цен (тарифов) на электрическую энергию на 2027 год, поставляемую в условиях ограничения или отсутствия конкуренции при введении государственного регулирования\"",
+      "placements": [
+        {
+          "topic": "money",
+          "subtopic": "Банки, Вклады и Кредиты",
+          "severity": "yellow",
+          "who_affected": "Потребители и организации, оплачивающие электроэнергию по регулируемым тарифам",
+          "what_to_do": "Открыть текст приказа на publication.pravo.gov.ru и проверить, с какого дня действуют утверждённые тарифы",
+          "safe_marker": "ФАС утвердила тарифы на электроэнергию на 2027 год"
+        },
+        {
+          "topic": "pulse",
+          "subtopic": "Пульс дня • 🌍 Мировая экономика",
+          "severity": "yellow",
+          "who_affected": "Поставщики — субъекты оптового рынка электроэнергии на территориях, ранее относившихся к неценовым зонам",
+          "what_to_do": "Открыть приказ ФАС № 1110/26 на publication.pravo.gov.ru и проверить утверждённые тарифы и параметры регулирования на 2027 год",
+          "safe_marker": "ФАС: тарифы на электроэнергию для бывших неценовых зон на 2027 год"
+        }
+      ],
+      "shown_at": "2027-01-01T05:12:58Z",
+      "editorial": {
+        "tier": "core",
+        "failed": []
+      }
+    },
+    {
+      "id": "pravo_federal_authorities-022e00d5b19aa3d8",
+      "event_id": "ru-waste-operator-tariffs-2027-2031",
+      "source_id": "pravo_federal_authorities",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "new",
+      "stage": "adopted",
+      "relevance": "systemic",
+      "horizon": null,
+      "confidence": null,
+      "detected_at": "2027-01-01T05:09:12Z",
+      "first_seen": "2027-01-01T05:09:12Z",
+      "source_updated_at": "2026-12-31T12:00:00Z",
+      "source_published_at": "2026-12-31T12:00:00Z",
+      "geo": "RU",
+      "url": "https://publication.pravo.gov.ru/document/0001202612310022",
+      "title": "ФАС установила предельные тарифы на обращение с отходами I и II классов",
+      "what_changed": "ФАС установила предельные (максимальные) тарифы и долгосрочные параметры регулирования на услугу федерального оператора по обращению с отходами производства и потребления I и II классов опасности на период с 2027 по 2031 годы. Приказ опубликован 31.12.2026.",
+      "source_quote": "Приказ Федеральной антимонопольной службы от 30.11.2026 № 1012/26 \"Об установлении предельных (максимальных) тарифов и долгосрочных параметров регулирования предельных (максимальных) тарифов на услугу федерального оператора по обращению с отходами",
+      "placements": [
+        {
+          "topic": "money",
+          "subtopic": "Банки, Вклады и Кредиты",
+          "severity": "yellow",
+          "who_affected": "Организации, образующие отходы I и II классов опасности и оплачивающие услуги федерального оператора",
+          "what_to_do": "Открыть текст приказа на publication.pravo.gov.ru и проверить утверждённые предельные тарифы и дату начала их действия",
+          "safe_marker": "ФАС установила предельные тарифы на обращение с отходами I и II классов на 2027–2031 годы"
+        }
+      ],
+      "shown_at": "2027-01-01T05:12:58Z",
+      "editorial": {
+        "tier": "core",
+        "failed": []
+      }
+    },
+    {
+      "id": "serbia_trade_fuel-4d0869795b93f95c",
+      "event_id": "rs-fuel-price-cap-dec-jan",
+      "source_id": "serbia_trade_fuel",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "new",
+      "stage": "in_force",
+      "relevance": "personal",
+      "horizon": "weeks_1_4",
+      "confidence": null,
+      "detected_at": "2027-01-01T05:09:12Z",
+      "first_seen": "2027-01-01T05:09:12Z",
+      "source_updated_at": "2026-12-31T12:00:00Z",
+      "source_published_at": "2026-12-31T12:00:00Z",
+      "geo": "RS",
+      "url": "https://must.gov.rs/vest/23497/obavestenje-o-najvisoj-maloprodajnoj-ceni-derivata-nafte-evro-dizel-i-evro-premijum-bmb-95.php",
+      "title": "Сербия установила предельные цены на дизель и бензин до 8 января",
+      "what_changed": "Министерство установило максимальные розничные цены на нефтепродукты EVRO DIZEL и EVRO PREMIJUM BMB 95 на период с 15:00 31 декабря 2026 года до 15:00 8 января 2027 года.",
+      "source_quote": "утврђује се највиша малопродајна цена деривата нафте за период од 15 часова 31. децембра 2026. године до 15 часова 8. јануара 2027. године",
+      "placements": [
+        {
+          "topic": "auto",
+          "subtopic": "Дороги, штрафы, топливо и зарядки",
+          "severity": "yellow",
+          "who_affected": "Водители в Сербии, заправляющиеся дизелем и бензином BMB 95",
+          "what_to_do": "Проверить предельную цену на АЗС и сравнить её с установленным максимумом до 8 января 2027 года.",
+          "safe_marker": "Сербия: предельные цены на дизель и BMB 95 до 8 января 2027",
+          "what_it_means": "На АЗС Сербии до 8 января 2027 года действует верхняя граница розничной цены на эти виды топлива."
+        }
+      ],
+      "shown_at": "2027-01-01T05:12:58Z",
+      "editorial": {
+        "tier": "core",
+        "failed": []
+      }
     },
     {
       "id": "whitehouse_factsheets-06d028f50c968bd0",
@@ -199,7 +1171,11 @@ window.RADAR_V1_DATA = {
           "safe_marker": "США: запрет переводов в Сомали"
         }
       ],
-      "shown_at": "2026-12-31T05:08:44Z"
+      "shown_at": "2026-12-31T05:08:44Z",
+      "editorial": {
+        "tier": "core",
+        "failed": []
+      }
     },
     {
       "id": "vnukovoairport_VKO-bc0ee14b69148808",
@@ -230,6 +1206,84 @@ window.RADAR_V1_DATA = {
           "who_affected": "Пассажиры рейсов, вылетающих из Внуково или прибывающих в него, и встречающие",
           "what_to_do": "Проверьте статус рейса у авиакомпании и в аэропорту перед выездом; учитывайте возможное длительное ожидание и не выезжайте в аэропорт без подтверждения рейса",
           "safe_marker": "Внуково: приём и выпуск рейсов приостановлены"
+        }
+      ],
+      "shown_at": "2026-12-31T05:08:44Z",
+      "editorial": {
+        "tier": "core",
+        "failed": []
+      }
+    },
+    {
+      "id": "dmepress-5ee11fe18bb52627",
+      "event_id": "ru-domodedovo-airport-restrictions-dec-2026",
+      "source_id": "dmepress",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "operational",
+      "stage": "in_force",
+      "relevance": "personal",
+      "horizon": "hours_days",
+      "confidence": null,
+      "detected_at": "2026-12-31T05:05:17Z",
+      "first_seen": "2026-12-31T05:05:17Z",
+      "source_updated_at": "2026-12-30T15:44:45Z",
+      "source_published_at": "2026-12-30T15:44:45Z",
+      "geo": "RU",
+      "url": "https://t.me/dmepress/4179",
+      "title": "Домодедово ввёл временные ограничения на приём и выпуск рейсов",
+      "what_changed": "С 18:36 мск 30 декабря 2026 года в Домодедово введены временные ограничения на приём и выпуск воздушных судов из-за ограничений использования воздушного пространства; расписание полётов корректируется.",
+      "source_quote": "В аэропорту Домодедово введены временные ограничения на прием и выпуск воздушных судов",
+      "placements": [
+        {
+          "topic": "travel",
+          "subtopic": "Авиа и Страховки",
+          "severity": "red",
+          "who_affected": "Пассажиры рейсов, вылетающих из Домодедово или прибывающих в него 30–31 декабря 2026 года",
+          "what_to_do": "Следите за статусом рейса на онлайн-табло аэропорта и в каналах авиакомпании; справочная аэропорта +7 (495) 933-66-66 работает круглосуточно",
+          "safe_marker": "Домодедово: временные ограничения на рейсы"
+        }
+      ],
+      "shown_at": "2026-12-31T05:08:44Z",
+      "editorial": {
+        "tier": "short",
+        "failed": [
+          "action"
+        ]
+      }
+    }
+  ],
+  "recent": [
+    {
+      "id": "whitehouse_factsheets-524e32d657477c28",
+      "event_id": "us-copper-refined-tariffs-2027",
+      "source_id": "whitehouse_factsheets",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "new",
+      "stage": "adopted",
+      "relevance": "systemic",
+      "horizon": "months_1_12",
+      "confidence": null,
+      "detected_at": "2026-12-31T05:05:17Z",
+      "first_seen": "2026-12-31T05:05:17Z",
+      "source_updated_at": "2026-12-31T02:42:47Z",
+      "source_published_at": "2026-12-31T02:42:47Z",
+      "geo": "US",
+      "url": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-addresses-national-security-risks-by-protecting-the-american-copper-refining-industry/",
+      "title": "США вводят пошлины на рафинированную медь: 15% с 2027, 30% с 2028",
+      "what_changed": "Трамп подписал прокламацию по разделу 232: пошлина 15% на импорт рафинированной меди и медных сплавов действует с 1 января 2027 года, с 1 января 2028 года ставка вырастет до 30%. Минторг США в ближайшие недели предложит расширить пошлины на производные меди.",
+      "source_quote": "The Proclamation imposes a 15% ad valorem tariff on imports of refined copper, including copper alloys, effective January 1, 2027.",
+      "placements": [
+        {
+          "topic": "pulse",
+          "subtopic": "Пульс дня • 🌍 Мировая экономика",
+          "severity": "yellow",
+          "who_affected": "Компании и инвесторы, зависящие от импорта рафинированной меди и медных сплавов в США, а также производители электротехники и кабеля",
+          "what_to_do": "Проверить текст прокламации на сайте Белого дома и пересчитать закупочные контракты с учётом ставок 15% с 1 января 2027 года и 30% с 1 января 2028 года",
+          "safe_marker": "США: пошлина на рафинированную медь 15% с 01.01.2027, 30% с 01.01.2028"
         }
       ],
       "shown_at": "2026-12-31T05:08:44Z"
@@ -268,39 +1322,6 @@ window.RADAR_V1_DATA = {
       "shown_at": "2026-12-31T05:08:44Z"
     },
     {
-      "id": "dmepress-5ee11fe18bb52627",
-      "event_id": "ru-domodedovo-airport-restrictions-dec-2026",
-      "source_id": "dmepress",
-      "keep": true,
-      "drop_reason": null,
-      "signal_type": "verified",
-      "change_type": "operational",
-      "stage": "in_force",
-      "relevance": "personal",
-      "horizon": "hours_days",
-      "confidence": null,
-      "detected_at": "2026-12-31T05:05:17Z",
-      "first_seen": "2026-12-31T05:05:17Z",
-      "source_updated_at": "2026-12-30T15:44:45Z",
-      "source_published_at": "2026-12-30T15:44:45Z",
-      "geo": "RU",
-      "url": "https://t.me/dmepress/4179",
-      "title": "Домодедово ввёл временные ограничения на приём и выпуск рейсов",
-      "what_changed": "С 18:36 мск 30 декабря 2026 года в Домодедово введены временные ограничения на приём и выпуск воздушных судов из-за ограничений использования воздушного пространства; расписание полётов корректируется.",
-      "source_quote": "В аэропорту Домодедово введены временные ограничения на прием и выпуск воздушных судов",
-      "placements": [
-        {
-          "topic": "travel",
-          "subtopic": "Авиа и Страховки",
-          "severity": "red",
-          "who_affected": "Пассажиры рейсов, вылетающих из Домодедово или прибывающих в него 30–31 декабря 2026 года",
-          "what_to_do": "Следите за статусом рейса на онлайн-табло аэропорта и в каналах авиакомпании; справочная аэропорта +7 (495) 933-66-66 работает круглосуточно",
-          "safe_marker": "Домодедово: временные ограничения на рейсы"
-        }
-      ],
-      "shown_at": "2026-12-31T05:08:44Z"
-    },
-    {
       "id": "cisa_gov-85e2b2f0fe875c28",
       "event_id": "cisa-kev-eight-vulnerabilities-dec",
       "source_id": "cisa_gov",
@@ -329,47 +1350,6 @@ window.RADAR_V1_DATA = {
           "who_affected": "Администраторы и ИТ-службы организаций, использующих Trellix HX Console, PaperCut NG/MF и Broadcom VMware vCenter",
           "what_to_do": "Проверить наличие перечисленных CVE в инвентаре и применить обновления вендора; сверить сроки устранения по каталогу KEV CISA",
           "safe_marker": "CISA KEV: 8 новых уязвимостей Trellix, PaperCut, VMware vCenter"
-        }
-      ],
-      "shown_at": "2026-12-31T05:08:44Z"
-    },
-    {
-      "id": "pravo_federal_authorities-9e5bfb86245d26ad",
-      "event_id": "ru-ecommerce-customs-payments-2027",
-      "source_id": "pravo_federal_authorities",
-      "keep": true,
-      "drop_reason": null,
-      "signal_type": "verified",
-      "change_type": "update",
-      "stage": "adopted",
-      "relevance": "systemic",
-      "horizon": null,
-      "confidence": null,
-      "detected_at": "2026-12-31T05:05:17Z",
-      "first_seen": "2026-12-30T05:06:17Z",
-      "source_updated_at": "2026-12-30T12:00:00Z",
-      "source_published_at": "2026-12-30T12:00:00Z",
-      "geo": "RU",
-      "url": "https://publication.pravo.gov.ru/document/0001202612300079",
-      "title": "ФТС утвердила формы уведомлений о взыскании пошлин по электронной торговле",
-      "what_changed": "Приказ ФТС от 08.12.2026 № 1137 утвердил формы уведомлений о взыскании таможенных пошлин, налогов и сборов по товарам электронной торговли за счёт денежного залога и авансовых платежей. Приказ опубликован 30.12.2026; дата вступления в силу в тексте не указана.",
-      "source_quote": "Приказ Федеральной таможенной службы от 08.12.2026 № 1137 \"Об утверждении форм уведомлений о взыскании таможенных пошлин, налогов, таможенных сборов, таможенных пошлин и внутренних налогов в отношении товаров электронной торговли",
-      "placements": [
-        {
-          "topic": "money",
-          "subtopic": "Переводы и Платежки",
-          "severity": "yellow",
-          "who_affected": "Участники электронной торговли и покупатели товаров из-за рубежа, у которых таможня взыскивает пошлины и налоги за счёт денежного залога или авансовых платежей",
-          "what_to_do": "Открыть текст приказа на publication.pravo.gov.ru и проверить, с какого дня применяются утверждённые формы уведомлений",
-          "safe_marker": "ФТС утвердила формы уведомлений о взыскании пошлин по электронной торговле"
-        },
-        {
-          "topic": "work",
-          "subtopic": "Площадки и Маркетплейсы",
-          "severity": "yellow",
-          "who_affected": "Продавцы и операторы маркетплейсов, работающие с трансграничной электронной торговлей",
-          "what_to_do": "Проверить по тексту приказа, как оформляется решение о взыскании платежей за счёт авансовых платежей",
-          "safe_marker": "ФТС: приказ № 1139 о форме решения о взыскании пошлин из авансовых платежей"
         }
       ],
       "shown_at": "2026-12-31T05:08:44Z"
@@ -408,39 +1388,6 @@ window.RADAR_V1_DATA = {
       "shown_at": "2026-12-31T05:08:44Z"
     },
     {
-      "id": "pravo_federal_authorities-c96174a0c0fb3dc9",
-      "event_id": "ru-electricity-tariffs-2027",
-      "source_id": "pravo_federal_authorities",
-      "keep": true,
-      "drop_reason": null,
-      "signal_type": "verified",
-      "change_type": "update",
-      "stage": "adopted",
-      "relevance": "both",
-      "horizon": null,
-      "confidence": null,
-      "detected_at": "2026-12-31T05:05:17Z",
-      "first_seen": "2026-12-30T05:06:17Z",
-      "source_updated_at": "2026-12-30T12:00:00Z",
-      "source_published_at": "2026-12-30T12:00:00Z",
-      "geo": "RU",
-      "url": "https://publication.pravo.gov.ru/document/0001202612300084",
-      "title": "ФАС утвердила тарифы на электроэнергию для новых регионов на 2027 год",
-      "what_changed": "Приказ ФАС от 07.12.2026 № 1044/26 утверждает цены (тарифы) на электрическую энергию (мощность), поставляемую ООО «Единый закупщик» на розничном рынке на территориях ДНР, ЛНР, Запорожской и Херсонской областей, на 2027 год. Конкретные ставки в опубликованном тексте не приведены.",
-      "source_quote": "Об утверждении цен (тарифов) на электрическую энергию (мощность), поставляемую ООО \"Единый закупщик\" на розничном рынке электрической энергии на территориях Донецкой Народной Республики, Луганской Народной Республики, Запорожской области и",
-      "placements": [
-        {
-          "topic": "money",
-          "subtopic": "Инвестиции, Пенсии и Активы",
-          "severity": "yellow",
-          "who_affected": "Потребители электроэнергии на территориях ДНР, ЛНР, Запорожской и Херсонской областей",
-          "what_to_do": "Открыть текст приказа № 1044/26 на pravo.gov.ru и проверить утверждённые тарифы и дату их применения",
-          "safe_marker": "ФАС: тарифы на электроэнергию для новых регионов на 2027 год"
-        }
-      ],
-      "shown_at": "2026-12-31T05:08:44Z"
-    },
-    {
       "id": "pravo_federal_authorities-71d9541d3a6c3f57",
       "event_id": "ru-orenburg-orsk-airport-fees-long-term",
       "source_id": "pravo_federal_authorities",
@@ -469,39 +1416,6 @@ window.RADAR_V1_DATA = {
           "who_affected": "Авиакомпании и операторы, выполняющие рейсы в аэропорты Оренбург и Орск, и их пассажиры",
           "what_to_do": "Открыть текст приказа № 1026/26 на pravo.gov.ru и проверить утверждённые сборы и срок их действия",
           "safe_marker": "ФАС: предельные аэропортовые сборы в Оренбурге и Орске"
-        }
-      ],
-      "shown_at": "2026-12-31T05:08:44Z"
-    },
-    {
-      "id": "pravo_federal_authorities-b3da50dc4f7874c2",
-      "event_id": "ru-ecommerce-operators-registry-procedure",
-      "source_id": "pravo_federal_authorities",
-      "keep": true,
-      "drop_reason": null,
-      "signal_type": "verified",
-      "change_type": "new",
-      "stage": "adopted",
-      "relevance": "systemic",
-      "horizon": null,
-      "confidence": null,
-      "detected_at": "2026-12-31T05:05:17Z",
-      "first_seen": "2026-12-31T05:05:17Z",
-      "source_updated_at": "2026-12-30T12:00:00Z",
-      "source_published_at": "2026-12-30T12:00:00Z",
-      "geo": "RU",
-      "url": "https://publication.pravo.gov.ru/document/0001202612300076",
-      "title": "ФТС утвердила порядок ведения реестра операторов электронной торговли",
-      "what_changed": "Приказ ФТС от 14.12.2026 № 1183 утверждает порядок действий таможенных органов по включению юридических лиц в реестр операторов электронной торговли, исключению из него, внесению изменений и форму реестра. Дата вступления в силу в опубликованном тексте не указана.",
-      "source_quote": "Об утверждении Порядка осуществления таможенными органами Российской Федерации действий по включению юридических лиц в реестр операторов электронной торговли, исключению их из реестра операторов электронной торговли",
-      "placements": [
-        {
-          "topic": "work",
-          "subtopic": "Площадки и Маркетплейсы",
-          "severity": "yellow",
-          "who_affected": "Юридические лица — операторы электронной торговли и маркетплейсы, работающие с трансграничными посылками",
-          "what_to_do": "Открыть текст приказа № 1183 на pravo.gov.ru и проверить порядок включения в реестр и дату вступления в силу",
-          "safe_marker": "ФТС: порядок реестра операторов электронной торговли"
         }
       ],
       "shown_at": "2026-12-31T05:08:44Z"
@@ -637,41 +1551,6 @@ window.RADAR_V1_DATA = {
         }
       ],
       "shown_at": "2026-12-31T05:08:44Z"
-    }
-  ],
-  "recent": [
-    {
-      "id": "polymarket_economy-daaf160967e024b5",
-      "event_id": "polymarket-fed-decision-in-june-2027",
-      "source_id": "polymarket_economy",
-      "keep": true,
-      "drop_reason": null,
-      "signal_type": "forecast",
-      "change_type": "new",
-      "stage": null,
-      "relevance": "systemic",
-      "horizon": "months_1_12",
-      "confidence": "medium",
-      "detected_at": "2026-12-30T05:06:17Z",
-      "first_seen": "2026-12-30T05:06:17Z",
-      "source_updated_at": "2026-12-30T05:06:26Z",
-      "source_published_at": "2026-12-30T05:06:26Z",
-      "geo": "GLOBAL",
-      "url": "https://polymarket.com/event/fed-decision-in-june-2027",
-      "title": "Polymarket: вероятность сохранения ставки ФРС в июне 2027 года — 61,5%",
-      "what_changed": "Прогнозный рынок Polymarket оценивает вероятность сохранения ставки ФРС после заседания 9 июня 2027 года в 61,5%, повышения на 25 б.п. — в 26,5%, снижения на 25 б.п. — в 5,0%. Объём торгов за 24 часа — около 31,5 тыс., ликвидность — около 824 тыс.",
-      "source_quote": "Will there be no change in Fed interest rates after the June 2027 meeting?: Yes 61.5%, No 38.5% (до 2027-06-09T23:59:00Z)",
-      "placements": [
-        {
-          "topic": "pulse",
-          "subtopic": "Пульс дня • 🌍 Мировая экономика",
-          "severity": "yellow",
-          "who_affected": "Инвесторы, вкладчики и заёмщики, чувствительные к ставке ФРС и курсу доллара",
-          "what_to_do": "Проверить вероятности и правила разрешения рынка на странице Polymarket и сверить с официальным календарём FOMC; это рыночная оценка, а не факт и не инвестиционная рекомендация",
-          "safe_marker": "Polymarket: ставка ФРС в июне 2027 без изменений — 61,5%"
-        }
-      ],
-      "shown_at": "2026-12-30T05:10:02Z"
     },
     {
       "id": "fed_gov-14bcef6f72ba53f4",
@@ -1134,39 +2013,6 @@ window.RADAR_V1_DATA = {
         }
       ],
       "shown_at": "2026-12-30T05:10:02Z"
-    },
-    {
-      "id": "polymarket_economy-a4f50d9425552c63",
-      "event_id": "polymarket-fed-decision-january-2027",
-      "source_id": "polymarket_economy",
-      "keep": true,
-      "drop_reason": null,
-      "signal_type": "forecast",
-      "change_type": "update",
-      "stage": null,
-      "relevance": "systemic",
-      "horizon": "weeks_1_4",
-      "confidence": "medium",
-      "detected_at": "2026-12-29T05:58:01Z",
-      "first_seen": "2026-12-24T06:56:03Z",
-      "source_updated_at": "2026-12-29T05:58:42Z",
-      "source_published_at": "2026-12-29T05:58:42Z",
-      "geo": "GLOBAL",
-      "url": "https://polymarket.com/event/fed-decision-in-january-20260729233815502",
-      "title": "Polymarket: повышение ставки ФРС на 25 б.п. в январе — 86,5%",
-      "what_changed": "Прогнозный рынок Polymarket по решению ФРС 26–27 января 2027 года: повышение ставки на 25 б.п. — 86,5%, сохранение без изменений — 11,5%, снижение на 25 б.п. — 0,4%. Резолвится по заявлению FOMC и данным ФРС.",
-      "source_quote": "The resolution source for this market is the FOMC’s statement after its meeting scheduled for January 26-27, 2027 according to the official calendar",
-      "placements": [
-        {
-          "topic": "money",
-          "subtopic": "Банки, Вклады и Кредиты",
-          "severity": "yellow",
-          "who_affected": "Вкладчики, заёмщики и инвесторы, чувствительные к ставке ФРС и стоимости кредита",
-          "what_to_do": "Сверить вероятности рынка с официальным календарём FOMC и заявлением ФРС после заседания 26–27 января 2027 года",
-          "safe_marker": "Polymarket: +25 б.п. ФРС в январе 2027 — 86,5%"
-        }
-      ],
-      "shown_at": "2026-12-29T05:59:39Z"
     },
     {
       "id": "polymarket_economy-401a1639d843ddf1",
