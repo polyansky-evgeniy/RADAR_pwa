@@ -1,14 +1,14 @@
 window.RADAR_V1_DATA = {
   "schema": "v1.1",
-  "generated_at": "2027-01-01T05:12:58Z",
-  "processed": 50,
-  "kept": 29,
-  "dropped": 19,
-  "kept_messages": 31,
-  "deduped": 5,
-  "unchanged": 0,
+  "generated_at": "2027-01-02T04:59:02Z",
+  "processed": 16,
+  "kept": 10,
+  "dropped": 5,
+  "kept_messages": 11,
+  "deduped": 1,
+  "unchanged": 3,
   "held_urgent": 3,
-  "unchanged_forecasts": 0,
+  "unchanged_forecasts": 3,
   "topics": {
     "work": [
       "Фриланс, Самозанятые и ИП",
@@ -65,42 +65,409 @@ window.RADAR_V1_DATA = {
   },
   "events": [
     {
-      "id": "polymarket_geopolitics-bec264d8a0fd369f",
-      "event_id": "polymarket-israel-x-iran-ceasefire-continues-throughptptpt-20261126",
-      "source_id": "polymarket_geopolitics",
+      "id": "polymarket_politics-c2441d6678df4b3c",
+      "event_id": "polymarket-iran-leadership-change-by",
+      "source_id": "polymarket_politics",
       "keep": true,
       "drop_reason": null,
       "signal_type": "forecast",
       "change_type": "new",
       "stage": null,
       "relevance": "systemic",
-      "horizon": "weeks_1_4",
+      "horizon": "months_1_12",
       "confidence": "medium",
-      "detected_at": "2027-01-01T05:09:12Z",
-      "first_seen": "2027-01-01T05:09:12Z",
-      "source_updated_at": "2027-01-01T05:09:24Z",
-      "source_published_at": "2027-01-01T05:09:24Z",
+      "detected_at": "2027-01-02T04:55:59Z",
+      "first_seen": "2027-01-02T04:55:59Z",
+      "source_updated_at": "2027-01-02T04:56:09Z",
+      "source_published_at": "2027-01-02T04:56:09Z",
       "geo": "GLOBAL",
-      "url": "https://polymarket.com/event/israel-x-iran-ceasefire-continues-throughptptpt-20261126",
-      "title": "Polymarket: перемирие Израиля и Ирана до 4 января — 78,5%",
-      "what_changed": "Прогнозный рынок Polymarket оценивает вероятность сохранения перемирия Израиля и Ирана без военного удара: до 1 января 2027 года — 92,5%, до 4 января — 78,5%, до 31 января — 51,0%.",
-      "source_quote": "Israel x Iran ceasefire continues through January 4, 2027?: Yes 78.5%, No 21.5% (до 2027-01-05T04:59:00Z)",
+      "url": "https://polymarket.com/event/iran-leadership-change-by",
+      "title": "Polymarket: смена лидера Ирана до 31 января 2027 — 74,8%",
+      "what_changed": "Прогнозный рынок Polymarket оценивает вероятность прекращения полномочий верховного лидера Ирана Мотабы Хаменеи до 31 января 2027 года в 74,8%, до 31 декабря 2027 года — в 87,5%. Рынок разрешается по консенсусу достоверных сообщений об отставке, отстранении или задержании лидера.",
+      "source_quote": "This market will resolve to \"Yes\" if the Supreme Leader of Iran, Mojtaba Khamenei, ceases to be the de facto leader of Iran at any point between market creation and the listed date, 11:59 PM ET.",
       "placements": [
         {
           "topic": "pulse",
           "subtopic": "Пульс дня • 🌍 Мир и регион",
           "severity": "yellow",
-          "who_affected": "Люди, следящие за геополитическими рисками на Ближнем Востоке",
-          "what_to_do": "Сверить оценку с условиями резолва рынка на Polymarket и официальными сообщениями сторон; это вероятность, а не факт.",
-          "safe_marker": "Polymarket: перемирие Израиль–Иран до 4 января — 78,5%"
+          "who_affected": "Люди, следящие за геополитическими рисками и ситуацией в Иране и регионе",
+          "what_to_do": "Проверить условия и текущие вероятности рынка на Polymarket и дождаться официальных сообщений о статусе верховного лидера Ирана",
+          "safe_marker": "Polymarket: смена лидера Ирана до 31.01.2027 — 74,8%"
         }
       ],
-      "shown_at": "2027-01-01T05:12:58Z",
+      "shown_at": "2027-01-02T04:59:02Z",
       "editorial": {
         "tier": "short",
         "failed": []
       }
     },
+    {
+      "id": "polymarket_politics-4fc9535965852081",
+      "event_id": "polymarket-will-china-invade-taiwan-by-december-31-2027",
+      "source_id": "polymarket_politics",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "forecast",
+      "change_type": "new",
+      "stage": null,
+      "relevance": "systemic",
+      "horizon": "months_1_12",
+      "confidence": "medium",
+      "detected_at": "2027-01-02T04:55:59Z",
+      "first_seen": "2027-01-02T04:55:59Z",
+      "source_updated_at": "2027-01-02T04:56:09Z",
+      "source_published_at": "2027-01-02T04:56:09Z",
+      "geo": "GLOBAL",
+      "url": "https://polymarket.com/event/will-china-invade-taiwan-by-december-31-2027",
+      "title": "Polymarket: вторжение Китая на Тайвань до конца 2027 — 8,5%",
+      "what_changed": "Прогнозный рынок Polymarket оценивает вероятность начала Китаем военной операции против Тайваня до 31 декабря 2027 года в 8,5% (No — 91,5%). Рынок разрешается по официальному подтверждению Китая, Тайваня, ООН или постоянного члена Совбеза ООН либо по консенсусу достоверных сообщений.",
+      "source_quote": "This market will resolve to \"Yes\" if China commences a military offensive intended to establish control over any portion of the Republic of China (Taiwan) by December 31, 2027, 11:59 PM ET.",
+      "placements": [
+        {
+          "topic": "pulse",
+          "subtopic": "Пульс дня • 🌍 Мир и регион",
+          "severity": "yellow",
+          "who_affected": "Люди, следящие за геополитическими рисками в Восточной Азии",
+          "what_to_do": "Проверить условия и текущие вероятности рынка на Polymarket и следить за официальными заявлениями Китая, Тайваня и ООН",
+          "safe_marker": "Polymarket: вторжение Китая на Тайвань до 31.12.2027 — 8,5%"
+        }
+      ],
+      "shown_at": "2027-01-02T04:59:02Z",
+      "editorial": {
+        "tier": "short",
+        "failed": []
+      }
+    },
+    {
+      "id": "polymarket_economy-6476cb3e7da5dfda",
+      "event_id": "polymarket-strait-of-hormuz-traffic-returns-to-normal-byptptpt",
+      "source_id": "polymarket_economy",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "forecast",
+      "change_type": "new",
+      "stage": null,
+      "relevance": "systemic",
+      "horizon": "months_1_12",
+      "confidence": "medium",
+      "detected_at": "2027-01-02T04:55:59Z",
+      "first_seen": "2027-01-02T04:55:59Z",
+      "source_updated_at": "2027-01-02T04:56:09Z",
+      "source_published_at": "2027-01-02T04:56:09Z",
+      "geo": "GLOBAL",
+      "url": "https://polymarket.com/event/strait-of-hormuz-traffic-returns-to-normal-byptptpt",
+      "title": "Polymarket: нормализация трафика Ормузского пролива до конца 2027 — 28,5%",
+      "what_changed": "Прогнозный рынок Polymarket оценивает вероятность возврата трафика через Ормузский пролив к норме (7-дневная средняя не менее 60 по IMF PortWatch) до 31 декабря 2027 года в 28,5%, до 31 января 2027 года — в 2,0%.",
+      "source_quote": "This market will resolve to “Yes” if the 7-day moving average of transit calls through the Strait of Hormuz for any single date from market creation to the specified date, according to IMF PortWatch, is at least 60.",
+      "placements": [
+        {
+          "topic": "pulse",
+          "subtopic": "Пульс дня • 🌍 Мировая экономика",
+          "severity": "yellow",
+          "who_affected": "Участники рынка энергоносителей и логистики, зависящие от поставок через Ормузский пролив",
+          "what_to_do": "Проверить условия и вероятности рынка на Polymarket и данные IMF PortWatch по проливу",
+          "safe_marker": "Polymarket: нормализация трафика Ормуза до 31.12.2027 — 28,5%"
+        }
+      ],
+      "shown_at": "2027-01-02T04:59:02Z",
+      "editorial": {
+        "tier": "short",
+        "failed": []
+      }
+    },
+    {
+      "id": "polymarket_geopolitics-884527ec387436c8",
+      "event_id": "polymarket-israel-x-iran-ceasefire-continues-throughptptpt-20261126",
+      "source_id": "polymarket_geopolitics",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "forecast",
+      "change_type": "update",
+      "stage": null,
+      "relevance": "systemic",
+      "horizon": "hours_days",
+      "confidence": "medium",
+      "detected_at": "2027-01-02T04:55:59Z",
+      "first_seen": "2027-01-01T05:09:12Z",
+      "source_updated_at": "2027-01-02T04:56:08Z",
+      "source_published_at": "2027-01-02T04:56:08Z",
+      "geo": "GLOBAL",
+      "url": "https://polymarket.com/event/israel-x-iran-ceasefire-continues-throughptptpt-20261126",
+      "title": "Polymarket: перемирие Израиля и Ирана до 1 января — 98%",
+      "what_changed": "На прогнозном рынке Polymarket вероятность сохранения перемирия между Израилем и Ираном до 1 января 2027 года оценивается в 98,0% (No — 2,1%). Рынок закрывается 2 января 2027 года в 04:59 UTC.",
+      "source_quote": "- Israel x Iran ceasefire continues through January 1, 2027?: Yes 98.0%, No 2.1% (до 2027-01-02T04:59:00Z)",
+      "placements": [
+        {
+          "topic": "pulse",
+          "subtopic": "Пульс дня • 🌍 Мир и регион",
+          "severity": "yellow",
+          "who_affected": "Читатели, следящие за геополитическими рисками на Ближнем Востоке",
+          "what_to_do": "Сверить оценку с первоисточником на странице рынка Polymarket и дождаться его резолюции после 04:59 UTC 2 января",
+          "safe_marker": "Polymarket: перемирие Израиль–Иран до 1 января — 98%",
+          "what_it_means": "Рынок оценивает сохранение перемирия как почти решённое, но это вероятность, а не факт."
+        }
+      ],
+      "shown_at": "2027-01-02T04:59:02Z",
+      "change": {
+        "kind": "probability",
+        "before": 92.5,
+        "after": 98.0,
+        "before_at": "2027-01-01T05:12:58Z"
+      },
+      "editorial": {
+        "tier": "short",
+        "failed": []
+      }
+    },
+    {
+      "id": "vnukovoairport_VKO-1a8cc8056ac211e2",
+      "event_id": "ru-vnukovo-airport-flights-suspended",
+      "source_id": "vnukovoairport_VKO",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "operational",
+      "stage": "in_force",
+      "relevance": "personal",
+      "horizon": "hours_days",
+      "confidence": null,
+      "detected_at": "2027-01-02T04:55:59Z",
+      "first_seen": "2027-01-02T04:55:59Z",
+      "source_updated_at": "2027-01-02T01:47:37Z",
+      "source_published_at": "2027-01-02T01:47:37Z",
+      "geo": "RU",
+      "url": "https://t.me/vnukovoairport_VKO/4978",
+      "title": "Аэропорт Внуково прекратил приём и выпуск самолётов",
+      "what_changed": "Международный аэропорт Внуково прекратил приём и выпуск воздушных судов по соображениям безопасности. Пассажирам следует быть готовыми к длительному ожиданию снятия ограничений, в том числе на борту самолётов.",
+      "source_quote": "Международный аэропорт Внуково прекратил прием и выпуск воздушных судов. Эти меры обусловлены соображениями безопасности.",
+      "placements": [
+        {
+          "topic": "travel",
+          "subtopic": "Авиа и Страховки",
+          "severity": "red",
+          "who_affected": "Пассажиры рейсов, вылетающих из Внуково или прибывающих в него, и их встречающие",
+          "what_to_do": "Перед выездом в аэропорт проверить статус рейса на онлайн-табло vnukovo.ru, по телефону +7 (495) 937-55-55 или через чат-бот max.ru/vnukovo_bot и следить за сообщениями авиакомпании",
+          "safe_marker": "Внуково: приём и выпуск самолётов приостановлены, проверьте рейс",
+          "what_it_means": "Рейсы из Внуково и в Внуково могут быть задержаны, ожидание снятия ограничений возможно длительным, в том числе на борту."
+        }
+      ],
+      "shown_at": "2027-01-02T04:59:02Z",
+      "editorial": {
+        "tier": "core",
+        "failed": []
+      }
+    },
+    {
+      "id": "fns_ru-62cbb84162717b55",
+      "event_id": "brics-tax-support-network-2027",
+      "source_id": "fns_ru",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "new",
+      "stage": "in_force",
+      "relevance": "systemic",
+      "horizon": null,
+      "confidence": null,
+      "detected_at": "2027-01-02T04:55:59Z",
+      "first_seen": "2027-01-02T04:55:59Z",
+      "source_updated_at": "2027-01-01T13:27:00Z",
+      "source_published_at": "2027-01-01T13:27:00Z",
+      "geo": "RU",
+      "url": "https://t.me/nalog_gov_ru/3675",
+      "title": "С 1 января 2027 года работает Сеть поддержки налогоплательщиков БРИКС",
+      "what_changed": "С 1 января 2027 года российским компаниям больше не нужно самостоятельно обращаться в зарубежные налоговые органы: ФНС России направит запрос иностранным коллегам и предоставит ответ на русском языке. Положение о Сети подписали руководители налоговых служб стран БРИКС 23 сентября 2026 года в Нью-Дели; доступна онлайн-платформа Библиотека налоговых знаний БРИКС.",
+      "source_quote": "С 1 января 2027 года российским компаниям больше не нужно самостоятельно обращаться в зарубежные налоговые органы, чтобы получить разъяснения по вопросам ведения бизнеса.",
+      "effective_date": "2027-01-01",
+      "placements": [
+        {
+          "topic": "work",
+          "subtopic": "Фриланс, Самозанятые и ИП",
+          "severity": "yellow",
+          "who_affected": "Российские компании и предприниматели, работающие в странах БРИКС",
+          "what_to_do": "Обращаться за разъяснениями через Библиотеку налоговых знаний БРИКС или форму обращения в Сеть поддержки налогоплательщиков БРИКС.",
+          "safe_marker": "С 1 января 2027 года ФНС запрашивает разъяснения у налоговых служб БРИКС за компанию",
+          "what_it_means": "Взаимодействие с зарубежной налоговой администрацией берёт на себя ФНС России."
+        },
+        {
+          "topic": "money",
+          "subtopic": "Инвестиции, Пенсии и Активы",
+          "severity": "yellow",
+          "who_affected": "Российские компании, ведущие бизнес в странах БРИКС",
+          "what_to_do": "Проверить доступ к Библиотеке налоговых знаний БРИКС и при необходимости подать обращение через Сеть поддержки налогоплательщиков.",
+          "safe_marker": "С 1 января 2027 года работает Сеть поддержки налогоплательщиков БРИКС",
+          "what_it_means": "Разъяснения по налогам в странах БРИКС можно получить через ФНС России."
+        }
+      ],
+      "shown_at": "2027-01-02T04:59:02Z",
+      "editorial": {
+        "tier": "core",
+        "failed": []
+      }
+    },
+    {
+      "id": "mintrud_ru-3e1d7871251d36f0",
+      "event_id": "ru-social-benefits-indexation-feb-2027",
+      "source_id": "mintrud_ru",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "early_warning",
+      "change_type": "new",
+      "stage": "announced",
+      "relevance": "both",
+      "horizon": "weeks_1_4",
+      "confidence": "high",
+      "detected_at": "2027-01-02T04:55:59Z",
+      "first_seen": "2027-01-02T04:55:59Z",
+      "source_updated_at": "2027-01-01T12:00:00Z",
+      "source_published_at": "2027-01-01T12:00:00Z",
+      "geo": "RU",
+      "url": "https://mintrud.gov.ru/social/619",
+      "title": "С 1 февраля 2027 года более 40 соцвыплат проиндексируют по инфляции",
+      "what_changed": "Минтруд объявил, что с 1 февраля 2027 года более 40 выплат, пособий и компенсаций будут проиндексированы по фактической инфляции за 2026 год. Коэффициент утвердит постановление Правительства по данным Росстата; материнский капитал впервые превысит 1 млн рублей, если семья не получала сертификат на первенца.",
+      "source_quote": "С 1 февраля 2027 года более 40 выплат, пособий и компенсаций будут проиндексированы исходя из фактической инфляции за 2026 год.",
+      "effective_date": "2027-02-01",
+      "placements": [
+        {
+          "topic": "money",
+          "subtopic": "Инвестиции, Пенсии и Активы",
+          "severity": "yellow",
+          "who_affected": "Получатели материнского капитала, единовременного пособия по рождению ребёнка, ежемесячных денежных выплат ветеранам и гражданам с инвалидностью, а также получатели страховых пенсий",
+          "what_to_do": "Следить за постановлением Правительства с коэффициентом индексации в январе 2027 года и проверить размер выплаты после 1 февраля 2027 года.",
+          "safe_marker": "С 1 февраля 2027 года более 40 соцвыплат и страховые пенсии индексируют по фактической инфляции за 2026 год",
+          "what_it_means": "Размер выплат и материнского капитала пересчитают по фактической инфляции; точный коэффициент станет известен после постановления Правительства."
+        },
+        {
+          "topic": "work",
+          "subtopic": "Найм и ТК",
+          "severity": "yellow",
+          "who_affected": "Работодатели и работники, получающие социальные выплаты и пособия",
+          "what_to_do": "Проверить после 1 февраля 2027 года новые размеры пособий и компенсаций, чтобы корректно начислять выплаты.",
+          "safe_marker": "С 1 февраля 2027 года более 40 соцвыплат и пособий индексируют по фактической инфляции",
+          "what_it_means": "Размеры пособий и компенсаций пересчитают по фактической инфляции за 2026 год."
+        }
+      ],
+      "shown_at": "2027-01-02T04:59:02Z",
+      "editorial": {
+        "tier": "short",
+        "failed": []
+      }
+    },
+    {
+      "id": "whitehouse_factsheets-06d028f50c968bd0",
+      "event_id": "us-somalia-remittances-ban",
+      "source_id": "whitehouse_factsheets",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "new",
+      "stage": "in_force",
+      "relevance": "both",
+      "horizon": "hours_days",
+      "confidence": null,
+      "detected_at": "2026-12-31T05:05:17Z",
+      "first_seen": "2026-12-31T05:05:17Z",
+      "source_updated_at": "2026-12-31T02:15:35Z",
+      "source_published_at": "2026-12-31T02:15:35Z",
+      "geo": "US",
+      "url": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-protects-u-s-national-security-by-ending-money-transfers-to-somalia/",
+      "title": "Трамп запретил денежные переводы в Сомали из США",
+      "what_changed": "Президент США подписал указ, запрещающий денежные переводы в Сомали из США или через США, а также от любого лица США, где бы оно ни находилось. Исключения предусмотрены для официальной деятельности правительства США, части гуманитарной помощи и отдельных коммерческих операций; Минфин может выдавать лицензии.",
+      "source_quote": "Today, President Donald J. Trump signed an Executive Order prohibiting money transfers to the country of Somalia from or through the United States, or from a U.S. person, wherever located",
+      "placements": [
+        {
+          "topic": "money",
+          "subtopic": "Переводы и Платежки",
+          "severity": "red",
+          "who_affected": "Лица США и компании, отправляющие или проводящие денежные переводы в Сомали, включая платёжные сервисы и банки",
+          "what_to_do": "Проверьте, не попадают ли ваши переводы в Сомали под запрет, и обратитесь в банк или платёжный сервис за разъяснением исключений и возможностью получить лицензию Минфина",
+          "safe_marker": "США: запрет переводов в Сомали"
+        }
+      ],
+      "shown_at": "2026-12-31T05:08:44Z",
+      "editorial": {
+        "tier": "core",
+        "failed": []
+      }
+    },
+    {
+      "id": "vnukovoairport_VKO-bc0ee14b69148808",
+      "event_id": "ru-vnukovo-airport-restrictions-dec-2026",
+      "source_id": "vnukovoairport_VKO",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "operational",
+      "stage": "in_force",
+      "relevance": "personal",
+      "horizon": "hours_days",
+      "confidence": null,
+      "detected_at": "2026-12-31T05:05:17Z",
+      "first_seen": "2026-12-31T05:05:17Z",
+      "source_updated_at": "2026-12-30T15:55:30Z",
+      "source_published_at": "2026-12-30T15:55:30Z",
+      "geo": "RU",
+      "url": "https://t.me/vnukovoairport_VKO/4972",
+      "title": "Внуково прекратил приём и выпуск воздушных судов",
+      "what_changed": "Аэропорт Внуково ввёл ограничения на приём и выпуск воздушных судов по соображениям безопасности. Пассажирам сообщили о возможном длительном ожидании снятия режима, в том числе на борту самолётов.",
+      "source_quote": "Международный аэропорт Внуково прекратил прием и выпуск воздушных судов. Эти меры обусловлены соображениями безопасности.",
+      "placements": [
+        {
+          "topic": "travel",
+          "subtopic": "Авиа и Страховки",
+          "severity": "red",
+          "who_affected": "Пассажиры рейсов, вылетающих из Внуково или прибывающих в него, и встречающие",
+          "what_to_do": "Проверьте статус рейса у авиакомпании и в аэропорту перед выездом; учитывайте возможное длительное ожидание и не выезжайте в аэропорт без подтверждения рейса",
+          "safe_marker": "Внуково: приём и выпуск рейсов приостановлены"
+        }
+      ],
+      "shown_at": "2026-12-31T05:08:44Z",
+      "editorial": {
+        "tier": "core",
+        "failed": []
+      }
+    },
+    {
+      "id": "dmepress-5ee11fe18bb52627",
+      "event_id": "ru-domodedovo-airport-restrictions-dec-2026",
+      "source_id": "dmepress",
+      "keep": true,
+      "drop_reason": null,
+      "signal_type": "verified",
+      "change_type": "operational",
+      "stage": "in_force",
+      "relevance": "personal",
+      "horizon": "hours_days",
+      "confidence": null,
+      "detected_at": "2026-12-31T05:05:17Z",
+      "first_seen": "2026-12-31T05:05:17Z",
+      "source_updated_at": "2026-12-30T15:44:45Z",
+      "source_published_at": "2026-12-30T15:44:45Z",
+      "geo": "RU",
+      "url": "https://t.me/dmepress/4179",
+      "title": "Домодедово ввёл временные ограничения на приём и выпуск рейсов",
+      "what_changed": "С 18:36 мск 30 декабря 2026 года в Домодедово введены временные ограничения на приём и выпуск воздушных судов из-за ограничений использования воздушного пространства; расписание полётов корректируется.",
+      "source_quote": "В аэропорту Домодедово введены временные ограничения на прием и выпуск воздушных судов",
+      "placements": [
+        {
+          "topic": "travel",
+          "subtopic": "Авиа и Страховки",
+          "severity": "red",
+          "who_affected": "Пассажиры рейсов, вылетающих из Домодедово или прибывающих в него 30–31 декабря 2026 года",
+          "what_to_do": "Следите за статусом рейса на онлайн-табло аэропорта и в каналах авиакомпании; справочная аэропорта +7 (495) 933-66-66 работает круглосуточно",
+          "safe_marker": "Домодедово: временные ограничения на рейсы"
+        }
+      ],
+      "shown_at": "2026-12-31T05:08:44Z",
+      "editorial": {
+        "tier": "short",
+        "failed": [
+          "action"
+        ]
+      }
+    }
+  ],
+  "recent": [
     {
       "id": "polymarket_economy-92699d3fccf4903b",
       "event_id": "polymarket-fed-decision-january-2027",
@@ -1140,121 +1507,6 @@ window.RADAR_V1_DATA = {
         "failed": []
       }
     },
-    {
-      "id": "whitehouse_factsheets-06d028f50c968bd0",
-      "event_id": "us-somalia-remittances-ban",
-      "source_id": "whitehouse_factsheets",
-      "keep": true,
-      "drop_reason": null,
-      "signal_type": "verified",
-      "change_type": "new",
-      "stage": "in_force",
-      "relevance": "both",
-      "horizon": "hours_days",
-      "confidence": null,
-      "detected_at": "2026-12-31T05:05:17Z",
-      "first_seen": "2026-12-31T05:05:17Z",
-      "source_updated_at": "2026-12-31T02:15:35Z",
-      "source_published_at": "2026-12-31T02:15:35Z",
-      "geo": "US",
-      "url": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-protects-u-s-national-security-by-ending-money-transfers-to-somalia/",
-      "title": "Трамп запретил денежные переводы в Сомали из США",
-      "what_changed": "Президент США подписал указ, запрещающий денежные переводы в Сомали из США или через США, а также от любого лица США, где бы оно ни находилось. Исключения предусмотрены для официальной деятельности правительства США, части гуманитарной помощи и отдельных коммерческих операций; Минфин может выдавать лицензии.",
-      "source_quote": "Today, President Donald J. Trump signed an Executive Order prohibiting money transfers to the country of Somalia from or through the United States, or from a U.S. person, wherever located",
-      "placements": [
-        {
-          "topic": "money",
-          "subtopic": "Переводы и Платежки",
-          "severity": "red",
-          "who_affected": "Лица США и компании, отправляющие или проводящие денежные переводы в Сомали, включая платёжные сервисы и банки",
-          "what_to_do": "Проверьте, не попадают ли ваши переводы в Сомали под запрет, и обратитесь в банк или платёжный сервис за разъяснением исключений и возможностью получить лицензию Минфина",
-          "safe_marker": "США: запрет переводов в Сомали"
-        }
-      ],
-      "shown_at": "2026-12-31T05:08:44Z",
-      "editorial": {
-        "tier": "core",
-        "failed": []
-      }
-    },
-    {
-      "id": "vnukovoairport_VKO-bc0ee14b69148808",
-      "event_id": "ru-vnukovo-airport-restrictions-dec-2026",
-      "source_id": "vnukovoairport_VKO",
-      "keep": true,
-      "drop_reason": null,
-      "signal_type": "verified",
-      "change_type": "operational",
-      "stage": "in_force",
-      "relevance": "personal",
-      "horizon": "hours_days",
-      "confidence": null,
-      "detected_at": "2026-12-31T05:05:17Z",
-      "first_seen": "2026-12-31T05:05:17Z",
-      "source_updated_at": "2026-12-30T15:55:30Z",
-      "source_published_at": "2026-12-30T15:55:30Z",
-      "geo": "RU",
-      "url": "https://t.me/vnukovoairport_VKO/4972",
-      "title": "Внуково прекратил приём и выпуск воздушных судов",
-      "what_changed": "Аэропорт Внуково ввёл ограничения на приём и выпуск воздушных судов по соображениям безопасности. Пассажирам сообщили о возможном длительном ожидании снятия режима, в том числе на борту самолётов.",
-      "source_quote": "Международный аэропорт Внуково прекратил прием и выпуск воздушных судов. Эти меры обусловлены соображениями безопасности.",
-      "placements": [
-        {
-          "topic": "travel",
-          "subtopic": "Авиа и Страховки",
-          "severity": "red",
-          "who_affected": "Пассажиры рейсов, вылетающих из Внуково или прибывающих в него, и встречающие",
-          "what_to_do": "Проверьте статус рейса у авиакомпании и в аэропорту перед выездом; учитывайте возможное длительное ожидание и не выезжайте в аэропорт без подтверждения рейса",
-          "safe_marker": "Внуково: приём и выпуск рейсов приостановлены"
-        }
-      ],
-      "shown_at": "2026-12-31T05:08:44Z",
-      "editorial": {
-        "tier": "core",
-        "failed": []
-      }
-    },
-    {
-      "id": "dmepress-5ee11fe18bb52627",
-      "event_id": "ru-domodedovo-airport-restrictions-dec-2026",
-      "source_id": "dmepress",
-      "keep": true,
-      "drop_reason": null,
-      "signal_type": "verified",
-      "change_type": "operational",
-      "stage": "in_force",
-      "relevance": "personal",
-      "horizon": "hours_days",
-      "confidence": null,
-      "detected_at": "2026-12-31T05:05:17Z",
-      "first_seen": "2026-12-31T05:05:17Z",
-      "source_updated_at": "2026-12-30T15:44:45Z",
-      "source_published_at": "2026-12-30T15:44:45Z",
-      "geo": "RU",
-      "url": "https://t.me/dmepress/4179",
-      "title": "Домодедово ввёл временные ограничения на приём и выпуск рейсов",
-      "what_changed": "С 18:36 мск 30 декабря 2026 года в Домодедово введены временные ограничения на приём и выпуск воздушных судов из-за ограничений использования воздушного пространства; расписание полётов корректируется.",
-      "source_quote": "В аэропорту Домодедово введены временные ограничения на прием и выпуск воздушных судов",
-      "placements": [
-        {
-          "topic": "travel",
-          "subtopic": "Авиа и Страховки",
-          "severity": "red",
-          "who_affected": "Пассажиры рейсов, вылетающих из Домодедово или прибывающих в него 30–31 декабря 2026 года",
-          "what_to_do": "Следите за статусом рейса на онлайн-табло аэропорта и в каналах авиакомпании; справочная аэропорта +7 (495) 933-66-66 работает круглосуточно",
-          "safe_marker": "Домодедово: временные ограничения на рейсы"
-        }
-      ],
-      "shown_at": "2026-12-31T05:08:44Z",
-      "editorial": {
-        "tier": "short",
-        "failed": [
-          "action"
-        ]
-      }
-    }
-  ],
-  "recent": [
     {
       "id": "whitehouse_factsheets-524e32d657477c28",
       "event_id": "us-copper-refined-tariffs-2027",
